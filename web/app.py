@@ -25599,7 +25599,7 @@ def events_endpoint(device_id, partition):
       pgnfilterrate = int(data['pgnfilter_rate'])
       # append switch events so we write them once
       #pgnfilter = make_switchpgn(statusvalues, switchinstance,switchid,switchvalue)
-      pgnfilter = make_pgnfilter(pgnfilterid, pgnfilterstate, pgnfiltersource, pgnfilterrate):
+      pgnfilter = make_pgnfilter(pgnfilterid, pgnfilterstate, pgnfiltersource, pgnfilterrate)
       log.info("events_endpoint get make pgnfilter %s", pgnfilter )
       #add to list
       pgnfilters = append(pgnfilter)
