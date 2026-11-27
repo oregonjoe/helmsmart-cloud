@@ -115,8 +115,8 @@ import logging
 #NOTSET
 #If you set the root logger level when configuring as logging.DEBUG, it will write all the logs with the levels above that.
 
-#logging.basicConfig(level=logging.DEBUG)
-logging.basicConfig(level=logging.CRITICAL)
+logging.basicConfig(level=logging.DEBUG)
+#logging.basicConfig(level=logging.CRITICAL)
 log = logging
 
 requests_log = logging.getLogger("requests")
@@ -24655,6 +24655,21 @@ def make_dimmerpgn(statusvalues, dimmerinstance, dimmerid, dimmervalue, huevalue
 
   return dimmerpgn
 
+def make_pgnfilter(pgnfilterid, pgnfilterstate, pgnfiltersource, pgnfilterrate):
+
+
+  #construct pgnfilter
+  #dimmerpgn = "$PCDIN,00FF09,00000000,00,99E1"
+  pgnfilter = "$00FF09#"
+  pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterid)  
+  pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterstate))
+  pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfiltersource]))  
+  pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterrate))
+  pgnfilter = pgnfilter + "*56"
+
+  return pgnfilter
+
+
 def make_timmerpgn_array(timmerArrays, timmerinstance, timmerid, timmervalues):
 
   #update new timmer value
@@ -25550,38 +25565,103 @@ def events_endpoint(device_id, partition):
 
 
   # ######################################################
+  # Next we will check MCACHER for any pgnfilter keys
+  # #######################################################
+  pgnfilteritems = ""
+  pgnfilter=""
+  # Memcacher get
+  try:
+    pgnfilteritems = mc.get(device_id + '_pgnfiters' )
+    log.info('events_endpoint - MemCache pgnfilter get  deviceid %s payload %s:  ', device_id, pgnfilteritems)
+
+  except:
+    pgnfilteritem = ""
+    log.info('events_endpoint - MemCache pgnfilter error  deviceid %s payload %s:  ', device_id, pgnfilteritems)
+    e = sys.exc_info()[0]
+    log.info('events_endpoint - MemCache pgnfilter error %s:  ' % e)
+
+  if pgnfilteritems != "" and pgnfilteritems != None and pgnfilteritems is not None:
+    pgnfilter=""
+    pgnfilters=[]
+
+
+    log.info("events_endpoint get pgnfilteritems key %s", pgnfilteritems )
+
+    #for each event make a new Switch PGN that adds in the previous events
+    for data in pgnfilteritems:
+      log.info("events_endpoint get pgnfilter data %s ", data)
+      #json_data = json.loads(data)
+      #log.info("events_endpoint get switch jsondata %s %s %s", json_data.instance,  json_data.switchid, json_data.switchvalue)
+      #pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source', pgnfilter_rate':pgnfilter_rate}
+      pgnfilterid = int(data['pgnfilter_id'])
+      pgnfilterstate = int(data['pgnfilter_state'])
+      pgnfiltersource = int(data['pgnfilter_source'])
+      pgnfilterrate = int(data['pgnfilter_rate'])
+      # append switch events so we write them once
+      #pgnfilter = make_switchpgn(statusvalues, switchinstance,switchid,switchvalue)
+      pgnfilter = make_pgnfilter(pgnfilterid, pgnfilterstate, pgnfiltersource, pgnfilterrate):
+      log.info("events_endpoint get make pgnfilter %s", pgnfilter )
+      #add to list
+      pgnfilters = append(pgnfilter)
+
+    # Memcacher delete
+    try:
+      mc.delete(device_id + '_pgnfiters' )
+      log.info('events_endpoint - MemCache pgnfilter delete  deviceid %s payload %s:  ', device_id, pgnfilters)
+      
+    except:
+      log.info('events_endpoint - MemCache pgnfilter error  deviceid %s payload %s:  ', device_id, pgnfilters)
+      e = sys.exc_info()[0]
+      log.info('events_endpoint - MemCache pgnfilter error %s:  ' % e)
+    #break
+
+  else:
+    pgnfilters=[] 
+    log.info("events_endpoint no values in pgnfilter cache %s", pgnfilters )
+
+
+
+
+
+  # ######################################################
   # Now return response based on any cached switch/dimmer/timmer keys
   # #######################################################
   epochtime =  int(time.time())
 
-  log.info("events_endpoint memc keys switchpgn %s dimmerpgns %s timmerpgns %s",switchpgn, dimmerpgns, timmerpgns )
+  log.info("events_endpoint memc keys switchpgn %s dimmerpgns %s timmerpgns %s pgnfilters %s",switchpgn, dimmerpgns, timmerpgns, pgnfilters )
   print(f'events_endpoint: response sent device_id {device_id}   partition {partition}' )
 
   
-  if switchpgn == "" and len(dimmerpgns) == 0 and len(timmerpgns) == 0:
+  if switchpgn == "" and len(dimmerpgns) == 0 and len(timmerpgns) == 0 and len(pgnfilters) == 0:
     log.info("events_endpoint sending empty post response %s", device_id ) 
     return jsonify(result="OK", epochtime=epochtime)
 
-  elif switchpgn != "" and len(dimmerpgns) == 0 and len(timmerpgns) == 0:
+  elif switchpgn != "" and len(dimmerpgns) == 0 and len(timmerpgns) == 0 and len(pgnfilters) == 0:
     log.info("events_endpoint sending switchpgn %s", switchpgn )  
     #cache.delete(cache=device_id, key="switch_0")
     return jsonify(result="OK", switch=switchpgn, epochtime=epochtime)
 
-  elif switchpgn == "" and len(dimmerpgns) != 0 and len(timmerpgns) == 0:
+  elif switchpgn == "" and len(dimmerpgns) != 0 and len(timmerpgns) == 0 and len(pgnfilters) == 0:
     log.info("events_endpoint sending dimmer key %s", dimmeritem )
     #cache.delete(cache=device_id, key="dimmer")
     return jsonify(result="OK", dimmer=dimmerpgns, epochtime=epochtime)
 
-  elif switchpgn == "" and len(dimmerpgns) != 0 and len(timmerpgns) != 0:
+  elif switchpgn == "" and len(dimmerpgns) != 0 and len(timmerpgns) != 0 and len(pgnfilters) == 0:
     log.info("events_endpoint sending dimmer key %s", dimmeritem )
     #cache.delete(cache=device_id, key="dimmer")
     return jsonify(result="OK", dimmer=dimmerpgns, timmer=timmerpgns,  epochtime=epochtime)  
 
 
-  elif switchpgn == "" and len(dimmerpgns) == 0 and len(timmerpgns) != 0:
+  elif switchpgn == "" and len(dimmerpgns) == 0 and len(timmerpgns) != 0 and len(pgnfilters) == 0:
     log.info("events_endpoint sending timmer key %s", timmerpgns )
     #cache.delete(cache=device_id, key="dimmer")
     return jsonify(result="OK", timmer=timmerpgns, epochtime=epochtime)
+
+  elif switchpgn == "" and len(dimmerpgns) == 0 and len(timmerpgns) == 0 and len(pgnfilters) != 0:
+    log.info("events_endpoint sending dimmer key %s", dimmeritem )
+    #cache.delete(cache=device_id, key="dimmer")
+    return jsonify(result="OK", pgnfilters=pgnfilters, epochtime=epochtime)
+  
 
   # ######################################################
   # finally we always return the current time in the responce
@@ -26761,6 +26841,97 @@ def freeboard_ac_status_array():
     #return jsonify(status='error', update=False )
     callback = request.args.get('callback')
     return '{0}({1})'.format(callback, {'update':'False', 'status':'error' })
+
+
+# ######################################################
+# called from sqs_poller when it ques a set switch command via timmer task list
+# #####################################################
+
+@app.route('/setpgnfilterapi')
+@cross_origin()
+def setpgnfilterapi():
+  deviceapikey = request.args.get('deviceapikey', "")
+  deviceid = request.args.get('deviceid', "")
+  pgnfilter_id = request.args.get('pgn', "255")
+  pgnfilter_state = request.args.get('state', "0")
+  pgnfilter_source = request.args.get('source', "255")
+  pgnfilter_rate = request.args.get('rate', "255")
+
+  if deviceapikey != "":
+    deviceid = getedeviceid(deviceapikey)
+
+  elif deviceid == "":
+    return jsonify(result="Error", pgnfilter=pgnfilter_id)
+    
+  log.info("setpgnfilterapi deviceid %s", deviceid)
+  #log.info("sendswitchapi switchpgn %s", switchpgn)
+  
+  if deviceid == "":
+    return jsonify(result="Error", pgnfilter=pgnfilter_id)
+
+
+  pgnfilteritem=""
+
+
+  try:
+    #switchitem = mc.get(deviceid + '_switch_'+str(instance))
+    pgnfilteritem = mc.get(deviceid + '_pgnfilters')
+
+    log.info('setpgnfilterapi - MemCache   deviceid %s payload %s:  ', deviceid, pgnfilteritem)
+
+  except NameError as e:
+    log.info('setpgnfilterapi - MemCache NameError %s:  ' % str(e))
+
+    
+  except:
+    pgnfilteritem = ""
+    log.info('setpgnfilterapi - MemCache error  deviceid %s payload %s:  ', deviceid, pgnfilteritem)
+    e = sys.exc_info()[0]
+    log.info('setpgnfilterapi - MemCache error %s:  ' % e)
+
+
+  newpgnfilteritem=[]      
+  if pgnfilteritem != "" and pgnfilteritem != "" and pgnfilteritem is not None:
+    log.info("setpgnfilterapi - IronCache  key exists %s", pgnfilteritem)
+    #jsondata = json.loads(switchitem)
+    jsondata = pgnfilteritem
+    for item in jsondata:
+      newpgnfilteritem.append(item)
+    
+  pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source', pgnfilter_rate':pgnfilter_rate}
+  newpgnfilteritem.append(pgnfilter)
+  log.info("setpgnfilterapi - MemCache  new key  %s", json.dumps(pgnfilter))
+
+   
+  # Put an item
+  #cache.put(cache="001EC0B415BF", key="switch", value="$PCDIN,01F20E,00000000,00,0055000000FFFFFF*23")
+  #cache.put(cache="001EC0B415BF", key="switch", value=switchpgn )
+  #switchpgn = {'instance':instance, 'switchid':switchid, 'switchvalue':switchvalue}
+  log.info("Cache put pgnfilter key %s", newpgnfilteritem)
+  log.info("setpgnfilterapi - Cache  put key %s", "pgnfilters_"+str(pgnfilter_id))
+  #item=cache.put(cache=deviceid, key="switch_"+str(instance), value=newswitchitem )
+  #log.info("IronCache response key %s", item)
+
+  try:
+    #mc.set(deviceid + "_switch_"+str(instance) , newswitchitem, time=600)
+    mc.set(deviceid + "_pgnfilters" , newpgnfilteritem, time=600)
+    log.info('setpgnfilterapi - MemCache  set deviceid %s payload %s:  ', deviceid, newpgnfilteritem)
+
+  except NameError as e:
+    log.info('setpgnfilterapi - MemCache set NameError %s:  ' % str(e))
+
+    
+  except:
+    newswitchitem = ""
+    log.info('setpgnfilterapi - MemCache set error  deviceid %s payload %s:  ', deviceid, newpgnfilteritem)
+    e = sys.exc_info()[0]
+    log.info('setpgnfilterapi - MemCache set error %s:  ' % e)
+
+
+  
+  return jsonify(result="OK", pgnfilter=newpgnfilteritem)
+
+
 
 
 # ######################################################
