@@ -26924,7 +26924,7 @@ def setpgnfilterapi():
 
 
   
-  return jsonify(result="OK", pgnfilter=newpgnfilteritem)
+  return jsonify(result="OK", pgnfilters=newpgnfilteritem)
 
 
 
