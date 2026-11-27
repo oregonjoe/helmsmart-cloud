@@ -25638,28 +25638,23 @@ def events_endpoint(device_id, partition):
 
   elif switchpgn != "" and len(dimmerpgns) == 0 and len(timmerpgns) == 0 and len(pgnfilters) == 0:
     log.info("events_endpoint sending switchpgn %s", switchpgn )  
-    #cache.delete(cache=device_id, key="switch_0")
     return jsonify(result="OK", switch=switchpgn, epochtime=epochtime)
 
   elif switchpgn == "" and len(dimmerpgns) != 0 and len(timmerpgns) == 0 and len(pgnfilters) == 0:
     log.info("events_endpoint sending dimmer key %s", dimmeritem )
-    #cache.delete(cache=device_id, key="dimmer")
     return jsonify(result="OK", dimmer=dimmerpgns, epochtime=epochtime)
 
   elif switchpgn == "" and len(dimmerpgns) != 0 and len(timmerpgns) != 0 and len(pgnfilters) == 0:
     log.info("events_endpoint sending dimmer key %s", dimmeritem )
-    #cache.delete(cache=device_id, key="dimmer")
     return jsonify(result="OK", dimmer=dimmerpgns, timmer=timmerpgns,  epochtime=epochtime)  
 
 
   elif switchpgn == "" and len(dimmerpgns) == 0 and len(timmerpgns) != 0 and len(pgnfilters) == 0:
     log.info("events_endpoint sending timmer key %s", timmerpgns )
-    #cache.delete(cache=device_id, key="dimmer")
     return jsonify(result="OK", timmer=timmerpgns, epochtime=epochtime)
 
   elif switchpgn == "" and len(dimmerpgns) == 0 and len(timmerpgns) == 0 and len(pgnfilters) != 0:
-    log.info("events_endpoint sending dimmer key %s", dimmeritem )
-    #cache.delete(cache=device_id, key="dimmer")
+    log.info("events_endpoint sending pgnfilter key %s", pgnfilters )
     return jsonify(result="OK", pgnfilters=pgnfilters, epochtime=epochtime)
   
 
