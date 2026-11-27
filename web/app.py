@@ -25571,7 +25571,7 @@ def events_endpoint(device_id, partition):
   pgnfilter=""
   # Memcacher get
   try:
-    pgnfilteritems = mc.get(device_id + '_pgnfiters' )
+    pgnfilteritems = mc.get(device_id + '_pgnfilters' )
     log.info('events_endpoint - MemCache pgnfilter get  deviceid %s payload %s:  ', device_id, pgnfilteritems)
 
   except:
@@ -25606,7 +25606,7 @@ def events_endpoint(device_id, partition):
 
     # Memcacher delete
     try:
-      mc.delete(device_id + '_pgnfiters' )
+      mc.delete(device_id + '_pgnfilters' )
       log.info('events_endpoint - MemCache pgnfilter delete  deviceid %s payload %s:  ', device_id, pgnfilters)
       
     except:
