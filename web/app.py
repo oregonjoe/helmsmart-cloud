@@ -24661,7 +24661,7 @@ def make_pgnfilter(pgnfilterid, pgnfilterstate, pgnfiltersource, pgnfilterrate):
   #construct pgnfilter
   #dimmerpgn = "$PCDIN,00FF09,00000000,00,99E1"
   pgnfilter = "$00FF09#"
-  pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterid)  
+  pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterid)) 
   pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterstate))
   pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfiltersource))  
   pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterrate))
