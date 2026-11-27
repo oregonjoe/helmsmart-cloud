@@ -25602,7 +25602,7 @@ def events_endpoint(device_id, partition):
       pgnfilter = make_pgnfilter(pgnfilterid, pgnfilterstate, pgnfiltersource, pgnfilterrate)
       log.info("events_endpoint get make pgnfilter %s", pgnfilter )
       #add to list
-      pgnfilters = append(pgnfilter)
+      pgnfilters.append(pgnfilter)
 
     # Memcacher delete
     try:
