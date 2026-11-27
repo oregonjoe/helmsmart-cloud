@@ -26898,7 +26898,7 @@ def setpgnfilterapi():
     for item in jsondata:
       newpgnfilteritem.append(item)
     
-  pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source', pgnfilter_rate':pgnfilter_rate}
+  pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source, pgnfilter_rate':pgnfilter_rate}
   newpgnfilteritem.append(pgnfilter)
   log.info("setpgnfilterapi - MemCache  new key  %s", json.dumps(pgnfilter))
 
