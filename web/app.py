@@ -24655,16 +24655,17 @@ def make_dimmerpgn(statusvalues, dimmerinstance, dimmerid, dimmervalue, huevalue
 
   return dimmerpgn
 
-def make_pgnfilter(pgnfilterid, pgnfilterstate, pgnfiltersource, pgnfilterrate):
-
+def make_pgnfilter(pgnfilterid, pgnfilterstate, pgnfiltersource, pgnfilterrate, pgnfilterexsourceindex, pgnfilterexsource):
 
   #construct pgnfilter
   #dimmerpgn = "$PCDIN,00FF09,00000000,00,99E1"
   pgnfilter = "$00FF09#"
-  pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterid)) 
-  pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterstate))
-  pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfiltersource))  
-  pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterrate))
+  pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterid))                         # PGN Lookup index
+  pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterstate))                    # PGN Filter rate devide
+  pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfiltersource))                  # PGN Source to include only
+  pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterrate))                      # PGN Filter rate devide
+  pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterexsourceindex))       # PGN Filter exclude sources index
+  pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterexsource))               # PGN source to exclude all
   pgnfilter = pgnfilter + "*56"
 
   return pgnfilter
@@ -25587,6 +25588,7 @@ def events_endpoint(device_id, partition):
 
     log.info("events_endpoint get pgnfilteritems key %s", pgnfilteritems )
 
+
     #for each event make a new Switch PGN that adds in the previous events
     for data in pgnfilteritems:
       log.info("events_endpoint get pgnfilter data %s ", data)
@@ -25597,9 +25599,11 @@ def events_endpoint(device_id, partition):
       pgnfilterstate = int(data['pgnfilter_state'])
       pgnfiltersource = int(data['pgnfilter_source'])
       pgnfilterrate = int(data['pgnfilter_rate'])
+      pgnfilterexsourceindex = int(data['pgnfilter_exsource_index'])
+      pgnfilterexsource = int(data['pgnfilter_exsource'])
       # append switch events so we write them once
       #pgnfilter = make_switchpgn(statusvalues, switchinstance,switchid,switchvalue)
-      pgnfilter = make_pgnfilter(pgnfilterid, pgnfilterstate, pgnfiltersource, pgnfilterrate)
+      pgnfilter = make_pgnfilter(pgnfilterid, pgnfilterstate, pgnfiltersource, pgnfilterrate, pgnfilterexsourceindex, pgnfilterexsource)
       log.info("events_endpoint get make pgnfilter %s", pgnfilter )
       #add to list
       pgnfilters.append(pgnfilter)
@@ -26851,6 +26855,8 @@ def setpgnfilterapi():
   pgnfilter_state = request.args.get('state', "0")
   pgnfilter_source = request.args.get('source', "255")
   pgnfilter_rate = request.args.get('rate', "255")
+  pgnfilter_exsource_index = request.args.get('exindex', "255")
+  pgnfilter_exsource = request.args.get('exsource', "255")
 
   if deviceapikey != "":
     deviceid = getedeviceid(deviceapikey)
@@ -26892,8 +26898,9 @@ def setpgnfilterapi():
     jsondata = pgnfilteritem
     for item in jsondata:
       newpgnfilteritem.append(item)
+
     
-  pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source, 'pgnfilter_rate':pgnfilter_rate}
+  pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source, 'pgnfilter_rate':pgnfilter_rate, 'pgnfilter_exsource_index':pgnfilter_exsource_index, 'pgnfilter_exsource':pgnfilter_exsource}
   newpgnfilteritem.append(pgnfilter)
   log.info("setpgnfilterapi - MemCache  new key  %s", json.dumps(pgnfilter))
 
