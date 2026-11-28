@@ -703,36 +703,6 @@ function StartUpMyScript()
 	
 
 
-      AccountDataFolder = GetCookie(CookiePrefix + 'Account');
-      // alert('AccountDataFolder  ' + AccountDataFolder );
-
-      if (AccountDataFolder == null) {
-          AccountDataFolder = "000000000000"; 
-          AccountType = 1;
-          ConfigOptions = 0;
-          //document.getElementById("XMLFilesSelect").selectedIndex = 0;
-          
-      }
-      else
-      {
-          var myStringArray
-          myStringArray = AccountDataFolder.split(":");
-          if(myStringArray.length != 0)
-          {
-              AccountDataFolder = myStringArray[0];
-              AccountType = myStringArray[1];
-              ConfigOptions = myStringArray[2];
-              //document.getElementById("XMLFilesSelect").selectedIndex =0;
-          }
-          else
-          {
-              AccountDataFolder = "000000000000";
-              AccountType = 1;
-              ConfigOptions = 0;
-              //document.getElementById("XMLFilesSelect").selectedIndex = 0;
-
-          }
-      }
 	  
 	  
 	  
@@ -832,7 +802,7 @@ function StartUpMyScript()
 
     ParameterInit = true;
     //   InitalizePageDials();
-InitializePGNNumberOptionList(64);
+	InitializePGNNumberOptionList(64);
 
 }
 
