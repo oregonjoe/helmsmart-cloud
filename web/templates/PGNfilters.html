@@ -107,7 +107,9 @@ select option {
 	{
 		
 	  // Break out if no more images
-		if (index==imgAddresses.length) { newAJAXCommand('wificonfig.xml?mode=2', initializewifivars, false); return; }
+		//if (index==imgAddresses.length) { newAJAXCommand('wificonfig.xml?mode=2', initializewifivars, false); return; }
+		if (index==imgAddresses.length) { initializewifivars; return; }
+		
 	
 		 var logo_image = document.getElementById("img"+index);
 		
@@ -127,7 +129,7 @@ select option {
 
 </head>
 
-<body onload="loadmyimages(0);">
+ <body style="width: 100%; height: 100%; margin: 0;" onload ="StartUpMyScript(); " >
  
 
 		<table style="width: 800px">
@@ -632,10 +634,214 @@ select option {
  
 <script type="text/javascript" >
 
+<script type="text/javascript">
+	const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+	var gAnalogStr = "00000000";
+	var chunkindex=0;
+	var gversionSubstrings
+    var device;
+    var mydata = new String();
+    var myDeviceID;
+    var AccountInit = false;
+    var ParameterInit = false;
+    var myuserid;
+	var myVersionString = "1.9.3.7.28"
+	var deviceAPIkeys = new Array();
+	
+	var gAWSuserid = "";
+	var gAWSAccessToken="";
+	var gAWSDomain = "";
+	var gAWSClientID = "";
+	var gAWSUseid = "";
+	var gAWSUsername = "";
+	var gAWSPhone="";
+	var gAWSAccountType = "User";	
+	var gUserEmail = 'guest@helmsmart.com';
+	var gUserID = "";
+	
+	let gFileHandle;
+	var gFileName =  ""
+	var gCalFileContents = "";
+	var gDescription = "";
+	var gType = "";
+	var gUnits = "";
+	var gResolution = "";
+	var gMin = "";
+	var gMax = "";
+	var gFileSource = "SPIFFS";
+	var gADCchannel=0;
+	var gCurrentFile = "Not_Defined.xml"
+		
+	var CookiePrefix = "SGG4CONFIG";	
+	var CurrentDialID;
+
+	var DialPGNInstance = new Array(0,0,0,0,0,0,0,0); 
+
+	var DialPGNNumber = new Array("127489","127489","127489","127489","127489","127489","127489","127489"); 
+	var DialPGNSetValue = new Array("","","","","","","",""); 
+	var DialPGNParameter = new Array(0,0,0,0,0,0,0,0); 
+	var gnumOfZones = 12;
+	var TemperatureInstanceStrings = new Array("Sea Temp", "Outside", "Inside", "Engine Room","Cabin", "Live Well", "Bait Well", "Refigeration", "Heating", "Dew Point", "Wind Chill A", "Wind Chill T", "Heat Index", "Freezer", "EGT ", "---");
+	
+	var gSetADCChannel = "";
+	var gSetADCCalXMLFileName = "";
+
+	var imgAddresses=["images/CDI_Logo.jpg", "images/SeaSmartBanner.jpg", "images/SeaSmartG3Logo.jpg" ];
+	
+	var SSG4PinMap = new Array("PIN B6","PIN B16","PIN B7","PIN B17","PIN B4","PIN B14","PIN B5","PIN B15","PIN B18","PIN B8","PIN B3","PIN B13","PIN B00","PIN A6","PIN A5","PIN A4","PIN B20","PIN B10","PIN B19","PIN B9"); 
+	
+		
+function StartUpMyScript()
+{
+    var x
+    var i;
+    var tempXMLdata;
+    var XMLFile;
+    var DialIndex=0;
+    var CanvasIndex=0;
+	var adcchannel;
+	
+
+
+      AccountDataFolder = GetCookie(CookiePrefix + 'Account');
+      // alert('AccountDataFolder  ' + AccountDataFolder );
+
+      if (AccountDataFolder == null) {
+          AccountDataFolder = "000000000000"; 
+          AccountType = 1;
+          ConfigOptions = 0;
+          document.getElementById("XMLFilesSelect").selectedIndex = 0;
+          
+      }
+      else
+      {
+          var myStringArray
+          myStringArray = AccountDataFolder.split(":");
+          if(myStringArray.length != 0)
+          {
+              AccountDataFolder = myStringArray[0];
+              AccountType = myStringArray[1];
+              ConfigOptions = myStringArray[2];
+              document.getElementById("XMLFilesSelect").selectedIndex =0;
+          }
+          else
+          {
+              AccountDataFolder = "000000000000";
+              AccountType = 1;
+              ConfigOptions = 0;
+              document.getElementById("XMLFilesSelect").selectedIndex = 0;
+
+          }
+      }
+	  
+	  
+	  
+	  // AccountDataFolder = GetCookie(CookiePrefix + 'Account');
+    // Initialize Device ID droup down list
+    // InitializeDeviceOptionList();
+
+    myuserid = "0";
+    {% if session['userid'] %}
+    myuserid = "{{session['userid']}}";
+    {% else %}
+    myuserid = "0";
+    {% endif %}
+
+
+		
+
+
+
+
+
+
+    // set up Server Account Type
+
+    SetServerType( 1);
+	
+	
+	      // Initialize the User ID from the Session variable
+	{% if session['aws_username'] %}
+		gAWSUsername = "{{session['aws_username']}}";
+	{% endif %}
+	
+	
+	{% if session['aws_domain'] %}
+		gAWSDomain = "{{session['aws_domain']}}";
+	{% endif %}
+		
+	{% if session['aws_clientid'] %}
+		gAWSClientID = "{{session['aws_clientid']}}";
+	{% endif %}
+		
+
+    {% if session['aws_userid'] %}
+		gAWSuserid = "{{session['aws_userid']}}";
+    {% endif %}
+	
+
+	
+    {% if session['username'] %}
+		gUserEmail = "{{session['username']}}";
+    {% endif %}
+	
+	
+	{% if session['userid'] %}
+		gUserID = "{{session['userid']}}";
+    {% endif %}
+	
+	
+    {% if session['aws_email'] %}
+		gUserEmail = "{{session['aws_email']}}";
+    {% endif %}
+	
+	{% if session['aws_phone'] %}
+		gAWSPhone = "{{session['aws_phone']}}";
+    {% endif %}
+	
+	{% if session['aws_account_type'] %}
+		gAWSAccountType = "{{session['aws_account_type']}}";
+    {% endif %}
+	
+	
+	
+	{% if session['aws_email_verified'] %}
+		gAWSEmailVerified = "{{session['aws_email_verified']}}";
+    {% endif %}
+
+    {% if session['aws_phone_verified'] %}
+		gAWSPhoneVerified = "{{session['aws_phone_verified']}}";
+    {% endif %}
+	
+   
+
+      if (myuserid == null)
+      {
+         myuserid = "0";
+      }
+      else
+      {
+          getDeviceList(gUserEmail);
+          //getDeviceParamList(myuserid);
+      }
+	
+	
+
+
+
+
+    ParameterInit = true;
+    //   InitalizePageDials();
+
+
+}
+
+
+
 function getConfigVars()
 {
 
-newAJAXCommand('wificonfig.xml?mode=2', initializewifivars, false)
+//newAJAXCommand('wificonfig.xml?mode=2', initializewifivars, false)
 
 
 }
