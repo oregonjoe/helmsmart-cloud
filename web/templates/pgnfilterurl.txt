@@ -1,0 +1,28 @@
+https://www.helmsmart-cloud.com/setswitchapi?deviceid=0CDC7E871670&instance=15&switchid=0&switchvalue=0&_=1795804401538
+
+{
+  "result": "OK",
+  "switch": [
+    {
+      "instance": "15",
+      "switchid": "0",
+      "switchvalue": "0"
+    }
+  ]
+}
+
+https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid=0CDC7E871670&pgn=1&state=1&source=25&rate=16&_=1795804401538
+
+https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid=0CDC7E871670&pgn=2&state=1&source=255&rate=4&_=1795804401538
+
+https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid=0CDC7E871670&pgn=8&state=1&source=255&rate=6&_=1795804401538
+
+https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid=0CDC7E871670&pgn=8&state=0&source=255&rate=6&_=1795804401538
+
+
+
+https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid=0CDC7E871670&pgn=255&state=0&source=255&rate=6&_=1795804401538
+
+https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid=0CDC7E871670&pgn=255&state=1&source=255&rate=6&_=1795804401538
+
+https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid=0CDC7E871670&pgn=255&state=1&source=255&rate=6&exindex=1&exsource=5&_=1795804401538

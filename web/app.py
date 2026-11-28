@@ -3631,6 +3631,13 @@ def downloads():
     features = [],
   )
 
+@app.route('/pgnfilters')
+def pgnfilters():
+
+  return render_template(
+    'PGNfilters.html',
+    features = [],
+  )
 
 @app.route('/alertsmart')
 def alertsmart():
