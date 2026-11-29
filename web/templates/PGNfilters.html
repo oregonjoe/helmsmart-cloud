@@ -972,9 +972,26 @@ var myN2Kdata;
 
 function setPGNRate(PGNIndex){
 
-	var PGNNumberSelectID = 'PGNRate' + PGNIndex;
+	//var PGNNumberSelectID = 'PGNRate' + PGNIndex;
 	
-	var selectedIndex = document.getElementById(PGNNumberSelectID).selectedIndex
+	//var selectedIndex = document.getElementById(PGNNumberSelectID).selectedIndex
+	
+	var PGNID = PGNIndex;
+	var  PGNEnableValue= 0;
+
+
+
+		
+		if(document.getElementById("PGNF" + PGNID).checked == true)
+		{
+			PGNEnableValue = 1;
+		}
+			
+	
+	var PGNSource = document.getElementById('PGNSource'+ PGNID).selectedIndex
+	
+	var PGNRate = document.getElementById('PGNRate'+ PGNID).selectedIndex
+
 	
 	$.blockUI({ 
      message: '<h1>updating list...</h1>',
@@ -989,26 +1006,34 @@ function setPGNRate(PGNIndex){
     color: '#fff'
     } });
 	
+	//newAJAXCommand('command.cgi?PGNEnableValueHB='+PGNEnableValueHB+'&PGNEnableValueLB='+PGNEnableValueLB);
+	//devicedataurl = "https://www.helmsmart-cloud.com/getuser?gettype=sgg4prefnames&userid=" + userid + "&deviceid=" + deviceid;
+	devicedataurl = "https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid="+ gAWSuserid + "&pgn="+ PGNID +"&state="+ PGNEnableValue +"&source="+ PGNSource +"&rate="+ PGNRate +"&exindex=255&exsource=255"
 	
-	    var xhttp = new XMLHttpRequest();
-        xhttp.onreadystatechange = function() {
-            if (xhttp.readyState == 4) {
-                if (xhttp.status == 200) {
-                    document.open();
-                    document.write(xhttp.responseText);
-                    document.close();
-                } else if (xhttp.status == 0) {
-                    alert("Server closed the connection abruptly!");
-                    location.reload()
-                } else {
-                    alert(xhttp.status + " Error!\n" + xhttp.responseText);
-                    location.reload()
-                }
-            }
-        };
-   
-        xhttp.open("GET", 'command.cgi?PGNRateId='+PGNIndex+'&PGNRateIndex='+selectedIndex, true);
-        xhttp.send(null);
+   return $.ajax({
+					   //async: false,
+					   cache: false,
+					   url: devicedataurl,
+					   dataType: "json",
+					   timeout: 30000,
+					   statusCode: {    
+					   	404: function() {      alert( "page not found" );    }, 
+					   	200: function() {      } 
+					   	 },
+					   success: function(response) {
+					   		handleupdatePGNfilters(response)
+					   },
+					   complete: function() {  
+		                      // unblock when remote call returns 
+		                      // document.getElementById("SearchStatus").innerHTML = "Search Complete";
+		                    //   ShowGraphSmartChart(gindex);
+		                	//$.unblockUI();   
+		            	}, 
+		            	error: function(request,status,errorThrown) {  
+		                          //document.getElementById("SearchStatus").innerHTML = "Search Error";
+		               		$.unblockUI();   
+		            	} 
+		 		  });
 	
 	
 
@@ -1016,13 +1041,27 @@ function setPGNRate(PGNIndex){
 
 function setPGNSourceEnable(PGNIndex){
 
-		var PGNNumberSelectID = 'PGNSource' + PGNIndex;
+	//var PGNNumberSelectID = 'PGNSource' + PGNIndex;
+	//var selectedIndex = document.getElementById(PGNNumberSelectID).selectedIndex;
 	
+	var PGNID = PGNIndex;
+	var  PGNEnableValue= 0;
+
+
+
+		
+		if(document.getElementById("PGNF" + PGNID).checked == true)
+		{
+			PGNEnableValue = 1;
+		}
+			
+	
+	var PGNSource = document.getElementById('PGNSource'+ PGNID).selectedIndex
+	
+	var PGNRate = document.getElementById('PGNRate'+ PGNID).selectedIndex
 
 	
-	var selectedIndex = document.getElementById(PGNNumberSelectID).selectedIndex;
-	
-		$.blockUI({ 
+	$.blockUI({ 
      message: '<h1>updating list...</h1>',
     css: {
     border: 'none',
@@ -1035,26 +1074,35 @@ function setPGNSourceEnable(PGNIndex){
     color: '#fff'
     } });
 	
+	//newAJAXCommand('command.cgi?PGNEnableValueHB='+PGNEnableValueHB+'&PGNEnableValueLB='+PGNEnableValueLB);
+	//devicedataurl = "https://www.helmsmart-cloud.com/getuser?gettype=sgg4prefnames&userid=" + userid + "&deviceid=" + deviceid;
+	devicedataurl = "https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid="+ gAWSuserid + "&pgn="+ PGNID +"&state="+ PGNEnableValue +"&source="+ PGNSource +"&rate="+ PGNRate +"&exindex=255&exsource=255"
 	
-	    var xhttp = new XMLHttpRequest();
-        xhttp.onreadystatechange = function() {
-            if (xhttp.readyState == 4) {
-                if (xhttp.status == 200) {
-                    document.open();
-                    document.write(xhttp.responseText);
-                    document.close();
-                } else if (xhttp.status == 0) {
-                    alert("Server closed the connection abruptly!");
-                    location.reload()
-                } else {
-                    alert(xhttp.status + " Error!\n" + xhttp.responseText);
-                    location.reload()
-                }
-            }
-        };
-   
-        xhttp.open("GET", 'command.cgi?PGNSourceEnableId='+PGNIndex+'&PGNSourceEnableIndex='+selectedIndex, true);
-        xhttp.send(null);
+   return $.ajax({
+					   //async: false,
+					   cache: false,
+					   url: devicedataurl,
+					   dataType: "json",
+					   timeout: 30000,
+					   statusCode: {    
+					   	404: function() {      alert( "page not found" );    }, 
+					   	200: function() {      } 
+					   	 },
+					   success: function(response) {
+					   		handleupdatePGNfilters(response)
+					   },
+					   complete: function() {  
+		                      // unblock when remote call returns 
+		                      // document.getElementById("SearchStatus").innerHTML = "Search Complete";
+		                    //   ShowGraphSmartChart(gindex);
+		                	//$.unblockUI();   
+		            	}, 
+		            	error: function(request,status,errorThrown) {  
+		                          //document.getElementById("SearchStatus").innerHTML = "Search Error";
+		               		$.unblockUI();   
+		            	} 
+		 		  });
+	
 		
 		
 		
@@ -1215,7 +1263,52 @@ function refreshPage()
 // Force the browser to grab a completely new version by changing the query string
 //window.location.href = window.location.pathname + window.location.search + (window.location.search ? '&' : '?') + 't=' + Date.now();
 
-window.location.href = window.location.pathname;
+//window.location.href = window.location.pathname;
+
+	$.blockUI({ 
+     message: '<h1>updating list...</h1>',
+    css: {
+    border: 'none',
+    padding: '15px',
+    backgroundColor: '#000',
+
+    '-webkit-border-radius': '10px',
+    '-moz-border-radius': '10px',
+    opacity: .5,
+    color: '#fff'
+    } });
+	
+	//newAJAXCommand('command.cgi?PGNEnableValueHB='+PGNEnableValueHB+'&PGNEnableValueLB='+PGNEnableValueLB);
+	//devicedataurl = "https://www.helmsmart-cloud.com/getuser?gettype=sgg4prefnames&userid=" + userid + "&deviceid=" + deviceid;
+	devicedataurl = "https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid="+ gAWSuserid + "&pgn="+ PGNID +"&state="+ 255 +"&source="+ 255 +"&rate="+ 255 +"&exindex=255&exsource=255"
+	
+   return $.ajax({
+					   //async: false,
+					   cache: false,
+					   url: devicedataurl,
+					   dataType: "json",
+					   timeout: 30000,
+					   statusCode: {    
+					   	404: function() {      alert( "page not found" );    }, 
+					   	200: function() {      } 
+					   	 },
+					   success: function(response) {
+					   		handleupdatePGNfilters(response)
+					   },
+					   complete: function() {  
+		                      // unblock when remote call returns 
+		                      // document.getElementById("SearchStatus").innerHTML = "Search Complete";
+		                    //   ShowGraphSmartChart(gindex);
+		                	//$.unblockUI();   
+		            	}, 
+		            	error: function(request,status,errorThrown) {  
+		                          //document.getElementById("SearchStatus").innerHTML = "Search Error";
+		               		$.unblockUI();   
+		            	} 
+		 		  });
+				  
+				  
+				  
 
 }
 
