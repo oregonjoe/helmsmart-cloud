@@ -1064,7 +1064,7 @@ function handleUpdatePGNFilterList(deviceid)
 
 	$.unblockUI();
 
-
+/*
     $.blockUI({ 
 		 message: '<h1>waiting for update ...</h1>',    
 		 css: {             
@@ -1077,7 +1077,7 @@ function handleUpdatePGNFilterList(deviceid)
 		 opacity: .5,             
 		 color: '#fff'         
 		 } }); 
-		 
+	*/	 
 
 }
 function updatePGNFilterList(deviceid)
@@ -1450,6 +1450,19 @@ function handleupdatePGNfilters(response)
 {
 
  	$.unblockUI();
+	
+	    $.blockUI({ 
+		 message: '<h1>waiting for update ...</h1>',    
+		 css: {             
+		 border: 'none',             
+		 padding: '15px',             
+		 backgroundColor: '#000', 
+			
+		 '-webkit-border-radius': '10px',             
+		 '-moz-border-radius': '10px',             
+		 opacity: .5,             
+		 color: '#fff'         
+		 } }); 
 
 }
 
@@ -1519,6 +1532,9 @@ function updatePGNfilters(index)
 
 }
 
+
+
+
 function refreshPage()
 {
 // Force the browser to grab a completely new version by changing the query string
@@ -1572,6 +1588,13 @@ function refreshPage()
 				  
 
 }
+function handleEnableAllPGNs(response)
+{
+
+	$.unblockUI();  
+
+}
+
 
 function enableAllPGNs()
 {
@@ -1590,28 +1613,36 @@ function enableAllPGNs()
     } });
 	
 	//newAJAXCommand('command.cgi?PGNEnableValueHB='+PGNEnableValueHB+'&PGNEnableValueLB='+PGNEnableValueLB);
-
+	//devicedataurl = "https://www.helmsmart-cloud.com/getuser?gettype=sgg4prefnames&userid=" + userid + "&deviceid=" + deviceid;
+	devicedataurl = "https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid="+ gAWSuserid + "&pgn=63&state=1";
 	
-	    var xhttp = new XMLHttpRequest();
-        xhttp.onreadystatechange = function() {
-            if (xhttp.readyState == 4) {
-                if (xhttp.status == 200) {
-                    document.open();
-                    document.write(xhttp.responseText);
-                    document.close();
-                } else if (xhttp.status == 0) {
-                    alert("Server closed the connection abruptly!");
-                    location.reload()
-                } else {
-                    alert(xhttp.status + " Error!\n" + xhttp.responseText);
-                    location.reload()
-                }
-            }
-        };
-        //xhttp.open("POST", upload_path, true);
-        //xhttp.send(filePath);
-        xhttp.open("GET", 'command.cgi?PGNEnableAll=true', true);
-        xhttp.send(null);
+   return $.ajax({
+					   //async: false,
+					   cache: false,
+					   url: devicedataurl,
+					   dataType: "json",
+					   timeout: 30000,
+					   statusCode: {    
+					   	404: function() {      alert( "page not found" );    }, 
+					   	200: function() {      } 
+					   	 },
+					   success: function(response) {
+					   		handleEnableAllPGNs(response)
+					   },
+					   complete: function() {  
+		                      // unblock when remote call returns 
+		                      // document.getElementById("SearchStatus").innerHTML = "Search Complete";
+		                    //   ShowGraphSmartChart(gindex);
+		                	//$.unblockUI();   
+		            	}, 
+		            	error: function(request,status,errorThrown) {  
+		                          //document.getElementById("SearchStatus").innerHTML = "Search Error";
+		               		$.unblockUI();   
+		            	} 
+		 		  });
+				  
+				  
+				  
 }
 
 
