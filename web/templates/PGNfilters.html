@@ -702,7 +702,7 @@ select option {
 	
 	var SSG4PinMap = new Array("PIN B6","PIN B16","PIN B7","PIN B17","PIN B4","PIN B14","PIN B5","PIN B15","PIN B18","PIN B8","PIN B3","PIN B13","PIN B00","PIN A6","PIN A5","PIN A4","PIN B20","PIN B10","PIN B19","PIN B9"); 
 	
-	var gBlockUITimeout = 10000;
+	var gBlockUITimeout = 2000;
 	
 		
 function StartUpMyScript()
@@ -1069,7 +1069,7 @@ function handleUpdatePGNFilterList(deviceid)
 
     $.blockUI({ 
 		 message: '<h1>waiting for update from device ...</h1>', 
-		 timeout: gBlockUITimeout, // Unblocks automatically after 5 seconds (2000ms)
+		 timeout: 90000, // Unblocks automatically after 5 seconds (2000ms)
 		 css: {             
 		 border: 'none',             
 		 padding: '15px',             
