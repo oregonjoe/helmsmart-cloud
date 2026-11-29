@@ -26906,7 +26906,7 @@ def setpgnfilterapi():
     for item in jsondata:
       newpgnfilteritem.append(item)
       
-
+  """
   if int(pgnfilter_id) < 64:    
     pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source, 'pgnfilter_rate':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
   elif int(pgnfilter_id) < 128:
@@ -26917,10 +26917,10 @@ def setpgnfilterapi():
     pgnfilter = {'pgnfilter_id':pgnfilter_id, 'unused1':pgnfilter_state, 'unused2':pgnfilter_source, 'unused3':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
   else:
     pgnfilter = {'pgnfilter_update':pgnfilter_id, 'unused1':pgnfilter_state, 'unused2':pgnfilter_source, 'unused3':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
+  """
 
 
-
-  #pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source, 'pgnfilter_rate':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
+  pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source, 'pgnfilter_rate':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
 
   newpgnfilteritem.append(pgnfilter)
   log.info("setpgnfilterapi - MemCache  new key  %s", json.dumps(pgnfilter))
