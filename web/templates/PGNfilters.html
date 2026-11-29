@@ -1120,7 +1120,7 @@ var myPGNCount;
 						document.getElementById(PGNHTMLtag).value =  parseInt(myPGNCount);
 					
 					}
-					else if((myPGNIndex < 64) && (myPGNIndex <144) )
+					else if((myPGNIndex >= 128) && (myPGNIndex < 144) )
 					{
 						myHexStr = "0x" + myPGNpayload.substr(6,2);
 						myPGNState = parseInt(myHexStr);
