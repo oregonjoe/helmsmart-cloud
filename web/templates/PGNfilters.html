@@ -827,7 +827,7 @@ function StartUpMyScript()
 	if(gAWSuserid != "")
 	{
 	
-		//updatePGNFilterList(gAWSuserid)
+		updatePGNFilterList(gAWSuserid)
 	}
 
 }
@@ -1064,7 +1064,7 @@ function handleUpdatePGNFilterList(deviceid)
 
 	$.unblockUI();
 
-/*
+
     $.blockUI({ 
 		 message: '<h1>waiting for update ...</h1>',    
 		 css: {             
@@ -1077,7 +1077,7 @@ function handleUpdatePGNFilterList(deviceid)
 		 opacity: .5,             
 		 color: '#fff'         
 		 } }); 
-		 */
+		 
 
 }
 function updatePGNFilterList(deviceid)
@@ -1159,7 +1159,7 @@ var PFindex;
 			if(myPGN == "00FF09") // check for custom PGNFilter pgn
 			{
 			
-				//$.unblockUI();
+				$.unblockUI();
 				
 				myPGNpayload = myPCDINvalues[4];
 				
