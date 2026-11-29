@@ -1053,6 +1053,79 @@ function ShowFirebaseData(mydata)
    
    
 }
+function handleUpdatePGNFilterList(deviceid)
+{
+
+	$.unblockUI();
+
+
+    $.blockUI({ 
+		 message: '<h1>waiting for update ...</h1>',    
+		 css: {             
+		 border: 'none',             
+		 padding: '15px',             
+		 backgroundColor: '#000', 
+			
+		 '-webkit-border-radius': '10px',             
+		 '-moz-border-radius': '10px',             
+		 opacity: .5,             
+		 color: '#fff'         
+		 } }); 
+
+}
+function updatePGNFilterList(deviceid)
+{
+
+    $.blockUI({ 
+		 message: '<h1>Getting PGN Filters...</h1>',    
+		 css: {             
+		 border: 'none',             
+		 padding: '15px',             
+		 backgroundColor: '#000', 
+			
+		 '-webkit-border-radius': '10px',             
+		 '-moz-border-radius': '10px',             
+		 opacity: .5,             
+		 color: '#fff'         
+		 } }); 
+
+
+
+
+	 var devicedataurl = "https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid=" + deviceid + "&pgn=255";
+	 
+	 
+	 
+      
+   return $.ajax({
+					   //async: false,
+					   cache: false,
+					   url: devicedataurl,
+					   dataType: "json",
+					   timeout: 30000,
+					   statusCode: {    
+					   	404: function() {      alert( "page not found" );    }, 
+					   	200: function() {      } 
+					   	 },
+					   success: function(response) {
+					   		handleUpdatePGNFilterList(response)
+					   },
+					   complete: function() {  
+		                      // unblock when remote call returns 
+		                      // document.getElementById("SearchStatus").innerHTML = "Search Complete";
+		                    //   ShowGraphSmartChart(gindex);
+		                	//$.unblockUI();   
+		            	}, 
+		            	error: function(request,status,errorThrown) {  
+		                          document.getElementById("SearchStatus").innerHTML = "Search Error";
+		               		$.unblockUI();   
+		            	} 
+		 		  });
+
+
+}	 
+
+
 
 function UpdatePGNValues( mydata)
 {
@@ -1078,6 +1151,9 @@ var myPGNCount;
 			myPGN = myPCDINvalues[1];
 			if(myPGN == "00FF09") // check for custom PGNFilter pgn
 			{
+			
+				$.unblockUI();
+				
 				myPGNpayload = myPCDINvalues[4];
 				
 				myHexStr = myPGNpayload.substr(0,4);

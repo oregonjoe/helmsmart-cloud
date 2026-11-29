@@ -26,3 +26,9 @@ https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid=0CDC7E871670&pgn=255&st
 https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid=0CDC7E871670&pgn=255&state=1&source=255&rate=6&_=1795804401538
 
 https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid=0CDC7E871670&pgn=255&state=1&source=255&rate=6&exindex=1&exsource=5&_=1795804401538
+
+https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid=0CDC7E871670&pgn=128&state=255&source=200&rate=255
+
+https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid=0CDC7E871670&pgn=16&state=0&source=255&rate=6
+
+https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid=0CDC7E871670&pgn=255
