@@ -25602,15 +25602,15 @@ def events_endpoint(device_id, partition):
       #json_data = json.loads(data)
       #log.info("events_endpoint get switch jsondata %s %s %s", json_data.instance,  json_data.switchid, json_data.switchvalue)
       #pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source', pgnfilter_rate':pgnfilter_rate}
-      pgnfilterid = int(data['pgnfilter_id'])
-      pgnfilterstate = int(data['pgnfilter_state'])
-      pgnfiltersource = int(data['pgnfilter_source'])
-      pgnfilterrate = int(data['pgnfilter_rate'])
-      pgnfilterexsourceindex = int(data['unused4'])
-      pgnfilterexsource = int(data['unused5'])
+      pgnfilterid = int(data.get('pgnfilter_id', '255'))
+      pgnfilterstate = int(data.get('pgnfilter_state', '255'))
+      pgnfiltersource = int(data.get('pgnfilter_source', '255'))
+      pgnfilterrate = int(data.get('pgnfilter_rate', '255'))
+      unused4 = int(data.get('unused4', '255'))
+      unused5 = int(data.get('unused5', '255'))
       # append switch events so we write them once
       #pgnfilter = make_switchpgn(statusvalues, switchinstance,switchid,switchvalue)
-      pgnfilter = make_pgnfilter(pgnfilterid, pgnfilterstate, pgnfiltersource, pgnfilterrate, pgnfilterexsourceindex, pgnfilterexsource)
+      pgnfilter = make_pgnfilter(pgnfilterid, pgnfilterstate, pgnfiltersource, pgnfilterrate, unused4, unused5)
       log.info("events_endpoint get make pgnfilter %s", pgnfilter )
       #add to list
       pgnfilters.append(pgnfilter)
