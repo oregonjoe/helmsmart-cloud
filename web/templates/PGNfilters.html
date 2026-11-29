@@ -1043,6 +1043,18 @@ function ShowFirebaseData(mydata)
 function UpdatePGNValues( values)
 {
 
+var myPCDINdata = mydata.split("\r\n");
+
+
+	for(index=0; index < (myPCDINdata.length); index++) //
+	{  
+		if(myPCDINdata[index].indexOf("$PCDIN") != -1)
+		{
+		
+		}
+		
+	}
+
 
 }
 
