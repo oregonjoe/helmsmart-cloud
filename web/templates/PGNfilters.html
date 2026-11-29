@@ -789,8 +789,19 @@ function StartUpMyScript()
       }
 	
 	
-
-
+       var config = {
+    apiKey: "AIzaSyD2HTSEWcIiUr9vn4YnG7_dQx2F19tMapQ",
+    authDomain: "helmsmart-ios-pcdin.firebaseapp.com",
+    databaseURL: "https://helmsmart-ios-pcdin.firebaseio.com",
+    storageBucket: "helmsmart-ios-pcdin.appspot.com",
+    messagingSenderId: "824876491410"
+  };
+   
+  
+  
+  firebase.initializeApp(config);
+	
+	InitalizeFirebase(gAWSuserid)
 
 
     ParameterInit = true;
@@ -966,6 +977,69 @@ var myN2Kdata;
 	}
 	
 
+
+
+}
+
+function InitalizeFirebase(gDeviceKey)
+{
+
+	
+	if(rootRef != null)
+		rootRef.off();
+
+
+    //FireBaseURL = "https://seasmart.firebaseio.com/events/" + AccountDataFolder + "/Alert/";
+	//FireBaseURL = "https://seasmart.firebaseio.com/events/" + gDeviceKey + "/Insert/";
+	 // FireBaseURL = "events/"  + gDeviceKey + "/Insert/"; 	
+	 FireBaseURL = "DEVICE/"  + gDeviceKey;
+	  
+    // alert(FireBaseURL);
+  //  fbdevice = new Firebase(FireBaseURL);
+  //  fbdevice.on('child_added', function(snapshot) {
+  //  ShowFirebaseData(snapshot.val());
+  //  });
+	
+	
+	rootRef = firebase.database().ref(FireBaseURL);
+	
+	
+    rootRef.on('value', function(snapshot) {
+    ShowFirebaseData(snapshot.val());
+    });
+	
+
+}
+
+
+
+
+function ShowFirebaseData(mydata)
+{
+
+
+ try{
+   //var myvalues = mydata.pushsmart;
+   //var myvalues = mydata.JSON;
+   var myvalues = mydata.PCDIN;
+   
+    if(myvalues != null)
+    {
+
+
+		UpdatePGNValues( myvalues)
+          
+  
+   }
+   }
+   catch(err)
+   {}
+   
+   
+}
+
+function UpdatePGNValues( values)
+{
 
 
 }
