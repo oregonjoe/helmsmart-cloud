@@ -1044,13 +1044,19 @@ function UpdatePGNValues( mydata)
 {
 
 var myPCDINdata = mydata.split("\r\n");
+var myPCDINvalues;
+var myPGN;
+var myPGNpayload;
 
 
 	for(index=0; index < (myPCDINdata.length); index++) //
 	{  
-		if(myPCDINdata[index].indexOf("$PCDIN") != -1)
-		{
 		
+		myPCDINvalues = myPCDINdata[index].split(",");
+		if(myPCDINvalues[0] == "$PCDIN")
+		{
+			myPGN = myPCDINvalues[1];
+			myPGNpayload = myPCDINvalues[1];
 		}
 		
 	}
