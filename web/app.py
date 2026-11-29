@@ -25606,8 +25606,8 @@ def events_endpoint(device_id, partition):
       pgnfilterstate = int(data['pgnfilter_state'])
       pgnfiltersource = int(data['pgnfilter_source'])
       pgnfilterrate = int(data['pgnfilter_rate'])
-      pgnfilterexsourceindex = int(data['pgnfilter_unused4'])
-      pgnfilterexsource = int(data['pgnfilter_unused5'])
+      pgnfilterexsourceindex = int(data['unused4'])
+      pgnfilterexsource = int(data['unused5'])
       # append switch events so we write them once
       #pgnfilter = make_switchpgn(statusvalues, switchinstance,switchid,switchvalue)
       pgnfilter = make_pgnfilter(pgnfilterid, pgnfilterstate, pgnfiltersource, pgnfilterrate, pgnfilterexsourceindex, pgnfilterexsource)
