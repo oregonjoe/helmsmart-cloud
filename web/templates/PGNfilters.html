@@ -132,6 +132,16 @@ select option {
 
  <body style="width: 100%; height: 100%; margin: 0;" onload ="StartUpMyScript(); " >
  
+ 
+		<center>
+	  {% if session['userid'] %}
+		 <a href="https://www.helmsmart-cloud.com" id="login" class="persona-button">
+		<span>HelmSmart: {{session['username']}}</span></a>
+	  {% else %}
+		<a href="https://www.helmsmart-cloud.com" id="login" class="persona-button">
+		  <span>HelmSmart: Guest</span></a>
+	  {% endif %}
+	  </center>
 
 		<table style="width: 800px">
 			<tr>
@@ -802,8 +812,12 @@ function StartUpMyScript()
   
   
   firebase.initializeApp(config);
+  
+	if(gAWSuserid != "")
+	{
 	
-	InitalizeFirebase(gAWSuserid)
+		InitalizeFirebase(gAWSuserid);
+	}
 
 
     ParameterInit = true;
