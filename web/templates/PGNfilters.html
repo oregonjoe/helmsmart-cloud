@@ -1061,6 +1061,11 @@ var myPCDINdata = mydata.split("\r\n");
 var myPCDINvalues;
 var myPGN;
 var myPGNpayload;
+var myPGNIndex;
+var myPGNIndex;
+var myPGNSource;
+var myPGNRate;
+var PGNHTMLtag;
 
 
 	for(index=0; index < (myPCDINdata.length); index++) //
@@ -1079,15 +1084,35 @@ var myPGNpayload;
 				{
 					myHexStr = "0x" + myPGNpayload.substr(4,2);
 					myPGNIndex = parseInt(myHexStr);
-						
-					myHexStr = "0x" + myPGNpayload.substr(6,2);
-					myPGNState = parseInt(myHexStr);
-
-					myHexStr = "0x" + myPGNpayload.substr(8,2);
-					myPGNSource = parseInt(myHexStr);
 					
-					myHexStr = "0x" + myPGNpayload.substr(10,2);
-					myPGNRate = parseInt(myHexStr);
+					if(myPGNIndex < 64)
+					{
+						
+						myHexStr = "0x" + myPGNpayload.substr(6,2);
+						myPGNState = parseInt(myHexStr);
+						
+						PGNID = "PGNF" + myPGNIndex.toString();
+				
+						if((myPGNState & 0x01) == 0x01)
+							document.getElementById(PGNID).checked = true;
+						else
+							document.getElementById(PGNID).checked = false;
+
+						myHexStr = "0x" + myPGNpayload.substr(8,2);
+						myPGNSource = parseInt(myHexStr);
+						
+						PGNHTMLtag = 'PGNSource'+ myPGNIndex.toString();
+						document.getElementById(PGNHTMLtag).selectedIndex = parseInt(myPGNSource);
+						
+						
+						myHexStr = "0x" + myPGNpayload.substr(10,2);
+						myPGNRate = parseInt(myHexStr);
+						
+						PGNHTMLtag = 'PGNRate'+ myPGNIndex.toString();
+						document.getElementById(PGNHTMLtag).selectedIndex = parseInt(myPGNRate);
+						
+					
+					}
 				
 				}
 					
