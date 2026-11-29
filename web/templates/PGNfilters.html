@@ -1179,7 +1179,7 @@ function updatePGNfilters(index)
 	
 	//newAJAXCommand('command.cgi?PGNEnableValueHB='+PGNEnableValueHB+'&PGNEnableValueLB='+PGNEnableValueLB);
 	//devicedataurl = "https://www.helmsmart-cloud.com/getuser?gettype=sgg4prefnames&userid=" + userid + "&deviceid=" + deviceid;
-	devicedataurl = "https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid="+ deviceid + "&pgn="+ PGNID +"&state="+ PGNEnableValue +"&source="+ PGNSource +"&rate="+ PGNRate +"&exindex=255&exsource=255"
+	devicedataurl = "https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid="+ gAWSuserid + "&pgn="+ PGNID +"&state="+ PGNEnableValue +"&source="+ PGNSource +"&rate="+ PGNRate +"&exindex=255&exsource=255"
 	
    return $.ajax({
 					   //async: false,
@@ -1294,11 +1294,12 @@ var tdSourceContent = '<select id="PGNSourceXX" name="PGNSourceXX"   style="widt
 
 	for(rowindex=0; rowindex < 64; rowindex++)
 	{
-
+		var selectid = "PGNSource" + rowindex  ;
 		var selectDDid = "PGN" + rowindex + "SOURCE" ;
 				var tablerow = tdSourceContent.replaceAll('XX',rowindex);
 			
 			document.getElementById(selectDDid).innerHTML =tablerow;
+			document.getElementById(selectid).selectedIndex = 255;
 	
 	}
 	
@@ -1323,11 +1324,13 @@ var tdRateContent = '<select id="PGNRateXX" name="PGNRateXX"   style="width: 55p
 	for(rowindex=0; rowindex < 64; rowindex++)
 	{
 
-		var selectDDid = "PGN" + rowindex + "RATE" ;
-				var tablerow = tdRateContent.replaceAll('XX',rowindex);
+			var selectid = "PGNRate" + rowindex  ;
+			var selectDDid = "PGN" + rowindex + "RATE" ;
+			
+			var tablerow = tdRateContent.replaceAll('XX',rowindex);
 			
 			document.getElementById(selectDDid).innerHTML =tablerow;
-	
+			document.getElementById(selectid).selectedIndex = 1;
 	}
 	
 	
