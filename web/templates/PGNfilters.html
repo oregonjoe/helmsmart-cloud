@@ -1056,7 +1056,10 @@ var myPGNpayload;
 		if(myPCDINvalues[0] == "$PCDIN")
 		{
 			myPGN = myPCDINvalues[1];
-			myPGNpayload = myPCDINvalues[4];
+			if(myPGN == "01FF09")
+			{
+				myPGNpayload = myPCDINvalues[4];
+			}
 		}
 		
 	}
