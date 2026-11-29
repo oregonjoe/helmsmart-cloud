@@ -26907,13 +26907,13 @@ def setpgnfilterapi():
       newpgnfilteritem.append(item)
       
 
-  if pgnfilter_id < 64:    
+  if int(pgnfilter_id) < 64:    
     pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source, 'pgnfilter_rate':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
-  elif pgnfilter_id < 128:
+  elif int(pgnfilter_id) < 128:
     pgnfilter = {'pgnfilter_id':pgnfilter_id, 'unused1':pgnfilter_state, 'unused2':pgnfilter_source, 'unused3':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
-  elif pgnfilter_id < 144:
+  elif int(pgnfilter_id) < 144:
     pgnfilter = {'pgnfilter_id':pgnfilter_id, 'unused1':pgnfilter_state, 'pgnfilter_exsource':pgnfilter_source, 'unused3':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
-  elif pgnfilter_id < 254:
+  elif int(pgnfilter_id) < 254:
     pgnfilter = {'pgnfilter_id':pgnfilter_id, 'unused1':pgnfilter_state, 'unused2':pgnfilter_source, 'unused3':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
   else:
     pgnfilter = {'pgnfilter_update':pgnfilter_id, 'unused1':pgnfilter_state, 'unused2':pgnfilter_source, 'unused3':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
