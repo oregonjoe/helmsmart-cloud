@@ -26862,8 +26862,8 @@ def setpgnfilterapi():
   pgnfilter_state = request.args.get('state', "0")
   pgnfilter_source = request.args.get('source', "255")
   pgnfilter_rate = request.args.get('rate', "255")
-  pgnfilter_exsource_index = request.args.get('exindex', "255")
-  pgnfilter_exsource = request.args.get('exsource', "255")
+  pgnfilter_unused4 = request.args.get('unused4', "255")
+  pgnfilter_unused5 = request.args.get('unused5', "255")
 
   if deviceapikey != "":
     deviceid = getedeviceid(deviceapikey)
@@ -26906,8 +26906,17 @@ def setpgnfilterapi():
     for item in jsondata:
       newpgnfilteritem.append(item)
 
-    
-  pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source, 'pgnfilter_rate':pgnfilter_rate, 'pgnfilter_exsource_index':pgnfilter_exsource_index, 'pgnfilter_exsource':pgnfilter_exsource}
+  if pgnfilter_id < 64:    
+    pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source, 'pgnfilter_rate':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
+  elif pgnfilter_id < 128:
+    pgnfilter = {'pgnfilter_id':pgnfilter_id, 'unused1':pgnfilter_state, 'unused2':pgnfilter_source, 'unused3':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
+  elif pgnfilter_id < 144:
+    pgnfilter = {'pgnfilter_id':pgnfilter_id, 'unused1':pgnfilter_state, 'pgnfilter_exsource':pgnfilter_source, 'unused3':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
+  elif pgnfilter_id < 254:
+    pgnfilter = {'pgnfilter_id':pgnfilter_id, 'unused1':pgnfilter_state, 'unused2':pgnfilter_source, 'unused3':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
+  else:
+    pgnfilter = {'pgnfilter_update':pgnfilter_id, 'unused1':pgnfilter_state, 'unused2':pgnfilter_source, 'unused3':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
+
   newpgnfilteritem.append(pgnfilter)
   log.info("setpgnfilterapi - MemCache  new key  %s", json.dumps(pgnfilter))
 
