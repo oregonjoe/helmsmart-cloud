@@ -1147,7 +1147,7 @@ var myPGNSource;
 var myPGNRate;
 var PGNHTMLtag;
 var myPGNCount;
-
+var PFindex;
 
 	for(index=0; index < (myPCDINdata.length); index++) //
 	{  
@@ -1211,9 +1211,9 @@ var myPGNCount;
 						myHexStr = "0x" + myPGNpayload.substr(8,2);
 						myPGNSource = parseInt(myHexStr);
 						
-						index = myPGNIndex & 0x0F;
+						PFindex = myPGNIndex & 0x0F;
 						
-						PGNHTMLtag = 'PGNSourceDisable' + index.toString();
+						PGNHTMLtag = 'PGNSourceDisable' + PFindex.toString();
 						document.getElementById(PGNHTMLtag).selectedIndex = parseInt(myPGNSource);
 						
 						
