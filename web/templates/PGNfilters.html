@@ -1064,9 +1064,9 @@ function handleUpdatePGNFilterList(deviceid)
 
 	$.unblockUI();
 
-/*
+
     $.blockUI({ 
-		 message: '<h1>waiting for update ...</h1>',    
+		 message: '<h1>waiting for update from device ...</h1>',    
 		 css: {             
 		 border: 'none',             
 		 padding: '15px',             
@@ -1077,7 +1077,7 @@ function handleUpdatePGNFilterList(deviceid)
 		 opacity: .5,             
 		 color: '#fff'         
 		 } }); 
-	*/	 
+		 
 
 }
 function updatePGNFilterList(deviceid)
@@ -1257,7 +1257,7 @@ function setPGNRate(PGNIndex){
 
 	
 	$.blockUI({ 
-     message: '<h1>updating list...</h1>',
+     message: '<h1>updating PGN Filter list...</h1>',
     css: {
     border: 'none',
     padding: '15px',
@@ -1325,7 +1325,7 @@ function setPGNSourceEnable(PGNIndex){
 
 	
 	$.blockUI({ 
-     message: '<h1>updating list...</h1>',
+     message: '<h1>updating PGN Filter list...</h1>',
     css: {
     border: 'none',
     padding: '15px',
@@ -1375,11 +1375,11 @@ function setPGNSourceDisable(PGNIndex){
 
 	var PGNNumberSelectID = 'PGNSourceDisable' + PGNIndex;
 	
-	var selectedIndex = document.getElementById(PGNNumberSelectID).selectedIndex;
+	var PGNSource = document.getElementById(PGNNumberSelectID).selectedIndex ;
 	
 	
 	$.blockUI({ 
-     message: '<h1>updating list...</h1>',
+     message: '<h1>updating PGN Filter list...</h1>',
     css: {
     border: 'none',
     padding: '15px',
@@ -1391,26 +1391,37 @@ function setPGNSourceDisable(PGNIndex){
     color: '#fff'
     } });
 	
+	//newAJAXCommand('command.cgi?PGNEnableValueHB='+PGNEnableValueHB+'&PGNEnableValueLB='+PGNEnableValueLB);
+	//devicedataurl = "https://www.helmsmart-cloud.com/getuser?gettype=sgg4prefnames&userid=" + userid + "&deviceid=" + deviceid;
+	devicedataurl = "https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid="+ gAWSuserid + "&pgn="+ PGNIndex+128 +"&state=255&source="+ PGNSource ;
 	
-	    var xhttp = new XMLHttpRequest();
-        xhttp.onreadystatechange = function() {
-            if (xhttp.readyState == 4) {
-                if (xhttp.status == 200) {
-                    document.open();
-                    document.write(xhttp.responseText);
-                    document.close();
-                } else if (xhttp.status == 0) {
-                    alert("Server closed the connection abruptly!");
-                    location.reload()
-                } else {
-                    alert(xhttp.status + " Error!\n" + xhttp.responseText);
-                    location.reload()
-                }
-            }
-        };
-   
-        xhttp.open("GET", 'command.cgi?PGNSourceDisableId='+PGNIndex+'&PGNSourceDisableIndex='+selectedIndex, true);
-        xhttp.send(null);
+   return $.ajax({
+					   //async: false,
+					   cache: false,
+					   url: devicedataurl,
+					   dataType: "json",
+					   timeout: 30000,
+					   statusCode: {    
+					   	404: function() {      alert( "page not found" );    }, 
+					   	200: function() {      } 
+					   	 },
+					   success: function(response) {
+					   		handleupdatePGNfilters(response)
+					   },
+					   complete: function() {  
+		                      // unblock when remote call returns 
+		                      // document.getElementById("SearchStatus").innerHTML = "Search Complete";
+		                    //   ShowGraphSmartChart(gindex);
+		                	//$.unblockUI();   
+		            	}, 
+		            	error: function(request,status,errorThrown) {  
+		                          //document.getElementById("SearchStatus").innerHTML = "Search Error";
+		               		$.unblockUI();   
+		            	} 
+		 		  });
+	
+		
+		
 	
 
 }
@@ -1454,7 +1465,7 @@ function handleupdatePGNfilters(response)
  	$.unblockUI();
 	
 	    $.blockUI({ 
-		 message: '<h1>waiting for update ...</h1>',    
+		 message: '<h1>waiting for update from device ...</h1>',    
 		 css: {             
 		 border: 'none',             
 		 padding: '15px',             
@@ -1489,7 +1500,7 @@ function updatePGNfilters(index)
 
 	
 	$.blockUI({ 
-     message: '<h1>updating list...</h1>',
+     message: '<h1>updating PGN Filter list...</h1>',
     css: {
     border: 'none',
     padding: '15px',
@@ -1545,7 +1556,7 @@ function refreshPage()
 //window.location.href = window.location.pathname;
 
 	$.blockUI({ 
-     message: '<h1>updating list...</h1>',
+     message: '<h1>updating PGN Filter list...</h1>',
     css: {
     border: 'none',
     padding: '15px',
@@ -1602,7 +1613,7 @@ function enableAllPGNs()
 {
 
 	$.blockUI({ 
-     message: '<h1>updating list...</h1>',
+     message: '<h1>updating PGN Filter list...</h1>',
     css: {
     border: 'none',
     padding: '15px',
