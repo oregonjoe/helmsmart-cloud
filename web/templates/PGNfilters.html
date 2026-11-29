@@ -702,6 +702,8 @@ select option {
 	
 	var SSG4PinMap = new Array("PIN B6","PIN B16","PIN B7","PIN B17","PIN B4","PIN B14","PIN B5","PIN B15","PIN B18","PIN B8","PIN B3","PIN B13","PIN B00","PIN A6","PIN A5","PIN A4","PIN B20","PIN B10","PIN B19","PIN B9"); 
 	
+	var gBlockUITimeout = 10000;
+	
 		
 function StartUpMyScript()
 {
@@ -1066,7 +1068,8 @@ function handleUpdatePGNFilterList(deviceid)
 
 
     $.blockUI({ 
-		 message: '<h1>waiting for update from device ...</h1>',    
+		 message: '<h1>waiting for update from device ...</h1>', 
+		 timeout: gBlockUITimeout, // Unblocks automatically after 5 seconds (2000ms)
 		 css: {             
 		 border: 'none',             
 		 padding: '15px',             
@@ -1084,7 +1087,8 @@ function updatePGNFilterList(deviceid)
 {
 
     $.blockUI({ 
-		 message: '<h1>Getting PGN Filters...</h1>',    
+		 message: '<h1>Getting PGN Filters...</h1>', 
+		 timeout: gBlockUITimeout, // Unblocks automatically after 5 seconds (2000ms)
 		 css: {             
 		 border: 'none',             
 		 padding: '15px',             
@@ -1258,6 +1262,7 @@ function setPGNRate(PGNIndex){
 	
 	$.blockUI({ 
      message: '<h1>updating PGN Filter list...</h1>',
+	timeout: gBlockUITimeout, // Unblocks automatically after 5 seconds (2000ms)
     css: {
     border: 'none',
     padding: '15px',
@@ -1326,6 +1331,7 @@ function setPGNSourceEnable(PGNIndex){
 	
 	$.blockUI({ 
      message: '<h1>updating PGN Filter list...</h1>',
+	 timeout: gBlockUITimeout, // Unblocks automatically after 5 seconds (2000ms)
     css: {
     border: 'none',
     padding: '15px',
@@ -1380,6 +1386,7 @@ function setPGNSourceDisable(PGNIndex){
 	
 	$.blockUI({ 
      message: '<h1>updating PGN Filter list...</h1>',
+	  timeout: 5000, // Unblocks automatically after 5 seconds (2000ms)
     css: {
     border: 'none',
     padding: '15px',
@@ -1465,7 +1472,8 @@ function handleupdatePGNfilters(response)
  	$.unblockUI();
 	
 	    $.blockUI({ 
-		 message: '<h1>waiting for update from device ...</h1>',    
+		 message: '<h1>waiting for update from device ...</h1>', 
+		timeout: gBlockUITimeout, // Unblocks automatically after 5 seconds (2000ms)		 
 		 css: {             
 		 border: 'none',             
 		 padding: '15px',             
@@ -1501,6 +1509,7 @@ function updatePGNfilters(index)
 	
 	$.blockUI({ 
      message: '<h1>updating PGN Filter list...</h1>',
+	 timeout: gBlockUITimeout, // Unblocks automatically after 5 seconds (2000ms)
     css: {
     border: 'none',
     padding: '15px',
@@ -1557,6 +1566,7 @@ function refreshPage()
 
 	$.blockUI({ 
      message: '<h1>updating PGN Filter list...</h1>',
+	 timeout: gBlockUITimeout, // Unblocks automatically after 5 seconds (2000ms)
     css: {
     border: 'none',
     padding: '15px',
@@ -1614,6 +1624,7 @@ function enableAllPGNs()
 
 	$.blockUI({ 
      message: '<h1>updating PGN Filter list...</h1>',
+	 timeout: gBlockUITimeout, // Unblocks automatically after 5 seconds (2000ms)
     css: {
     border: 'none',
     padding: '15px',
