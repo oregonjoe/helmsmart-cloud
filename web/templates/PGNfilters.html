@@ -1159,13 +1159,15 @@ var PFindex;
 			if(myPGN == "00FF09") // check for custom PGNFilter pgn
 			{
 			
-				$.unblockUI();
 				
 				myPGNpayload = myPCDINvalues[4];
 				
 				myHexStr = myPGNpayload.substr(0,4);
 				if(myHexStr == '99E1') // check for custom CDI PGN0COUNT
 				{
+				
+					$.unblockUI();
+							
 					myHexStr = "0x" + myPGNpayload.substr(4,2);
 					myPGNIndex = parseInt(myHexStr);
 					
