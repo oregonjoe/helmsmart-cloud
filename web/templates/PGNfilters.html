@@ -823,6 +823,12 @@ function StartUpMyScript()
     ParameterInit = true;
     //   InitalizePageDials();
 	InitializePGNNumberOptionList(64);
+	
+	if(gAWSuserid != "")
+	{
+	
+		updatePGNFilterList(gAWSuserid)
+	}
 
 }
 
