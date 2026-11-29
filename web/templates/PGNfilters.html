@@ -1128,7 +1128,9 @@ var myPGNCount;
 						myHexStr = "0x" + myPGNpayload.substr(8,2);
 						myPGNSource = parseInt(myHexStr);
 						
-						PGNHTMLtag = 'PGNSourceDisable'+ myPGNIndex.toString();
+						index = myPGNIndex & 0x0F;
+						
+						PGNHTMLtag = 'PGNSourceDisable' + index.toString();
 						document.getElementById(PGNHTMLtag).selectedIndex = parseInt(myPGNSource);
 						
 						
