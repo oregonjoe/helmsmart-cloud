@@ -1066,6 +1066,7 @@ var myPGNIndex;
 var myPGNSource;
 var myPGNRate;
 var PGNHTMLtag;
+var myPGNCount;
 
 
 	for(index=0; index < (myPCDINdata.length); index++) //
@@ -1111,8 +1112,14 @@ var PGNHTMLtag;
 						PGNHTMLtag = 'PGNRate'+ myPGNIndex.toString();
 						document.getElementById(PGNHTMLtag).selectedIndex = parseInt(myPGNRate);
 						
+						
+						myHexStr = "0x" + myPGNpayload.substr(14,2) + myPGNpayload.substr(12,2);
+						myPGNCount = parseInt(myHexStr);
+						
+						PGNHTMLtag =  "PGN" + myPGNIndex.toString() + "COUNTVALUE" 
+						document.getElementById(PGNHTMLtag).value =  parseInt(myPGNCount);
 					
-					}
+					
 				
 				}
 					
