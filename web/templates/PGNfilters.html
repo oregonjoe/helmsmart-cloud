@@ -1059,6 +1059,20 @@ var myPGNpayload;
 			if(myPGN == "01FF09")
 			{
 				myPGNpayload = myPCDINvalues[4];
+				
+				myHexStr = "0x" + myPGNpayload.substr(0,2);
+				myPGNIndex = parseInt(myHexStr);
+					
+				myHexStr = "0x" + myPGNpayload.substr(2,2);
+				myPGNState = parseInt(myHexStr);
+
+				myHexStr = "0x" + myPGNpayload.substr(4,2);
+				myPGNSource = parseInt(myHexStr);
+				
+				myHexStr = "0x" + myPGNpayload.substr(6,2);
+				myPGNRate = parseInt(myHexStr);
+					
+				
 			}
 		}
 		
