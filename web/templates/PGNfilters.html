@@ -150,6 +150,121 @@ select option {
 				<td style="width: 100px" colspan="2"><img alt="" height="90"  id='img2' src="static/img/SeaSmartG3Logo.jpg" width="150" /></td>
 			</tr>	
 		</table>
+		
+		
+		
+	<style>
+	.form-group {
+		margin-bottom: 5px;
+	}
+
+	.control-label {
+		padding-right: 3px;
+	}
+
+	.timeAgo {
+		color: gray;
+	}
+
+	.valueFormat {
+		color: black;
+	}
+
+	#tabEvents .form-control-static,
+	#tabEvents .control-label {
+		padding-top: 0px;
+		padding-bottom: 0px;
+	}
+
+	hr {
+		margin-top: 2px;
+		margin-bottom: 6px;
+	}
+
+	input[type=checkbox] {
+		margin-left: 0px !important;
+	}
+</style>
+ 
+ 
+<script>
+	$(function () {
+		$(document).ajaxComplete(function (event, xhr, settings) {
+			if (xhr.getResponseHeader('ReloadWholePage')) {
+				window.location.reload();	//Reload the whole datapane
+			}
+		});
+		
+		$('.nav-tabs a[href="#tabConfig"]').tab('show');
+
+	});
+
+
+</script>		
+		
+  <!-- Nav tabs -->
+<ul class="nav nav-tabs" id="tab" role="tablist">
+	
+		<li><a href="#tabPref" role="tab" data-toggle="tab">Prefs</a></li>
+	<li><a href="#tabConfig" role="tab" data-toggle="tab">Config</a></li>
+	
+
+</ul>
+
+<!-- Tab panes -->
+<div class="tab-content" id="tabArea">		
+		
+    <!-- tabPrefs TAB> ###################################################   -->
+  	<div class="tab-pane" id="tabPref">
+
+ 
+ 
+ 
+
+		
+		
+
+		<div class="form-horizontal">
+
+				<div class="form-group">	
+				<label class="control-label col-sm-2" for="AddPreferenceName">Preference Name</label> 
+				<div class="col-sm-6"> 
+				<input type="text" class="form-control" id="AddPreferenceName"  />
+				</div>
+				</div>
+		
+				<div class="form-group">
+				<label class="control-label col-sm-2" for="DeviceID">Devices</label>
+				<div class="col-sm-6">
+				<select class="form-control"  id="DeviceID" name="DeviceID" size ="1"  onchange="SetDeviceOptionList(this);">
+				<option value="000000000000">Demo Data</option>
+				</select>
+				</div>
+				</div>
+	  
+				<div class="form-group">
+				<label class="control-label col-sm-2" for="XMLFilesSelect">Preferences</label>
+				<div class="col-sm-6">
+				<select class="form-control"  id="XMLFilesSelect" onchange="selectUserPref(this);" >
+				<option value="0">Use defaults</option>
+				</select>
+				<button id="btnAddPref" class="btn btn-primary" name="btnValue" id="AddNewPref"  value="AddP" onclick="AddNewPref(this);" >Add</button>
+				<button id="btnDeletePref" class="btn btn-primary" name="btnValue" id="DeletePref"  value="Delete" onclick="DeletePref(this);" >Delete</button>
+				</div>
+				
+				
+				</div>
+
+	 
+
+	</div>
+			   <div id="SearchStatus" class="auto-style9" style="width:100%;  padding: 5px 5px 5px 5px;" > </div>
+	<!-- ######### <div class="tab-pane" id="tabPref"> ###################################################   -->
+		</div>
+		
+	<div class="tab-pane" id="tabConfig">		
+		
+		
 		<table style="width: 800px">
 			<tr>
 				<td style="width: 120px; height: 4px;" class="auto-style3"></td>
@@ -642,6 +757,8 @@ select option {
 		<td>&nbsp;</td>
 	</tr>
 </table>
+
+</div>
  
 <script type="text/javascript" >
 
@@ -702,7 +819,8 @@ select option {
 	
 	var SSG4PinMap = new Array("PIN B6","PIN B16","PIN B7","PIN B17","PIN B4","PIN B14","PIN B5","PIN B15","PIN B18","PIN B8","PIN B3","PIN B13","PIN B00","PIN A6","PIN A5","PIN A4","PIN B20","PIN B10","PIN B19","PIN B9"); 
 	
-	var gBlockUITimeout = 2000;
+	var gBlockUITimeout = 500;
+	var gBlockUITimeoutLong = 90000;
 	
 		
 function StartUpMyScript()
@@ -1069,7 +1187,7 @@ function handleUpdatePGNFilterList(deviceid)
 
     $.blockUI({ 
 		 message: '<h1>waiting for update from device ...</h1>', 
-		 timeout: 90000, // Unblocks automatically after 5 seconds (2000ms)
+		 timeout: gBlockUITimeoutLong, // Unblocks automatically after 5 seconds (2000ms)
 		 css: {             
 		 border: 'none',             
 		 padding: '15px',             
@@ -1557,6 +1675,28 @@ function updatePGNfilters(index)
 
 
 
+function handleRefreshPage(response)
+{
+
+ 	$.unblockUI();
+	
+	    $.blockUI({ 
+		 message: '<h1>waiting for update from device ...</h1>', 
+		timeout: gBlockUITimeoutLong, // Unblocks automatically after 5 seconds (2000ms)		 
+		 css: {             
+		 border: 'none',             
+		 padding: '15px',             
+		 backgroundColor: '#000', 
+			
+		 '-webkit-border-radius': '10px',             
+		 '-moz-border-radius': '10px',             
+		 opacity: .5,             
+		 color: '#fff'         
+		 } }); 
+
+}
+
+
 function refreshPage()
 {
 // Force the browser to grab a completely new version by changing the query string
@@ -1593,7 +1733,7 @@ function refreshPage()
 					   	200: function() {      } 
 					   	 },
 					   success: function(response) {
-					   		handleupdatePGNfilters(response)
+					   		handleRefreshPage(response)
 					   },
 					   complete: function() {  
 		                      // unblock when remote call returns 
@@ -1614,7 +1754,21 @@ function refreshPage()
 function handleEnableAllPGNs(response)
 {
 
-	$.unblockUI();  
+	 	$.unblockUI();
+	
+	    $.blockUI({ 
+		 message: '<h1>waiting for update from device ...</h1>', 
+		timeout: gBlockUITimeoutLong, // Unblocks automatically after 5 seconds (2000ms)		 
+		 css: {             
+		 border: 'none',             
+		 padding: '15px',             
+		 backgroundColor: '#000', 
+			
+		 '-webkit-border-radius': '10px',             
+		 '-moz-border-radius': '10px',             
+		 opacity: .5,             
+		 color: '#fff'         
+		 } }); 
 
 }
 
