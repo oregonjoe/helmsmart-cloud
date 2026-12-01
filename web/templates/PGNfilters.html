@@ -1799,6 +1799,36 @@ function enableAllPGNs()
     color: '#fff'
     } });
 	
+	
+	
+	for(myPGNIndex=0;  myPGNIndex < 64; myPGNIndex ++)
+	{
+			
+		PGNID = "PGNF" + myPGNIndex.toString();
+	
+		document.getElementById(PGNID).checked = true;
+			
+		PGNHTMLtag = 'PGNSource'+ myPGNIndex.toString();
+		document.getElementById(PGNHTMLtag).selectedIndex = 255;
+			
+		PGNHTMLtag = 'PGNRate'+ myPGNIndex.toString();
+		document.getElementById(PGNHTMLtag).selectedIndex = 1;
+			
+		PFindex = myPGNIndex & 0x0F;
+			
+		PGNHTMLtag = 'PGNSourceDisable' + PFindex.toString();
+		document.getElementById(PGNHTMLtag).selectedIndex = 255;
+			
+			
+		PGNHTMLtag =  "PGN" + myPGNIndex.toString() + "COUNTVALUE" 
+		document.getElementById(PGNHTMLtag).value = 0;
+		
+	}
+	
+	
+	
+	
+	
 	//newAJAXCommand('command.cgi?PGNEnableValueHB='+PGNEnableValueHB+'&PGNEnableValueLB='+PGNEnableValueLB);
 	//devicedataurl = "https://www.helmsmart-cloud.com/getuser?gettype=sgg4prefnames&userid=" + userid + "&deviceid=" + deviceid;
 	devicedataurl = "https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid="+ gAWSuserid + "&pgn=64&state=1";
