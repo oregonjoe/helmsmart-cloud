@@ -1511,7 +1511,7 @@ function setPGNSourceDisable(PGNIndex){
 	
 	//newAJAXCommand('command.cgi?PGNEnableValueHB='+PGNEnableValueHB+'&PGNEnableValueLB='+PGNEnableValueLB);
 	//devicedataurl = "https://www.helmsmart-cloud.com/getuser?gettype=sgg4prefnames&userid=" + userid + "&deviceid=" + deviceid;
-	devicedataurl = "https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid="+ gAWSuserid + "&pgn="+ PGNIndex+128 +"&state=255&source="+ PGNSource ;
+	devicedataurl = "https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid="+ gAWSuserid + "&pgn="+ parseInt(PGNIndex)+128 +"&state=255&source="+ PGNSource ;
 	
    return $.ajax({
 					   //async: false,
