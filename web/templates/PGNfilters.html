@@ -1319,20 +1319,7 @@ var PFindex;
 						PGNHTMLtag = 'PGNRate'+ myPGNIndex.toString();
 						document.getElementById(PGNHTMLtag).selectedIndex = parseInt(myPGNRate);
 						
-						
-						myHexStr = "0x" + myPGNpayload.substr(14,2) + myPGNpayload.substr(12,2);
-						myPGNCount = parseInt(myHexStr);
-						
-						PGNHTMLtag =  "PGN" + myPGNIndex.toString() + "COUNTVALUE" 
-						document.getElementById(PGNHTMLtag).value =  parseInt(myPGNCount);
-					
-					}
-					else if((myPGNIndex >= 128) && (myPGNIndex < 144) )
-					{
-						myHexStr = "0x" + myPGNpayload.substr(6,2);
-						myPGNState = parseInt(myHexStr);
-						
-						myHexStr = "0x" + myPGNpayload.substr(8,2);
+						myHexStr = "0x" + myPGNpayload.substr(12,2);
 						myPGNSource = parseInt(myHexStr);
 						
 						PFindex = myPGNIndex & 0x0F;
@@ -1341,8 +1328,14 @@ var PFindex;
 						document.getElementById(PGNHTMLtag).selectedIndex = parseInt(myPGNSource);
 						
 						
+						myHexStr = "0x" + myPGNpayload.substr(16,2) + myPGNpayload.substr(14,2);
+						myPGNCount = parseInt(myHexStr);
+						
+						PGNHTMLtag =  "PGN" + myPGNIndex.toString() + "COUNTVALUE" 
+						document.getElementById(PGNHTMLtag).value =  parseInt(myPGNCount);
 					
 					}
+					
 				
 				}
 					
@@ -1606,12 +1599,12 @@ function handleupdatePGNfilters(response)
 }
 
 
-function updatePGNfilters(index)
+function updatePGNfilters(pgnindex)
 {
 	var PGNID
 	var  PGNEnableValue= 0;
 
-	PGNID = index;
+	PGNID = pgnindex;
 
 		
 		if(document.getElementById("PGNF" + PGNID).checked == true)
@@ -1623,6 +1616,20 @@ function updatePGNfilters(index)
 	var PGNSource = document.getElementById('PGNSource'+ PGNID).selectedIndex
 	
 	var PGNRate = document.getElementById('PGNRate'+ PGNID).selectedIndex
+	
+	if(pgnindex == 63)
+	{
+		for(i=0; i< 63; i++)
+		{
+			if(PGNEnableValue == 1)
+				document.getElementById("PGNF" + i).checked = true;
+			else
+				document.getElementById("PGNF" + i).checked = false;
+		
+		}
+	
+	
+	}
 
 	
 	$.blockUI({ 
