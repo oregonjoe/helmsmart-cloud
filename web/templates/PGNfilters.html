@@ -53,6 +53,14 @@
 	border-top-color: #000080;
 }
 
+.auto-style7 {
+	font-size: medium;
+	color: #12126C;
+	background-color: #D1D3D8;
+	border-bottom-color: #000080;
+	border-top-color: #000080;
+}
+
 select option {
   font-size: 12px;
 }
@@ -273,13 +281,8 @@ select option {
 				<td style="width: 130px; height: 4px;" class="auto-style3"></td>
 				<td style="width: 130px; height: 4px;" class="auto-style3"></td>
 				<td style="width: 130px; height: 4px;" class="auto-style3"></td>
-			<tr>
-				<td style="width: 120px" class="auto-style6"><strong><a href="index.html">Home</a></strong></td>
-				<td style="width: 120px" class="auto-style6"><strong><a href="conf.html">Config</a></strong></td>
-				<td style="width: 130px" class="auto-style6"><strong><a href="StatusN2K.html">Status CAN</a></strong></td>
-				<td style="width: 130px" class="auto-style6"><strong><a href="Status0183.html">Status 0183</a></strong></td>
-				<td style="width: 130px" class="auto-style6"><a href="Files.html"><strong>Files</strong></a></td>
-				<td style="width: 130px" class="auto-style6"><strong>PGN Filters</strong></td>
+			<tr id=dlsbrow>
+			
 			</tr>
 			<tr>
 				<td style="width: 120px; height: 4px;" class="auto-style4">&nbsp;</td>
@@ -821,7 +824,7 @@ select option {
 	
 	var gBlockUITimeout = 500;
 	var gBlockUITimeoutLong = 90000;
-	var gBlockUITimeoutLong = 1000;
+	var gBlockUITimeoutLong = 2000;
 	
 		
 function StartUpMyScript()
@@ -1868,7 +1871,17 @@ function InitializePGNNumberOptionList(numOfZones)
 {
 
 	//	document.getElementById("StatusBar").textContent = "HTTP POST Interval = 20 secounds";
-
+	var tablerow="";
+	
+	for(rowindex=0; rowindex < 64; rowindex++)
+	{
+				var tablerow = tablerow +  '<td style="width: 12px" id=dlsb'  + rowindex + ' class="auto-style7">&nbsp;</td>';	
+	
+	}
+	
+	document.getElementById('dlsbrow').innerHTML =tablerow;
+	
+	
 	for(rowindex=0; rowindex < 64; rowindex++)
 	{
 
