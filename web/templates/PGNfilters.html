@@ -278,11 +278,11 @@ select option {
 			<td id="StatusBarText" colspan="64" style=" height: 4px;" class="auto-style3"><center> Device PGN filter Status </center></td>
 			</tr>
 			
-			<tr id=dlsbrow>
+			<tr id=dlsbrow>  </tr>
 			
+			<tr>
+			<td id="StatusBarText" colspan="64" style=" height: 8px;" class="auto-style4"><center> &nbsp; </center></td>
 			</tr>
-			
-	
 
 
 </table>	
@@ -1192,8 +1192,8 @@ function handleUpdatePGNFilterList(deviceid)
 	*/	 
 	for(i=0; i< 64; i++)
 	{
-		dlsbcell = document.getElementById('dlsb' + myPGNIndex );
-		dlsbcell.style.backgroundColor = "#7DA9F9"; // Accepts hex, RGB, HSL, or color names
+		dlsbcell = document.getElementById('dlsb' + i );
+		dlsbcell.style.backgroundColor = "#D1D3D8"; // Accepts hex, RGB, HSL, or color names
 	}
 		 
 	document.getElementById('StatusBarText' ).textContent = "waitig for update from device..."
