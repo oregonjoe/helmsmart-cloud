@@ -1274,6 +1274,9 @@ var myPGNRate;
 var PGNHTMLtag;
 var myPGNCount;
 var PFindex;
+var dlsbcell;
+
+
 
 	for(index=0; index < (myPCDINdata.length); index++) //
 	{  
@@ -1337,6 +1340,12 @@ var PFindex;
 						
 						PGNHTMLtag =  "PGN" + myPGNIndex.toString() + "COUNTVALUE" 
 						document.getElementById(PGNHTMLtag).value =  parseInt(myPGNCount);
+						
+						
+				
+						dlsbcell = document.getElementById('dlsb' + myPGNIndex );
+						dlsbcell.style.backgroundColor = "#7DA9F9"; // Accepts hex, RGB, HSL, or color names
+						
 					
 					}
 					
