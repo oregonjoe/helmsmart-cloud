@@ -275,23 +275,14 @@ select option {
 		
 		<table style="width: 800px">
 			<tr>
-				<td id="StatusBarText" colspan="64" style=" height: 4px;" class="auto-style3"><center> Device PGN filter Status </center></td>
+			<td id="StatusBarText" colspan="64" style=" height: 4px;" class="auto-style3"><center> Device PGN filter Status </center></td>
+			</tr>
 			
 			<tr id=dlsbrow>
 			
 			</tr>
-			<tr>
-				<td style="width: 120px; height: 4px;" class="auto-style4">&nbsp;</td>
-				<td style="width: 120px; height: 4px;" class="auto-style4">&nbsp;</td>
-				<td style="width: 130px; height: 4px;" class="auto-style4">&nbsp;</td>
-				<td style="width: 130px; height: 4px;" class="auto-style4">&nbsp;</td>
-				<td style="width: 130px; height: 4px;" class="auto-style4">&nbsp;</td>
-				<td style="width: 130px; height: 4px;" class="auto-style4">&nbsp;</td>
-			</tr>
-			<tr id="StatusBarRow" style="width: 800px"> <td colspan="6" id=StatusBar style="width: 800px; text-align: left;" ></td></tr>
-		
-		</td>
-	</tr>
+			
+	
 
 
 </table>	
@@ -1184,7 +1175,7 @@ function handleUpdatePGNFilterList(deviceid)
 
 	$.unblockUI();
 
-
+/*
     $.blockUI({ 
 		 message: '<h1>waiting for update from device ...</h1>', 
 		 timeout: gBlockUITimeoutLong, // Unblocks automatically after 5 seconds (2000ms)
@@ -1198,7 +1189,14 @@ function handleUpdatePGNFilterList(deviceid)
 		 opacity: .5,             
 		 color: '#fff'         
 		 } }); 
+	*/	 
+	for(i=0; i< 64; i++)
+	{
+		dlsbcell = document.getElementById('dlsb' + myPGNIndex );
+		dlsbcell.style.backgroundColor = "#7DA9F9"; // Accepts hex, RGB, HSL, or color names
+	}
 		 
+	document.getElementById('StatusBarText' ).textContent = "waitig for update from device..."
 
 }
 function updatePGNFilterList(deviceid)
@@ -1342,6 +1340,10 @@ var dlsbcell;
 						dlsbcell = document.getElementById('dlsb' + myPGNIndex );
 						dlsbcell.style.backgroundColor = "#7DA9F9"; // Accepts hex, RGB, HSL, or color names
 						
+						if(myPGNIndex < 63)
+							document.getElementById('StatusBarText' ).textContent = "getting updates from device...";
+						else if(myPGNIndex == 63)
+							document.getElementById('StatusBarText' ).textContent = "pgn updates is completed";
 					
 					}
 					
