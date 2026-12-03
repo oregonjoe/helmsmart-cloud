@@ -140,18 +140,20 @@ select option {
 
  <body style="width: 100%; height: 100%; margin: 0;" onload ="StartUpMyScript(); " >
  
+<table style="width: 800px">
 
+		<tr colspan="3" > <td>
 		<center>
-	  {% if session['aws_userid'] %}
-		 <a href="https://www.helmsmart-cloud.com" id="login" class="persona-button">
-		<span>HelmSmart: {{session['aws_userid']}}</span></a>
-	  {% else %}
-		<a href="https://www.helmsmart-cloud.com" id="login" class="persona-button">
-		  <span>HelmSmart: Guest</span></a>
-	  {% endif %}
+			{% if session['aws_userid'] %}
+				<a href="https://www.helmsmart-cloud.com" id="login" class="persona-button">
+				<span>HelmSmart: {{session['aws_userid']}}</span></a>
+			{% else %}
+				<a href="https://www.helmsmart-cloud.com" id="login" class="persona-button">
+			  <span>HelmSmart: Guest</span></a>
+			{% endif %}
 	  </center>
-
-		<table style="width: 800px">
+	</td></tr>
+		
 			<tr>
 				<td style="width: 100px" colspan="2"><img alt="" height="80" id='img0' src="static/img/CDI_Logo.jpg" width="80" /></td>
 				<td style="width: 450px" colspan="2"><img alt="" height="77" id='img1' src="static/img/SeaSmartLogo.jpg" width="400" /></td>
@@ -1716,7 +1718,7 @@ for(i=0; i< 64; i++)
 		dlsbcell.style.backgroundColor = "#D1D3D8"; // Accepts hex, RGB, HSL, or color names
 	}
 		 
-	document.getElementById('StatusBarText' ).textContent = "Device PGN filter Status. Select filters to get updates from device"
+	document.getElementById('StatusBarText' ).textContent = "Device PGN filter status bar - Select filters to get updates from device"
 
 
 }
