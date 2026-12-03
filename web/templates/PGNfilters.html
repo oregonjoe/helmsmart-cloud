@@ -294,7 +294,9 @@ select option {
 
 <div id="PGNfilters" style=" width:804px; height:1660px; background-color:#92b7d3;">
  
- <table>
+ <table id="PGNFiltersTable" >
+ 
+<thead>
    <tr>
     <th class="col-label"  scope="col">PGN Enable</th>
 	<th class="col-select" scope="col">Count</th>
@@ -305,9 +307,15 @@ select option {
     <th class="col-select" scope="col">Source</th>
     <th class="col-select" scope="col">1/Rate</th>
   </tr>
+ </thead>
  
- 
+ <tbody>
 
+
+	
+ 
+ 
+<!--
  
 <tr>
 <td title="0x0FF06"><input type="checkbox" id="PGNF0" name="PGNFILTER" value="PGNF0" onclick="updatePGNfilters(0);"><label id="PGNL4">&nbsp;CDI Custom Dimmer</label></td>
@@ -728,11 +736,15 @@ select option {
 
 </tr>
 
-
+-->
 
 
 			
-</table>			
+<
+</tbody>
+			
+</table>
+		
 </div></p>
 	
 
@@ -816,6 +828,175 @@ select option {
 	var gBlockUITimeoutLong = 90000;
 	var gBlockUITimeoutLong = 2000;
 	
+
+const PGNfiltersHTML = [
+["0x0FF06","CDI Custom Dimmer"],
+["0x1F010","SystemTime"],
+["0x1F809","Time/Date"],
+["0x1F801","Position Rapid"],			
+["0x1F802","COG & SOG"],
+["0x1F112","Heading"],	
+["0x1F119","Attitude"],
+["0x1F113","rate of turn"],			
+["0x1F10D","rudder angle"],
+["0x1FD02","Wind Data"],	
+["0x1FD07","Environmential"],
+["0x1FD08","Temperature"],			
+["0x1FD0C","Temperature extended"],
+["0x1F50B","Water Depth"],	
+["0x1F503","Water Speed"],
+["0x1FD13","Meteo Station"],			
+["0x1FA04","GNNS Sats in View"],
+["0x1F214","Battery Status"],
+["0x1F200","Engine Rapid"],
+["0x1F201","Engine Dynamic"],			
+["0x1F205","Transmission"],
+["0x1FD0A","pressure"],	
+["0x1F209","Trip Engine"],
+["0x1F211","Fuel Level"],			
+["0x1F20D","Switch Status"],
+["0x1F20E","Switch Control"],	
+["0x1FA03","GNSS DOPs"],
+["0x1F814","Datum"],			
+["0x1F805","GNSS Position"],
+["0x1F80F","AIS Class B"],	
+["0x1F810","AIS Class B"],
+["0x1F212","DC Detailed"],			
+["0x1F20F","AC Input Status"],
+["0x1F210","AC Output Status"],	
+["0x1F213","Charger Status"],
+["0x1F215","Inverter Status"],			
+["0x1F903","Cross track error"],
+["0x1F904","Navigation Data"],	
+["0x1F11A","Magnetic Variation"],
+["0x0FEEE","J1939 Engine Temperatures"],	
+["0x0FEEF","J1939 Engine Pressures"],
+["0x0FEF7","J1939 Engine Volts"],	
+["0x0F004","J1939 Engine Speed"],
+["0x0FEF2","J1939 Fuel Rates"],			
+["0x0FEFC","J1939 Fuel Level"],
+["0x0FEF8","J1939 Transmission"],	
+["0x0FDF6","J1939 Utility Phase A"],
+["0x0FDF3","J1939 Utility Phase B"],			
+["0x0FDF0","J1939 Utility Phase C"],
+["0x0FDF9","J1939 Utility Average "],	
+["0x0FDED","J1939 Utility Total Energy"],
+["0x0FE03","J1939 Generator Phase A "],	
+["0x0FE00,J1939 Generator Phase B"],
+["0x0FDFD","J1939 Generator Phase C"],	
+["0x0FE06","J1939 Generator Average"],
+["0x0FDFA","J1939 Generator Total AC"],			
+["0x0FF07","Custom AC Power kWh"],
+["0x0FF08","Custom DC Power kWh"],	
+["0x0FF0C","Custom Indicator Runtime"],
+["0x0FF0E","Custom ADC status"],			
+["0x1FF80","Heartbeat"],
+["0x0FEF6","J1939 Exhaust"],	
+["0x0FF09","Custom PGN filters"],
+["0xFFFFF","Enable All PGNs"]];
+
+
+
+
+function buildPGNfilterTable()
+{
+
+var tableRowHTML;
+var tableCellHTML="";
+var tableCellindex=0;
+
+var tableRowHTML = '<tr>' +
+					'<td title="PGN00"><input type="checkbox" id="PGNFXX" name="PGNFILTER" value="PGNFXX" onclick="updatePGNfilters(XX);"><label id="PGNLXX">PGNLabel00</label></td>' +
+					'<td id=PGNXXCOUNT disabled></td>' +
+					'<td id=PGNXXSOURCE> </td>' +
+					'<td id=PGNXXRATE></td>' +
+					'<td title="PGN01"><input type="checkbox" id="PGNFYY" name="PGNFILTER" value="PGNFYY" onclick="updatePGNfilters(YY);"><label id="PGNLYY">PGNLabel01</label></td>' +		
+					'<td id=PGNYYCOUNT disabled></td>' +
+					'<td id=PGNYYSOURCE> </td>'+
+					'<td id=PGNYYRATE> </td>'+
+					'</tr>';
+
+var tableRowSourceExHTML ='<tr>' +
+							'<td style="width: 200px" ><label for="PGNSDAA">Disable all PGNs from Source</label></td>' +
+							'<td id=PGNAASOURCEDISABLE> </td>' +
+							'<td id=PGNBBSOURCEDISABLE> </td>' +
+							'<td > &nbsp;</td>' +
+							'<td style="width: 200px" ><label for="PGNSDCC">Disable all PGNs from Source</td>' +	
+							'<td id=PGNCCSOURCEDISABLE> </td>' +
+							'<td id=PGNDDSOURCEDISABLE> </td>' +
+							'<td > &nbsp;</td>' +
+							'</tr>';
+
+							
+var tableRowCaption1 = 	'<tr  span=6> <td> &nbsp;</td></tr>' +
+						'<tr class="auto-style4" > <td colspan="6" style="text-align: center;"> <b>Select CAN Bus source address to exclude from received PGNs </b></td></tr>';
+
+
+var tableRowCaption2 = 	'<tr class="auto-style4" span=6> <td> &nbsp;</td></tr>'+
+						'<tr >'+ 
+						'<td colspan="3" style="text-align: center;"> <b><input type="button" style="margin-right: 10px; text-align:left; width: 180px; height: 30px;"  id="RefreshPage"  name="RefreshPage" value="Refresh PGN counts"  onclick="refreshPage()" /></b></td>' +
+						'<td colspan="2" style="text-align: center;"> <b><input type="button" style="margin-right: 10px; text-align:left; width: 180px; height: 30px;"  id="CancelPGNupdates"  name="CancelUpdates" value="Cancel Updates"  onclick="cancelPGNupdates()" /></b></td>'+
+						'<td colspan="3" style="text-align: center;"> <b><input type="button" style="margin-right: 10px; text-align:left; width: 160px; height: 30px;"  id="enable all PGNs"  name="enable all" value="Enable All PGNs"  onclick="enableAllPGNs()" /></b></td>'+
+						'</tr>';
+						
+						
+//const PGNfiltertable = document.getElementById("PGNFiltersTable");
+const tbody = document.querySelector('#PGNFiltersTable tbody');
+
+	for(trowindex=0; trowindex<32; trowindex++)
+	{
+
+		
+		
+		var newRow = tableRowHTML.replaceAll('XX',tableCellindex);
+		newRow = newRow.replaceAll('PGNLabel00',PGNfiltersHTML[tableCellindex][1]);
+		newRow = newRow.replaceAll('PGN00',PGNfiltersHTML[tableCellindex][0]);
+				
+		tableCellindex++;
+		newRow = newRow.replaceAll('YY',tableCellindex);
+		newRow = newRow.replaceAll('PGNLabel01',PGNfiltersHTML[tableCellindex][1]);
+		newRow = newRow.replaceAll('PGN01',PGNfiltersHTML[tableCellindex][0]);		
+		tableCellindex++;
+		
+		//tableCellHTML = tableCellHTML + newRow;
+		tbody.insertAdjacentHTML('beforeend', newRow);
+
+	}
+	
+
+
+	tbody.insertAdjacentHTML('beforeend', tableRowCaption1);
+
+	//tbody.insertAdjacentHTML('beforeend', tableCellHTML);
+	tableCellindex=0;
+	
+	for(trowindex=0; trowindex<4; trowindex++)
+	{
+
+		
+		
+		var newRow = tableRowSourceExHTML.replaceAll('AA',tableCellindex);		
+		tableCellindex++;
+		
+		newRow = newRow.replaceAll('BB',tableCellindex);
+		tableCellindex++;
+
+		newRow = newRow.replaceAll('CC',tableCellindex);
+		tableCellindex++;
+		
+		newRow = newRow.replaceAll('DD',tableCellindex);
+		tableCellindex++;
+		
+		
+		//tableCellHTML = tableCellHTML + newRow;
+		tbody.insertAdjacentHTML('beforeend', newRow);
+
+	}
+	
+	
+	tbody.insertAdjacentHTML('beforeend', tableRowCaption2);
+}
+
 		
 function StartUpMyScript()
 {
@@ -913,6 +1094,9 @@ function StartUpMyScript()
           //getDeviceList(gUserEmail);
           //getDeviceParamList(myuserid);
       }
+	
+	
+	buildPGNfilterTable();
 	
 	
        var config = {
