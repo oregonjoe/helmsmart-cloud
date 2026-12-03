@@ -120,9 +120,9 @@ logging.basicConfig(level=logging.DEBUG)
 log = logging
 
 requests_log = logging.getLogger("requests")
-requests_log.setLevel(logging.CRITICAL)
+#requests_log.setLevel(logging.CRITICAL)
 #requests_log.setLevel(logging.WARNING)
-#requests_log.setLevel(logging.INFO)
+requests_log.setLevel(logging.INFO)
 #requests_log.setLevel(logging.DEBUG)
 #logging.disable(logging.DEBUG)
 # *******************************************************************
@@ -130,7 +130,7 @@ requests_log.setLevel(logging.CRITICAL)
 # Comment to enable/disable
 # ********************************************************************
 debug_all = False
-#debug_all = True
+debug_all = True
 debug_info = True
 debug_memcachier = False
 #debug_all_influxdb = True

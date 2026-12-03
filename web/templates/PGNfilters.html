@@ -275,7 +275,7 @@ select option {
 		
 		<table style="width: 800px">
 			<tr>
-			<td id="StatusBarText" colspan="64" style=" height: 4px;" class="auto-style3"><center> Device PGN filter Status </center></td>
+			<td id="StatusBarText" colspan="64" style=" height: 4px;" class="auto-style3"><center> Device PGN filter Status. Select filters to get updates from device </center></td>
 			</tr>
 			
 			<tr id=dlsbrow>  </tr>
@@ -719,6 +719,7 @@ select option {
 <tr > 
 
 <td colspan="3" style="text-align: center;"> <b><input type="button" style="margin-right: 10px; text-align:left; width: 180px; height: 30px;"  id="RefreshPage"  name="RefreshPage" value="Refresh PGN counts"  onclick="refreshPage()" /></b></td>
+<td colspan="2" style="text-align: center;"> <b><input type="button" style="margin-right: 10px; text-align:left; width: 180px; height: 30px;"  id="CancelPGNupdates"  name="CancelUpdates" value="Cancel Updates"  onclick="cancelPGNupdates()" /></b></td>
 
 <td colspan="3" style="text-align: center;"> <b><input type="button" style="margin-right: 10px; text-align:left; width: 160px; height: 30px;"  id="enable all PGNs"  name="enable all" value="Enable All PGNs"  onclick="enableAllPGNs()" /></b></td>
 
@@ -1706,7 +1707,19 @@ function updatePGNfilters(pgnindex)
 
 }
 
+function cancelPGNupdates()
+{
 
+for(i=0; i< 64; i++)
+	{
+		dlsbcell = document.getElementById('dlsb' + i );
+		dlsbcell.style.backgroundColor = "#D1D3D8"; // Accepts hex, RGB, HSL, or color names
+	}
+		 
+	document.getElementById('StatusBarText' ).textContent = "Device PGN filter Status. Select filters to get updates from device"
+
+
+}
 
 
 function handleRefreshPage(response)
