@@ -1925,11 +1925,11 @@ function AddNewPref()
 	}
 	
 	//const unsigned64 = BigInt.asUintN(64, PGNfilterLB);
-	pgn_filters_enable_xml =  pgn_filters_enable_xml + BigInt.asUintN(64, PGNfilterLB).toString();
+	pgn_filters_enable_xml =  pgn_filters_enable_xml + (PGNfilterHB >>> 0).toString();
 	
-	pgn_filters_enable_xml =  pgn_filters_enable_xml + + "</CANFILTERLB>";
+	pgn_filters_enable_xml =  pgn_filters_enable_xml  + "</CANFILTERLB>";
 	
-	pgn_filters_enable_xml =  pgn_filters_enable_xml + + "<CANFILTERHB>";
+	pgn_filters_enable_xml =  pgn_filters_enable_xml  + "<CANFILTERHB>";
 	
 	var PGNfilterHB = 0;
 	
@@ -1941,9 +1941,9 @@ function AddNewPref()
             PGNfilterHB &= ~(1 << i-32);
 			
 	}
-	pgn_filters_enable_xml =  pgn_filters_enable_xml + BigInt.asUintN(64, PGNfilterHB).toString();
+	pgn_filters_enable_xml =  pgn_filters_enable_xml + (PGNfilterHB >>> 0).toString();
 	
-	pgn_filters_enable_xml =  pgn_filters_enable_xml + + "</CANFILTERHB>";
+	pgn_filters_enable_xml =  pgn_filters_enable_xml  + "</CANFILTERHB>";
 	
 	
 	
