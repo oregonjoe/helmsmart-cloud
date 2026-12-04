@@ -1918,9 +1918,9 @@ function AddNewPref()
 	for(i=0; i<32; i++)
 	{
 		if(PGNFilterEnable[i] == 1)
-			PGNfilterLB |= (1 << i);
+			PGNfilterLB |= (1 <<< i);
         else
-			PGNfilterLB &= ~(1 << i);
+			PGNfilterLB &= ~(1 <<< i);
 			
 	}
 	pgn_filters_enable_xml =  pgn_filters_enable_xml + PGNfilterLB.toString();
