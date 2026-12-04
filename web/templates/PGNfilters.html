@@ -1918,12 +1918,14 @@ function AddNewPref()
 	for(i=0; i<32; i++)
 	{
 		if(PGNFilterEnable[i] == 1)
-			(PGNfilterLB >>> 0)|= (1 << i);
+			PGNfilterLB |= (1 << i);
         else
-			(PGNfilterLB >>> 0) &= ~(1 << i);
+			PGNfilterLB  &= ~(1 << i);
 			
 	}
-	pgn_filters_enable_xml =  pgn_filters_enable_xml + PGNfilterLB.toString();
+	
+	//const unsigned64 = BigInt.asUintN(64, PGNfilterLB);
+	pgn_filters_enable_xml =  pgn_filters_enable_xml + BigInt.asUintN(64, PGNfilterLB).toString();
 	
 	pgn_filters_enable_xml =  pgn_filters_enable_xml + + "</CANFILTERLB>";
 	
@@ -1939,7 +1941,7 @@ function AddNewPref()
             PGNfilterHB &= ~(1 << i-32);
 			
 	}
-	pgn_filters_enable_xml =  pgn_filters_enable_xml + PGNfilterHB.toString();
+	pgn_filters_enable_xml =  pgn_filters_enable_xml + BigInt.asUintN(64, PGNfilterHB).toString();
 	
 	pgn_filters_enable_xml =  pgn_filters_enable_xml + + "</CANFILTERHB>";
 	
