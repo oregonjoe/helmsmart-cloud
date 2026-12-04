@@ -742,7 +742,7 @@ function StartUpMyScript()
 	
 		getDeviceParamList(gAWSuserid);
 	
-		updatePGNFilterList(gAWSuserid)
+		//updatePGNFilterList(gAWSuserid)
 	}
 
 }
@@ -1979,10 +1979,11 @@ function handleGetDevicePramNames(response)
     // load up user pameters from DB if there were any returned
 	
     if(index > 0)        
-	 	  getDeviceParamDetails(gUserID);
+	 	  getDeviceParamDetails(gAWSuserid);
     else
     {
 		//InitalizePrefs();
+		updatePGNFilterList(gAWSuserid)
     }
 	
 }
@@ -2079,6 +2080,7 @@ function handleGetDevicePramDetails(response)
 	   		 ParameterInit = true;
 
  		//	InitalizePrefs();
+		updatePGNFilterList(gAWSuserid)
 
  
 }
