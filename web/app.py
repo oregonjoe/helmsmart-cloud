@@ -6016,7 +6016,7 @@ def prefs_endpoint():
 
     elif gettype == 'add_pgnFilter_pref':
         sqlstr = 'insert into user_pgnfiltersxml '
-        sqlstr = sqlstr =  + '(useridkey, deviceid, prefname, pgn_filters_enable_xml, pgn_filters_globals_xml, pgn_filters_rate_xml, pgn_filters_source_xml) '
+        sqlstr = sqlstr + '(useridkey, deviceid, prefname, pgn_filters_enable_xml, pgn_filters_globals_xml, pgn_filters_rate_xml, pgn_filters_source_xml) '
         sqlstr = sqlstr + 'Values (%s, %s, %s, %s, %s , %s , %s)'
         
         cursor.execute(sqlstr, (useridkey, deviceid, prefname, pgn_filters_enable_xml, pgn_filters_globals_xml, pgn_filters_rate_xml, pgn_filters_source_xml))      
