@@ -361,6 +361,7 @@ select option {
 	var gUserID = "";
 	var gDeviceID = "";
 	
+	
 	var gprefkey=0;
 	
 	let gFileHandle;
@@ -1979,7 +1980,7 @@ function AddNewPref()
 
   //devicedataurl =  devicedataurl  + "'" + prefName + "'";
   
- devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=update_pgnFilter_pref&userid=" + gUserID + "&deviceid=" +  gDeviceID + "&prefkey=" +  prefkey + "&prefname=" +  prefName; 
+ devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=update_pgnFilter_pref&userid=" + gUserID + "&deviceid=" +  gDeviceID + "&prefkey=" +  gprefkey + "&prefname=" +  prefName; 
  devicedataurl = devicedataurl + "&pgn_filters_enable_xml=" + pgn_filters_enable_xml; 
  devicedataurl = devicedataurl + "&pgn_filters_rate_xml=" + pgn_filters_rate_xml; 
  devicedataurl = devicedataurl + "&pgn_filters_source_xml=" + pgn_filters_source_xml; 
