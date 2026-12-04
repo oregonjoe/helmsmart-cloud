@@ -252,7 +252,7 @@ select option {
 				<option value="0">Use defaults</option>
 				</select>
 				<button id="btnAddPref" class="btn btn-primary" name="btnValue" id="AddNewPref"  value="AddP" onclick="UpdateLogAlert(this);" >Add</button>
-				<button id="btnDeletePref" class="btn btn-primary" name="btnValue" id="DeletePref"  value="Delete" onclick="DeleteAlert(this);" >Delete</button>
+				<button id="btnDeletePref" class="btn btn-primary" name="btnValue" id="DeletePref"  value="Delete" onclick="DeletePref(this);" >Delete</button>
 				</div>
 				
 				
@@ -764,6 +764,107 @@ function getConfigVars()
 
 
 }
+
+  // Drop down menue is auto filled from DB with user preferences
+ function selectUserPref(sel)
+ {
+  // ConfigOptions = parseInt(sel.selectedIndex);
+   // save new CongigOptions to Cookie file
+  //  SetServerType( 1);
+
+  // go to DB and load new prefs
+   getDeviceParamDetails(gUserID);
+
+ }
+
+
+
+
+
+function handleGetDevicePramDetails(response)
+ {
+ var index=0;
+ 
+   	$.unblockUI();
+   	
+	if(response.status == "error")
+		return;
+
+   	response.records.forEach(function(row){
+   	
+
+
+
+
+
+
+   		   
+	   		});
+	   		
+	   		 ParameterInit = true;
+
+ 		//	InitalizePrefs();
+
+ 
+}	
+
+ function getDeviceParamDetails(userid)
+{
+
+        $.blockUI({ 
+     message: '<h1>Search in progress...</h1>',    
+     css: {             
+     border: 'none',             
+     padding: '15px',             
+     backgroundColor: '#000', 
+        
+     '-webkit-border-radius': '10px',             
+     '-moz-border-radius': '10px',             
+     opacity: .5,             
+     color: '#fff'         
+     } }); 
+
+	var devicedataurl;
+	var optionmenuindex=0;
+	var prefkey;
+
+   //optionmenuindex = document.getElementById("XMLFilesSelect").selectedIndex;
+   //prefkey = parseInt(document.getElementById("XMLFilesSelect").options[optionmenuindex].value);
+   
+ 
+   devicedataurl = "https://www.helmsmart-cloud.com/getuser?gettype=pageprefs&userid=" + gUserID + "&pagetype=5&prefkey=" + gprefkey;
+         
+   return $.ajax({
+					   //async: false,
+					   cache: false,
+					   url: devicedataurl,
+					   dataType: "json",
+					   timeout: 10000,
+					   statusCode: {    
+					   	404: function() {      alert( "page not found" );    }, 
+					   	200: function() {      } 
+					   	 },
+					   success: function(response) {
+					   		handleGetDevicePramDetails(response)
+					   },
+					   complete: function() {  
+		                      // unblock when remote call returns 
+		                      // document.getElementById("SearchStatus").innerHTML = "Search Complete";
+		                    //   ShowGraphSmartChart(gindex);
+		                	//$.unblockUI();   
+		            	}, 
+		            	error: function(request,status,errorThrown) {  
+		                          document.getElementById("SearchStatus").innerHTML = "Search Error";
+		                           ParameterInit = true;
+
+		               		$.unblockUI();   
+		            	} 
+		 		  });
+
+
+}	 
+
+
 // Parses the xmlResponse from status.xml and updates the status box
 function initializewifivars(xmlData) {
 
@@ -1903,8 +2004,15 @@ function AddNewPref()
 	var nextConfigOption=0;
 	     
     var optionmenuindex=0;
+	
+	var optionmenuindex=0;
+ 	var nextConfigOption;
+	
+	nextConfigOption = document.getElementById("XMLFilesSelect").options.length -1;
  
     var prefName = "SeaSmart PGNFilter Prefs";
+	     // prefName = document.getElementById("XMLFilesSelect").options[optionmenuindex].text;
+	var prefName = document.getElementById("AddPreferenceName").value;
 
  //var PGNFilterEnable = new Array(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,);
 	//var PGNFilterRate = new Array(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,);
@@ -1994,7 +2102,7 @@ function AddNewPref()
 
   //devicedataurl =  devicedataurl  + "'" + prefName + "'";
   
- devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=update_pgnFilter_pref&userid=" + gUserID + "&deviceid=" +  gDeviceID + "&prefkey=" +  gprefkey + "&prefname=" +  prefName; 
+ devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=add_pgnFilter_pref&userid=" + gUserID + "&deviceid=" +  gDeviceID + "&prefkey=" +  gprefkey + "&prefname=" +  prefName; 
  devicedataurl = devicedataurl + "&pgn_filters_enable_xml=" + pgn_filters_enable_xml; 
  devicedataurl = devicedataurl + "&pgn_filters_rate_xml=" + pgn_filters_rate_xml; 
  devicedataurl = devicedataurl + "&pgn_filters_source_xml=" + pgn_filters_source_xml; 
@@ -2127,6 +2235,23 @@ function ModifyPref()
 
 }
 
+function handleDeletePref(response)
+ {
+ var index=0;
+ 
+ 	//nextConfigOption = document.getElementById("XMLFilesSelect").options.length -2;
+
+ 
+ 
+   	$.unblockUI();
+   	
+   	//InitalizePageDials();
+   	
+	//ConfigOptions = 0;
+	//getDeviceParamList(myuserid);
+
+}	
+
 function DeletePref()
 {
       // Guests do not get to make changes
@@ -2156,7 +2281,7 @@ function DeletePref()
   // optionmenuindex = document.getElementById("XMLFilesSelect").selectedIndex;
   // prefkey = parseInt(document.getElementById("XMLFilesSelect").options[optionmenuindex].value);
 
-   devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=delete&userid=" + gUserID + "&prefkey=" +  gprefkey ;
+   devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=delete_pgnfilters_pref&userid=" + gUserID + "&prefkey=" +  gprefkey ;
 
    return $.ajax({
 					   //async: false,

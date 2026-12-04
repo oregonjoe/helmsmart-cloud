@@ -5886,7 +5886,10 @@ def prefs_endpoint():
   systemclock = request.args.get('systemclock', '0')
   labels = request.args.get('labels', '')
   prefname = request.args.get('prefname', 'default')
-  
+
+  pgn_filters_globals_xml = request.args.get('pgn_filters_globals_xml', '')
+  pgn_filters_rate_xml = request.args.get('pgn_filters_rate_xml', '')
+  pgn_filters_source_xml = request.args.get('pgn_filters_source_xml', '')
 
   if userid == "":
     try:
@@ -6010,8 +6013,17 @@ def prefs_endpoint():
     elif gettype == 'delete_timmer_pref':
         sqlstr = 'delete from timmer_prefs where messagekey = %s;' 
         cursor.execute(sqlstr, (prefkey, ))         
-        
 
+    elif gettype == 'add_pgnFilter_pref':
+        sqlstr = 'insert into user_pgnfiltersxml '
+        sqlstr = sqlstr =  + '(useridkey, deviceid, prefname, pgn_filters_enable_xml, pgn_filters_globals_xml, pgn_filters_rate_xml, pgn_filters_source_xml) '
+        sqlstr = sqlstr + 'Values (%s, %s, %s, %s, %s , %s , %s)'
+        
+        cursor.execute(sqlstr, (useridkey, deviceid, prefname, pgn_filters_enable_xml, pgn_filters_globals_xml, pgn_filters_rate_xml, pgn_filters_source_xml))      
+        
+    elif gettype == 'delete_pgnfilters_pref':
+        sqlstr = 'delete from user_pgnfiltersxml where prefidkey = %s;' 
+        cursor.execute(sqlstr, (prefkey, ))      
         
     else:
         return jsonify( message='error updating pref - no type', status='error')
