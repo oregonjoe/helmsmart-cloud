@@ -6029,6 +6029,17 @@ def prefs_endpoint():
         sqlstr = sqlstr + 'Values (%s, %s, %s, %s, %s , %s , %s)'
         
         cursor.execute(sqlstr, (userid, deviceid, prefname, pgn_filters_enable_xml, pgn_filters_globals_xml, pgn_filters_rate_xml, pgn_filters_source_xml))      
+
+    elif gettype == 'update_pgnFilter_pref':
+        sqlstr = 'update user_pgnfiltersxml '
+        sqlstr = sqlstr + 'set pgn_filters_enable_xml = %s, '
+        sqlstr = sqlstr + 'pgn_filters_globals_xml = %s, '
+        sqlstr = sqlstr + 'pgn_filters_rate_xml = %s, '
+        sqlstr = sqlstr + 'pgn_filters_source_xml = %s, '
+        sqlstr = sqlstr + 'where prefidkey = %s;' 
+        
+        cursor.execute(sqlstr, (pgn_filters_enable_xml, pgn_filters_globals_xml, pgn_filters_rate_xml, pgn_filters_source_xml, prefkey))      
+
         
     elif gettype == 'delete_pgnfilters_pref':
         sqlstr = 'delete from user_pgnfiltersxml where prefidkey = %s;' 

@@ -1151,7 +1151,7 @@ var myPGNCount;
 var PFindex;
 var dlsbcell;
 
-
+var recordCount=0;
 
 	for(index=0; index < (myPCDINdata.length); index++) //
 	{  
@@ -1177,6 +1177,7 @@ var dlsbcell;
 					
 					if(myPGNIndex < 64)
 					{
+						
 						
 						myHexStr = "0x" + myPGNpayload.substr(6,2);
 						myPGNState = parseInt(myHexStr);
@@ -1222,9 +1223,12 @@ var dlsbcell;
 						dlsbcell.style.backgroundColor = "#7DA9F9"; // Accepts hex, RGB, HSL, or color names
 						
 						if(myPGNIndex < 63)
-							document.getElementById('StatusBarText' ).textContent = "getting updates from device...";
+							document.getElementById('StatusBarText' ).textContent = "getting updates from device... " + recordCount.toString();
 						else if(myPGNIndex == 63)
 							document.getElementById('StatusBarText' ).textContent = "PGN filter updates completed";
+					
+						recordCount++;
+					
 					
 					}
 					
@@ -2151,15 +2155,15 @@ function UpdateLogAlert()
 
 	if(gprefkey == 0)
 	{
-		AddNewPref();
+		AddNewPref(0);
 	}
 	else
 	{
-		ModifyPref();
+		ModifyPref(1);
 	}
 }
 
-function AddNewPref()
+function AddNewPref(mode)
 {
 	// Guests do not get to make changes
 	if (checkUserAccountPermissions(gAWSuserid, gAWSAccountType) == false) return;
@@ -2277,17 +2281,30 @@ function AddNewPref()
 	
 	
  
-  //devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=add&userid=" + gUserID + "&pagetype=6&prefkey=" +  nextConfigOption + "&options="
+	//devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=add&userid=" + gUserID + "&pagetype=6&prefkey=" +  nextConfigOption + "&options="
 
-  //devicedataurl =  devicedataurl  + "'" + prefName + "'";
-  
- devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=add_pgnFilter_pref&userid=" + gUserID + "&deviceid=" +  gDeviceID + "&prefkey=" +  gprefkey + "&prefname=" +  prefName; 
- devicedataurl = devicedataurl + "&pgn_filters_enable_xml=" + pgn_filters_enable_xml; 
- devicedataurl = devicedataurl + "&pgn_filters_rate_xml=" + pgn_filters_rate_xml; 
- devicedataurl = devicedataurl + "&pgn_filters_source_xml=" + pgn_filters_source_xml; 
- devicedataurl = devicedataurl + "&pgn_filters_globals_xml=" + pgn_filters_globals_xml; 
- 
-
+	//devicedataurl =  devicedataurl  + "'" + prefName + "'";
+	if(mode == 0)
+	{
+		 devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=add_pgnFilter_pref&userid=" + gUserID + "&deviceid=" +  gDeviceID + "&prefkey=" +  gprefkey + "&prefname=" +  prefName; 
+		 devicedataurl = devicedataurl + "&pgn_filters_enable_xml=" + pgn_filters_enable_xml; 
+		 devicedataurl = devicedataurl + "&pgn_filters_rate_xml=" + pgn_filters_rate_xml; 
+		 devicedataurl = devicedataurl + "&pgn_filters_source_xml=" + pgn_filters_source_xml; 
+		 devicedataurl = devicedataurl + "&pgn_filters_globals_xml=" + pgn_filters_globals_xml; 
+	}
+	else if (mode == 1)
+{
+		 devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=update_pgnFilter_pref&userid=" + gUserID + "&deviceid=" +  gDeviceID + "&prefkey=" +  gprefkey; 
+		 devicedataurl = devicedataurl + "&pgn_filters_enable_xml=" + pgn_filters_enable_xml; 
+		 devicedataurl = devicedataurl + "&pgn_filters_rate_xml=" + pgn_filters_rate_xml; 
+		 devicedataurl = devicedataurl + "&pgn_filters_source_xml=" + pgn_filters_source_xml; 
+		 devicedataurl = devicedataurl + "&pgn_filters_globals_xml=" + pgn_filters_globals_xml; 
+	}
+	else
+	{
+		$.unblockUI();
+		returrn;
+	}
     
    return $.ajax({
 					   //async: false,
