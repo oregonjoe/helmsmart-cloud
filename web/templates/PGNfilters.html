@@ -2001,12 +2001,26 @@ function handleGetDevicePramDetails(response)
 	if(response.status == "error")
 		return;
 
+/*
+"records": [
+        [
+            "<DeviceID>0CDC7E871670<DeviceID><CANFILTERLB>10370744</CANFILTERLB><CANFILTERHB>1073741824</CANFILTERHB>",
+            "<PGNSOURCE_DISABLE>f4,ff,18,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,</PGNSOURCE_DISABLE>",
+            "<PGNRATE>1,1,1,1,1,20,1,20,1,10,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,</PGNRATE>",
+            "<PGNSOURCE_ENABLE>ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,</PGNSOURCE_ENABLE>"
+        ]
+    ]
+*/	
+		
    	response.records.forEach(function(row){
    	
 
+//pgn_filters_enable_xml varchar,
+//pgn_filters_globals_xml varchar,
+//pgn_filters_rate_xml varchar,
+//pgn_filters_source_xml varchar);
 
-
-
+				var XMLvalues = row;
 
 
    		   
