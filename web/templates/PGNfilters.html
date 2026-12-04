@@ -2155,15 +2155,15 @@ function UpdateLogAlert()
 
 	if(gprefkey == 0)
 	{
-		AddNewPref(0);
+		savePref(0);
 	}
 	else
 	{
-		ModifyPref(1);
+		savePref(1);
 	}
 }
 
-function AddNewPref(mode)
+function savePref(mode)
 {
 	// Guests do not get to make changes
 	if (checkUserAccountPermissions(gAWSuserid, gAWSAccountType) == false) return;
