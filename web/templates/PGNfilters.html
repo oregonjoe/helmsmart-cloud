@@ -1996,10 +1996,10 @@ function handleGetDevicePramDetails(response)
  {
  var index=0;
  
- 	var pgn_filters_enable_xml;,
-	var pgn_filters_globals_xml;,
-	var pgn_filters_rate_xml;,
-	var pgn_filters_source_xml;,
+ 	var pgn_filters_enable_xml;
+	var pgn_filters_globals_xml;
+	var pgn_filters_rate_xml;
+	var pgn_filters_source_xml;
  
    	$.unblockUI();
    	
@@ -2020,7 +2020,7 @@ function handleGetDevicePramDetails(response)
    	response.records.forEach(function(row){
    	
 
-		pgn_filters_enable_xml = row [0];,
+		pgn_filters_enable_xml = row [0];
 
 
 			const parser = new DOMParser();
@@ -2036,9 +2036,9 @@ function handleGetDevicePramDetails(response)
 			  
 			 }
 			 
-				pgn_filters_globals_xml  = row [1];,
-		pgn_filters_rate_xml  = row [2];,
-		pgn_filters_source_xml  = row [3];,	 
+				pgn_filters_globals_xml  = row [1];
+		pgn_filters_rate_xml  = row [2];
+		pgn_filters_source_xml  = row [3]; 
 			 
 			 
    		   
