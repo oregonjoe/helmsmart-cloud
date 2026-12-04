@@ -783,88 +783,7 @@ function getConfigVars()
 
 
 
-function handleGetDevicePramDetails(response)
- {
- var index=0;
- 
-   	$.unblockUI();
-   	
-	if(response.status == "error")
-		return;
-
-   	response.records.forEach(function(row){
-   	
-
-
-
-
-
-
-   		   
-	   		});
-	   		
-	   		 ParameterInit = true;
-
- 		//	InitalizePrefs();
-
- 
-}	
-
- function getDeviceParamDetails(userid)
-{
-
-        $.blockUI({ 
-     message: '<h1>Search in progress...</h1>',    
-     css: {             
-     border: 'none',             
-     padding: '15px',             
-     backgroundColor: '#000', 
-        
-     '-webkit-border-radius': '10px',             
-     '-moz-border-radius': '10px',             
-     opacity: .5,             
-     color: '#fff'         
-     } }); 
-
-	var devicedataurl;
-	var optionmenuindex=0;
-	var prefkey;
-
-   //optionmenuindex = document.getElementById("XMLFilesSelect").selectedIndex;
-   //prefkey = parseInt(document.getElementById("XMLFilesSelect").options[optionmenuindex].value);
-   
- 
-   devicedataurl = "https://www.helmsmart-cloud.com/getuser?gettype=pageprefs&userid=" + gUserID + "&pagetype=5&prefkey=" + gprefkey;
-         
-   return $.ajax({
-					   //async: false,
-					   cache: false,
-					   url: devicedataurl,
-					   dataType: "json",
-					   timeout: 10000,
-					   statusCode: {    
-					   	404: function() {      alert( "page not found" );    }, 
-					   	200: function() {      } 
-					   	 },
-					   success: function(response) {
-					   		handleGetDevicePramDetails(response)
-					   },
-					   complete: function() {  
-		                      // unblock when remote call returns 
-		                      // document.getElementById("SearchStatus").innerHTML = "Search Complete";
-		                    //   ShowGraphSmartChart(gindex);
-		                	//$.unblockUI();   
-		            	}, 
-		            	error: function(request,status,errorThrown) {  
-		                          document.getElementById("SearchStatus").innerHTML = "Search Error";
-		                           ParameterInit = true;
-
-		               		$.unblockUI();   
-		            	} 
-		 		  });
-
-
-}	 
+	
 
 
 // Parses the xmlResponse from status.xml and updates the status box
@@ -2013,14 +1932,14 @@ function handleGetDevicePramNames(response)
 	//	InitalizeFirebase();
 		
     // load up user pameters from DB if there were any returned
-	/*
+	
     if(index > 0)        
 	 	  getDeviceParamDetails(gUserID);
     else
     {
-		InitalizePrefs();
+		//InitalizePrefs();
     }
-	*/
+	
 }
 
 
@@ -2073,6 +1992,34 @@ function getDeviceParamList(userid)
 
 }	 
 
+function handleGetDevicePramDetails(response)
+ {
+ var index=0;
+ 
+   	$.unblockUI();
+   	
+	if(response.status == "error")
+		return;
+
+   	response.records.forEach(function(row){
+   	
+
+
+
+
+
+
+   		   
+	   		});
+	   		
+	   		 ParameterInit = true;
+
+ 		//	InitalizePrefs();
+
+ 
+}
+
+
 function getDeviceParamDetails(userid)
 {
 
@@ -2097,7 +2044,7 @@ function getDeviceParamDetails(userid)
    //prefkey = parseInt(document.getElementById("XMLFilesSelect").options[optionmenuindex].value);
    
  
-   devicedataurl = "https://www.helmsmart-cloud.com/getuser?gettype=pageprefs&userid=" + gUserID + "&pagetype=5&prefkey=" + gprefkey;
+   devicedataurl = "https://www.helmsmart-cloud.com/getuser?gettype=pgnfilterprefdetails&userid=" + gUserID + "&prefkey=" + gprefkey;
          
    return $.ajax({
 					   //async: false,
