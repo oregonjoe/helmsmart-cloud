@@ -1845,6 +1845,10 @@ var tdRateContent = '<select id="PGNSourceDisableXX" name="PGNSourceDisableXX"  
 	for(rowindex=0; rowindex < 16; rowindex++)
 	{
 
+	
+	
+		var selectid = "PGNSourceDisable" + .toString();  
+	
 		var selectDDid = "PGN" + rowindex + "SOURCEDISABLE" ;
 				var tablerow = tdRateContent.replaceAll('XX',rowindex);
 			
@@ -1852,7 +1856,7 @@ var tdRateContent = '<select id="PGNSourceDisableXX" name="PGNSourceDisableXX"  
 			
 			//var PGNFilterExcludeSource = new Array(255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255);
 
-			document.getElementById(selectDDid).selectedIndex = PGNFilterExcludeSource[rowindex];
+			document.getElementById(selectid).selectedIndex = PGNFilterExcludeSource[rowindex];
 			
 	
 	}
