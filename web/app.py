@@ -5887,6 +5887,7 @@ def prefs_endpoint():
   labels = request.args.get('labels', '')
   prefname = request.args.get('prefname', 'default')
 
+  pgn_filters_enable_xml = request.args.get('pgn_filters_enable_xml', '')
   pgn_filters_globals_xml = request.args.get('pgn_filters_globals_xml', '')
   pgn_filters_rate_xml = request.args.get('pgn_filters_rate_xml', '')
   pgn_filters_source_xml = request.args.get('pgn_filters_source_xml', '')
