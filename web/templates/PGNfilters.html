@@ -1965,6 +1965,170 @@ var tdRateContent = '<select id="PGNSourceDisableXX" name="PGNSourceDisableXX"  
 
 }
 
+  // Drop down menue is auto filled from DB with user preferences
+ function selectUserPref(sel)
+ {
+  // ConfigOptions = parseInt(sel.selectedIndex);
+   // save new CongigOptions to Cookie file
+  //  SetServerType( 1);
+
+  // go to DB and load new prefs
+   getDeviceParamDetails(gUserID);
+
+ }
+
+
+
+function handleGetDevicePramNames(response)
+ {
+ var index=0;
+ 
+   	$.unblockUI();
+	
+   	   // initialize the user parameter list to zero         
+	document.getElementById("XMLFilesSelect").options.length = 0;
+	document.getElementById("XMLFilesSelect").options[index++] = new Option("Use Defaults", "0");
+  document.getElementById("XMLFilesSelect").selectedIndex = 0;	
+  		
+	if(response.status != "error")
+	{
+		// get list of user parameters from the DB
+   	    response.records.forEach(function(row){
+   	      document.getElementById("XMLFilesSelect").options[index] = new Option(row[2],  row[0] );
+				gprefkey = row[0];
+				document.getElementById("XMLFilesSelect").selectedIndex = index++;
+	   		});
+	}
+	
+	if(index == 0)
+	{
+	 document.getElementById("XMLFilesSelect").selectedIndex = 0;
+	 gprefkey = 0;
+	 }
+	 
+
+   //	 if(gDeviceKey !== "")
+	//	InitalizeFirebase();
+		
+    // load up user pameters from DB if there were any returned
+	/*
+    if(index > 0)        
+	 	  getDeviceParamDetails(gUserID);
+    else
+    {
+		InitalizePrefs();
+    }
+	*/
+}
+
+
+function getDeviceParamList(userid)
+{
+
+        $.blockUI({ 
+     message: '<h1>Search in progress...</h1>',    
+     css: {             
+     border: 'none',             
+     padding: '15px',             
+     backgroundColor: '#000', 
+        
+     '-webkit-border-radius': '10px',             
+     '-moz-border-radius': '10px',             
+     opacity: .5,             
+     color: '#fff'         
+     } }); 
+
+	var devicedataurl;
+	
+   devicedataurl = "https://www.helmsmart-cloud.com/getuser?gettype=pgnfilterprefsnames&userid=" + gUserID + "&deviceid=" +  gDeviceID 
+    
+    
+   return $.ajax({
+					   //async: false,
+					   cache: false,
+					   url: devicedataurl,
+					   dataType: "json",
+					   timeout: 10000,
+					   statusCode: {    
+					   	404: function() {      alert( "page not found" );    }, 
+					   	200: function() {      } 
+					   	 },
+					   success: function(response) {
+					   		handleGetDevicePramNames(response)
+					   },
+					   complete: function() {  
+		                      // unblock when remote call returns 
+		                      // document.getElementById("SearchStatus").innerHTML = "Search Complete";
+		                    //   ShowGraphSmartChart(gindex);
+		                	//$.unblockUI();   
+		            	}, 
+		            	error: function(request,status,errorThrown) {  
+		                         // document.getElementById("SearchStatus").innerHTML = "Search Error";
+		               		$.unblockUI();   
+		            	} 
+		 		  });
+
+
+}	 
+
+function getDeviceParamDetails(userid)
+{
+
+        $.blockUI({ 
+     message: '<h1>Search in progress...</h1>',    
+     css: {             
+     border: 'none',             
+     padding: '15px',             
+     backgroundColor: '#000', 
+        
+     '-webkit-border-radius': '10px',             
+     '-moz-border-radius': '10px',             
+     opacity: .5,             
+     color: '#fff'         
+     } }); 
+
+	var devicedataurl;
+	var optionmenuindex=0;
+	var prefkey;
+
+   //optionmenuindex = document.getElementById("XMLFilesSelect").selectedIndex;
+   //prefkey = parseInt(document.getElementById("XMLFilesSelect").options[optionmenuindex].value);
+   
+ 
+   devicedataurl = "https://www.helmsmart-cloud.com/getuser?gettype=pageprefs&userid=" + gUserID + "&pagetype=5&prefkey=" + gprefkey;
+         
+   return $.ajax({
+					   //async: false,
+					   cache: false,
+					   url: devicedataurl,
+					   dataType: "json",
+					   timeout: 10000,
+					   statusCode: {    
+					   	404: function() {      alert( "page not found" );    }, 
+					   	200: function() {      } 
+					   	 },
+					   success: function(response) {
+					   		handleGetDevicePramDetails(response)
+					   },
+					   complete: function() {  
+		                      // unblock when remote call returns 
+		                      // document.getElementById("SearchStatus").innerHTML = "Search Complete";
+		                    //   ShowGraphSmartChart(gindex);
+		                	//$.unblockUI();   
+		            	}, 
+		            	error: function(request,status,errorThrown) {  
+		                          document.getElementById("SearchStatus").innerHTML = "Search Error";
+		                           ParameterInit = true;
+
+		               		$.unblockUI();   
+		            	} 
+		 		  });
+
+
+}	 
+
+
+
 function UpdateLogAlert()
 {
 

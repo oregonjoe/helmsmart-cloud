@@ -5583,6 +5583,10 @@ def getuser_endpoint():
         sqlstr = 'select devicexml, networkxml, pulsexml, pgnsxml, runtimexml from user_sgg4configxml where prefidkey = %s;'    
         cursor.execute(sqlstr, (prefkey,))
 
+    elif gettype == 'pgnfilterprefsnames':      
+        sqlstr = 'select prefidkey, deviceid, prefname from user_pgnfiltersxml where useridkey = %s and deviceid = %s;'    
+        cursor.execute(sqlstr, (userid, deviceid))
+
         
     else:
         return jsonify(result="OK")
