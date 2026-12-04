@@ -359,6 +359,7 @@ select option {
 	var gAWSAccountType = "User";	
 	var gUserEmail = 'guest@helmsmart.com';
 	var gUserID = "";
+	var gDeviceID = "";
 	
 	var gprefkey=0;
 	
@@ -617,6 +618,7 @@ function StartUpMyScript()
 
     {% if session['aws_userid'] %}
 		gAWSuserid = "{{session['aws_userid']}}";
+		gDeviceID = "{{session['aws_userid']}}";
     {% endif %}
 	
 
