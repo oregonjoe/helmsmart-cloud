@@ -1996,6 +1996,11 @@ function handleGetDevicePramDetails(response)
  {
  var index=0;
  
+ 	var pgn_filters_enable_xml;,
+	var pgn_filters_globals_xml;,
+	var pgn_filters_rate_xml;,
+	var pgn_filters_source_xml;,
+ 
    	$.unblockUI();
    	
 	if(response.status == "error")
@@ -2015,16 +2020,29 @@ function handleGetDevicePramDetails(response)
    	response.records.forEach(function(row){
    	
 
-//pgn_filters_enable_xml varchar,
-//pgn_filters_globals_xml varchar,
-//pgn_filters_rate_xml varchar,
-//pgn_filters_source_xml varchar);
-
-				var XMLvalues = row;
+		pgn_filters_enable_xml = row [0];,
 
 
+			const parser = new DOMParser();
+			const xmlDoc = parser.parseFromString(pgn_filters_enable_xml, "application/xml");	
+
+			 // 2. Check for syntax/parsing errors
+			const parseError = xmlDoc.querySelector("parsererror");
+			if (parseError) {
+			  console.error("Invalid XML:", parseError.textContent);
+			} else {
+			  // 3. Extract tags, text content, and attributes
+			  const pgnFilterEnableLB = xmlDoc.querySelectorAll("<CANFILTERLB>");
+			  
+			 }
+			 
+				pgn_filters_globals_xml  = row [1];,
+		pgn_filters_rate_xml  = row [2];,
+		pgn_filters_source_xml  = row [3];,	 
+			 
+			 
    		   
-	   		});
+	 });
 	   		
 	   		 ParameterInit = true;
 
@@ -2146,7 +2164,7 @@ function AddNewPref()
 	//var PGNFilterSource = new Array(255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,);
 	//var PGNFilterExcludeSource = new Array(255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255);
 
-	var pgn_filters_enable_xml = "<DeviceID>" + gDeviceID + "<DeviceID>";
+	var pgn_filters_enable_xml = "<DeviceID>" + gDeviceID + "</DeviceID>";
 	
 	
 	
