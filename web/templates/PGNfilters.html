@@ -274,7 +274,7 @@ select option {
 				
 				<div class="form-group">
 				<label class="control-label col-sm-2" > Helmsmart-Cloud</label> 
-				<div class="col-sm-6"><label class="form-control " >PGN Filters preferences</label></div>
+				<div class="col-sm-6"><label>PGN Filters preferences</label></div>
 				</div>
 				
 				
@@ -698,6 +698,7 @@ function StartUpMyScript()
 	myOptionValue = 0;
 	document.getElementById("CreateConfigXMLFiles").selectedIndex =0;
 	
+	document.getElementById("AddPreferenceName").value = "";
 	
        var config = {
     apiKey: "AIzaSyD2HTSEWcIiUr9vn4YnG7_dQx2F19tMapQ",
@@ -1928,6 +1929,8 @@ function handleGetDevicePramNames(response)
  var index=0;
  
    	$.unblockUI();
+	
+	document.getElementById("AddPreferenceName").value = "";
 	
    	   // initialize the user parameter list to zero         
 	document.getElementById("XMLFilesSelect").options.length = 0;
