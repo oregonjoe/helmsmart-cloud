@@ -802,7 +802,7 @@ function getConfigVars()
   //  SetServerType( 1);
 
   // go to DB and load new prefs
-   getDeviceParamDetails(gUserID);
+   getDeviceParamDetails(gAWSuserid);
 
  }
 
@@ -1920,18 +1920,7 @@ var tdRateContent = '<select id="PGNSourceDisableXX" name="PGNSourceDisableXX"  
 
 }
 
-  // Drop down menue is auto filled from DB with user preferences
- function selectUserPref(sel)
- {
-  // ConfigOptions = parseInt(sel.selectedIndex);
-   // save new CongigOptions to Cookie file
-  //  SetServerType( 1);
-
-  // go to DB and load new prefs
-   getDeviceParamDetails(gUserID);
-
- }
-
+ 
 
 
 function handleGetDevicePramNames(response)
@@ -2137,9 +2126,21 @@ function getDeviceParamDetails(userid)
 
 function UpdateLogAlert()
 {
+	//var optionmenuindex;
+	//var prefkey;
 
-	//if (checkUserAccountPermissions(gAWSuserid, gAWSAccountType) == false) return;
-	gprefkey = document.getElementById("XMLFilesSelect").selectedIndex ;
+   var optionmenuindex = document.getElementById("XMLFilesSelect").selectedIndex;
+   
+   if(optionmenuindex == 0)
+   {
+		gprefkey = 0;
+   }
+   else
+   {
+		gprefkey = = parseInt(document.getElementById("XMLFilesSelect").options[optionmenuindex].value);
+   }
+   //var prefname = document.getElementById("XMLFilesSelect").options[optionmenuindex].text;
+   
 
 	savePref(gprefkey);
 	
@@ -2179,11 +2180,21 @@ function savePref(prefkey)
 	     // prefName = document.getElementById("XMLFilesSelect").options[optionmenuindex].text;
 	var prefName = document.getElementById("AddPreferenceName").value;
 	
-	if(prefName == "")
+	if(prefkey == 0) // going to add a new preference
 	{
+		if(prefName != "")
+		{
+			alert("Enter a preference name before saving");
+			return;
+		}
+	}
+	else if (prefkey != 0)
+	{
+		if(prefName != "") // if preference name is not "" we will createa new preference then
+		{
+			prefkey = 0;
+		}
 	
-		alert("Enter a preference name before saving");
-		return;
 	}
 
  //var PGNFilterEnable = new Array(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,);
