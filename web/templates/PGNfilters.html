@@ -263,7 +263,7 @@ select option {
 					<label class="control-label col-sm-2" for="CreateConfigXMLFiles">Download XML files</label> 
 					<div class="col-sm-6"> 
 					<select class="form-control"  id="CreateConfigXMLFiles"  onchange="CreateXMLConfigFiles();">
-					<option value="0">Save XML </option>
+					<option value="0">Select XML ... </option>
 					<option value="1">Save XML - PGN Filter Globals</option>
 					<option value="2">Save XML - PGN Filter Source</option>
 					<option value="3">Save XML - PGN Filter Rate</option>
@@ -273,7 +273,7 @@ select option {
 				</div>
 				
 				<div class="form-group">
-				<label class="control-label col-sm-2" > &nbsp;</label> 
+				<!-- <label class="control-label col-sm-2" > &nbsp;</label> -->
 				<div class="col-sm-6"><label class="control-label col-sm-6" >Helmsmart-Cloud PGN Filters preferences</label></div>
 				</div>
 				
@@ -2139,18 +2139,13 @@ function UpdateLogAlert()
 {
 
 	//if (checkUserAccountPermissions(gAWSuserid, gAWSAccountType) == false) return;
+	gprefkey = document.getElementById("XMLFilesSelect").selectedIndex ;
 
-	if(gprefkey == 0)
-	{
-		savePref(0);
-	}
-	else
-	{
-		savePref(1);
-	}
+	savePref(gprefkey);
+	
 }
 
-function savePref(mode)
+function savePref(prefkey)
 {
 	// Guests do not get to make changes
 	if (checkUserAccountPermissions(gAWSuserid, gAWSAccountType) == false) return;
@@ -2183,6 +2178,13 @@ function savePref(mode)
     var prefName = "SeaSmart PGNFilter Prefs";
 	     // prefName = document.getElementById("XMLFilesSelect").options[optionmenuindex].text;
 	var prefName = document.getElementById("AddPreferenceName").value;
+	
+	if(prefName == "")
+	{
+	
+		alert("Enter a preference name before saving");
+		return;
+	}
 
  //var PGNFilterEnable = new Array(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,);
 	//var PGNFilterRate = new Array(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,);
@@ -2271,27 +2273,23 @@ function savePref(mode)
 	//devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=add&userid=" + gUserID + "&pagetype=6&prefkey=" +  nextConfigOption + "&options="
 
 	//devicedataurl =  devicedataurl  + "'" + prefName + "'";
-	if(mode == 0)
+	if(prefkey == 0)
 	{
-		 devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=add_pgnFilter_pref&userid=" + gUserID + "&deviceid=" +  gDeviceID + "&prefkey=" +  gprefkey + "&prefname=" +  prefName; 
-		 devicedataurl = devicedataurl + "&pgn_filters_enable_xml=" + pgn_filters_enable_xml; 
-		 devicedataurl = devicedataurl + "&pgn_filters_rate_xml=" + pgn_filters_rate_xml; 
-		 devicedataurl = devicedataurl + "&pgn_filters_source_xml=" + pgn_filters_source_xml; 
-		 devicedataurl = devicedataurl + "&pgn_filters_globals_xml=" + pgn_filters_globals_xml; 
-	}
-	else if (mode == 1)
-{
-		 devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=update_pgnFilter_pref&userid=" + gUserID + "&deviceid=" +  gDeviceID + "&prefkey=" +  gprefkey; 
+		 devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=add_pgnFilter_pref&userid=" + gUserID + "&deviceid=" +  gDeviceID + "&prefkey=" +  prefkey + "&prefname=" +  prefName; 
 		 devicedataurl = devicedataurl + "&pgn_filters_enable_xml=" + pgn_filters_enable_xml; 
 		 devicedataurl = devicedataurl + "&pgn_filters_rate_xml=" + pgn_filters_rate_xml; 
 		 devicedataurl = devicedataurl + "&pgn_filters_source_xml=" + pgn_filters_source_xml; 
 		 devicedataurl = devicedataurl + "&pgn_filters_globals_xml=" + pgn_filters_globals_xml; 
 	}
 	else
-	{
-		$.unblockUI();
-		returrn;
+{
+		 devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=update_pgnFilter_pref&userid=" + gUserID + "&deviceid=" +  gDeviceID + "&prefkey=" +  prefkey; 
+		 devicedataurl = devicedataurl + "&pgn_filters_enable_xml=" + pgn_filters_enable_xml; 
+		 devicedataurl = devicedataurl + "&pgn_filters_rate_xml=" + pgn_filters_rate_xml; 
+		 devicedataurl = devicedataurl + "&pgn_filters_source_xml=" + pgn_filters_source_xml; 
+		 devicedataurl = devicedataurl + "&pgn_filters_globals_xml=" + pgn_filters_globals_xml; 
 	}
+	
     
    return $.ajax({
 					   //async: false,
