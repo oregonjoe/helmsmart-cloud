@@ -1995,8 +1995,10 @@ function handleGetDevicePramNames(response)
 		
     // load up user pameters from DB if there were any returned
 	
-    if(index > 0)        
+    if(index > 0) 
+	{
 	 	  getDeviceParamDetails(gAWSuserid);
+	}
     else
     {
 		//InitalizePrefs();
