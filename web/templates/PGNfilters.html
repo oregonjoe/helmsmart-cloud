@@ -2156,15 +2156,8 @@ function handleSavePref(response)
 
 $.unblockUI()
 
-if(response.status == "error")
-   {
-    //  document.getElementById("SearchStatus").innerHTML = "No data from search";
-      return;
-      
-     }
 
-
-if(response.status == "ok")
+if(response.result == "ok")
    {
     //  document.getElementById("SearchStatus").innerHTML = "No data from search";
       return;
