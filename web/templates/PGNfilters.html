@@ -404,7 +404,7 @@ select option {
 		
 	var CookiePrefix = "SGG4CONFIG";	
 	var CurrentDialID;
-
+	var totalCount = 0;
 
 	var gnumOfZones = 12;
 	
@@ -694,6 +694,7 @@ function StartUpMyScript()
           //getDeviceParamList(gAWSuserid);
       }
 	
+	totalCount=0;
 	
 	buildPGNfilterTable();
 	
@@ -1147,6 +1148,8 @@ var recordCount=0;
 		myPCDINvalues = myPCDINdata[index].split(",");
 		if(myPCDINvalues[0] == "$PCDIN")
 		{
+			totalCount++;
+		
 			myPGN = myPCDINvalues[1];
 			if(myPGN == "00FF09") // check for custom PGNFilter pgn
 			{
@@ -1211,7 +1214,7 @@ var recordCount=0;
 						dlsbcell.style.backgroundColor = "#7DA9F9"; // Accepts hex, RGB, HSL, or color names
 						
 						if(myPGNIndex < 63)
-							document.getElementById('StatusBarText' ).textContent = "getting updates from device... " + recordCount.toString();
+							document.getElementById('StatusBarText' ).textContent = "getting updates from device... " + recordCount.toString() + "/" + totalCount.toString();
 						else if(myPGNIndex == 63)
 							document.getElementById('StatusBarText' ).textContent = "PGN filter updates completed";
 					
@@ -1619,6 +1622,9 @@ function handleRefreshPage(response)
 		dlsbcell = document.getElementById('dlsb' + i );
 		dlsbcell.style.backgroundColor = "#D1D3D8"; // Accepts hex, RGB, HSL, or color names
 	}
+		 
+		 
+	totalCount=0;	 
 		 
 	document.getElementById('StatusBarText' ).textContent = "waiting for update from device..."
 	
