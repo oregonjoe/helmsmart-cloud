@@ -1148,6 +1148,7 @@ var recordCount=0;
 		myPCDINvalues = myPCDINdata[index].split(",");
 		if(myPCDINvalues[0] == "$PCDIN")
 		{
+			document.getElementById('StatusBarText' ).textContent = "getting updates from device... " + recordCount.toString() + "/" + totalCount.toString();
 			totalCount++;
 		
 			myPGN = myPCDINvalues[1];
@@ -1212,11 +1213,12 @@ var recordCount=0;
 				
 						dlsbcell = document.getElementById('dlsb' + myPGNIndex );
 						dlsbcell.style.backgroundColor = "#7DA9F9"; // Accepts hex, RGB, HSL, or color names
-						
+						/*
 						if(myPGNIndex < 63)
 							document.getElementById('StatusBarText' ).textContent = "getting updates from device... " + recordCount.toString() + "/" + totalCount.toString();
 						else if(myPGNIndex == 63)
 							document.getElementById('StatusBarText' ).textContent = "PGN filter updates completed";
+							*/
 					
 						recordCount++;
 					
