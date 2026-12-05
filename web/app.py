@@ -5109,7 +5109,7 @@ def createPGNfiltersXMLfile():
   
 
   if int(saveXML) == 1: 
-    xmlfile = seagaugeg4.create_pgn_filters_enable_xml(pgnfilltersonfig)
+    xmlfile = seagaugeg4.create_seasmart_pgnfilters_globals_xml(pgnfilltersonfig)
     filename = "pgn_filters_globals.xml"
 
   elif int(saveXML) == 2: 
