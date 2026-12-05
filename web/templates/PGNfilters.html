@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html >
-<head> 
+<head>
 <meta content="en-us" http-equiv="Content-Language" />
 <meta http-equiv="Cache-control:max-age=2592000"  />
 <title>SeaSmart PGN Filters Page</title>
@@ -252,8 +252,20 @@ select option {
 				<option value="0">Use defaults</option>
 				</select>
 				<button id="btnAddPref" class="btn btn-primary" name="btnValue" id="AddNewPref"  value="AddP" onclick="UpdateLogAlert(this);" >Add</button>
-				<button id="btnDeletePref" class="btn btn-primary" name="btnValue" id="DeletePref"  value="Delete" onclick="DeleteAlert(this);" >Delete</button>
+				<button id="btnDeletePref" class="btn btn-primary" name="btnValue" id="DeletePref"  value="Delete" onclick="DeletePref(this);" >Delete</button>
 				</div>
+				
+				
+				<div class="col-sm-6">
+						  <select class="form-control"  id="CreateConfigXMLFiles" name="CreateConfigXMLFiles"  onchange="CreateConfigFiles();">
+						  <option  hidden  value="0">Save XML </option>
+						  <option   value="1">Save XML - PGN Filter Globals</option>
+						  <option   value="2">Save XML - PGN Filter Source</option>
+						  <option   value="3">Save XML - PGN Filter Rate</option>
+			
+						 
+				 </div>
+				
 				
 				
 				</div>
@@ -331,7 +343,7 @@ select option {
 </table>
 
 </div>
- 
+ </div>
 <script type="text/javascript" >
 
 	const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
@@ -388,6 +400,7 @@ select option {
 
 	var imgAddresses=["images/CDI_Logo.jpg", "images/SeaSmartBanner.jpg", "images/SeaSmartG3Logo.jpg" ];
 	
+	var gVersionInfo = "1.1.3.32.4"
 	
 	var PGNFilterEnable = new Array(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,);
 	var PGNFilterRate = new Array(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,);
@@ -468,7 +481,49 @@ const PGNfiltersHTML = [
 ["0xFFFFF","Enable All PGNs"]];
 
 
+// Parses the xmlResponse returned by an XMLHTTPRequest object
+//	xmlData: the xmlData returned
+//  field: the field to search for
+function getXMLValue(xmlData, field) {
+var myerr;	
+	/*
+	try {
+		if(xmlData.getElementsByTagName(field)[0].firstChild.nodeValue)
+			return xmlData.getElementsByTagName(field)[0].firstChild.nodeValue;
+		else
+			return null;
+	} catch(err) 
+	
+	{ 
+		myerr = err;
+		console.error(error);
+		return null; 
+	
+	}
+	*/
+	
+	//determine start-pos and end-pos of desired substring, and then get it
+var startStr = "<" + field + ">";
+var endStr = "</" + field + ">";
+var startPos;
+var endPos;
 
+	try{
+		
+		startPos = xmlData.indexOf(startStr) + startStr.length;
+		endPos = xmlData.indexOf(endStr);
+		return xmlData.substring(startPos,endPos).trim();
+	}
+	catch(err)
+	{
+		return null;
+		
+	}
+
+	
+	
+	
+}
 
 function buildPGNfilterTable()
 {
@@ -665,7 +720,7 @@ function StartUpMyScript()
       else
       {
           //getDeviceList(gUserEmail);
-          //getDeviceParamList(myuserid);
+          //getDeviceParamList(gAWSuserid);
       }
 	
 	
@@ -697,6 +752,8 @@ function StartUpMyScript()
 	
 	if(gAWSuserid != "")
 	{
+	
+		//getDeviceParamList(gAWSuserid);
 	
 		updatePGNFilterList(gAWSuserid)
 	}
@@ -764,6 +821,26 @@ function getConfigVars()
 
 
 }
+
+  // Drop down menue is auto filled from DB with user preferences
+ function selectUserPref(sel)
+ {
+  // ConfigOptions = parseInt(sel.selectedIndex);
+   // save new CongigOptions to Cookie file
+  //  SetServerType( 1);
+
+  // go to DB and load new prefs
+   getDeviceParamDetails(gUserID);
+
+ }
+
+
+
+
+
+	
+
+
 // Parses the xmlResponse from status.xml and updates the status box
 function initializewifivars(xmlData) {
 
@@ -779,6 +856,8 @@ var myN2Kdata;
 	// Check if a timeout occurred
 	if(xmlData)
 	{
+	
+	/*
 		var myHTTPPostMenu = parseInt(getXMLValue(xmlData, 'HTTPPostMenu' ));
 		var myUartInterval = parseInt(getXMLValue(xmlData, 'UartInterval' ));
 		
@@ -807,7 +886,7 @@ var myN2Kdata;
 		
 		}
 		
-
+	*/
 	
 		
 	
@@ -879,7 +958,7 @@ var myN2Kdata;
 		 
 		}
 		
-		
+		/*
 		myXMLdata = getXMLValue(xmlData, 'PGN_COUNT' );
 		
 		//var PGNCount = myXMLdata.split("[")
@@ -889,6 +968,7 @@ var myN2Kdata;
 		const results = matches.map(match => match[1]);
 
 		//var PGNCount = results.split(",")
+		
 		
 		
 		for(i=0; i< 64; i++)
@@ -917,7 +997,7 @@ var myN2Kdata;
 			//document.getElementById(PGNHTMLtag).style.fontSize = "12px";
 			
 		}
-		
+		*/
 		
 	}
 	
@@ -1084,7 +1164,7 @@ var myPGNCount;
 var PFindex;
 var dlsbcell;
 
-
+var recordCount=0;
 
 	for(index=0; index < (myPCDINdata.length); index++) //
 	{  
@@ -1110,6 +1190,7 @@ var dlsbcell;
 					
 					if(myPGNIndex < 64)
 					{
+						
 						
 						myHexStr = "0x" + myPGNpayload.substr(6,2);
 						myPGNState = parseInt(myHexStr);
@@ -1155,9 +1236,12 @@ var dlsbcell;
 						dlsbcell.style.backgroundColor = "#7DA9F9"; // Accepts hex, RGB, HSL, or color names
 						
 						if(myPGNIndex < 63)
-							document.getElementById('StatusBarText' ).textContent = "getting updates from device...";
+							document.getElementById('StatusBarText' ).textContent = "getting updates from device... " + recordCount.toString();
 						else if(myPGNIndex == 63)
 							document.getElementById('StatusBarText' ).textContent = "PGN filter updates completed";
+					
+						recordCount++;
+					
 					
 					}
 					
@@ -1864,6 +1948,221 @@ var tdRateContent = '<select id="PGNSourceDisableXX" name="PGNSourceDisableXX"  
 
 }
 
+  // Drop down menue is auto filled from DB with user preferences
+ function selectUserPref(sel)
+ {
+  // ConfigOptions = parseInt(sel.selectedIndex);
+   // save new CongigOptions to Cookie file
+  //  SetServerType( 1);
+
+  // go to DB and load new prefs
+   getDeviceParamDetails(gUserID);
+
+ }
+
+
+
+function handleGetDevicePramNames(response)
+ {
+ var index=0;
+ 
+   	$.unblockUI();
+	
+   	   // initialize the user parameter list to zero         
+	document.getElementById("XMLFilesSelect").options.length = 0;
+	document.getElementById("XMLFilesSelect").options[index++] = new Option("Use Defaults", "0");
+  document.getElementById("XMLFilesSelect").selectedIndex = 0;	
+  		
+	if(response.status != "error")
+	{
+		// get list of user parameters from the DB
+   	    response.records.forEach(function(row){
+   	      document.getElementById("XMLFilesSelect").options[index] = new Option(row[2],  row[0] );
+				gprefkey = row[0];
+				document.getElementById("XMLFilesSelect").selectedIndex = index++;
+	   		});
+	}
+	
+	if(index == 0)
+	{
+	 document.getElementById("XMLFilesSelect").selectedIndex = 0;
+	 gprefkey = 0;
+	 }
+	 
+
+   //	 if(gDeviceKey !== "")
+	//	InitalizeFirebase();
+		
+    // load up user pameters from DB if there were any returned
+	
+    if(index > 1) 
+	{
+	 	  getDeviceParamDetails(gAWSuserid);
+	}
+    else
+    {
+		//InitalizePrefs();
+		updatePGNFilterList(gAWSuserid)
+    }
+	
+}
+
+
+function getDeviceParamList(userid)
+{
+
+        $.blockUI({ 
+     message: '<h1>Search in progress...</h1>',    
+     css: {             
+     border: 'none',             
+     padding: '15px',             
+     backgroundColor: '#000', 
+        
+     '-webkit-border-radius': '10px',             
+     '-moz-border-radius': '10px',             
+     opacity: .5,             
+     color: '#fff'         
+     } }); 
+
+	var devicedataurl;
+	
+   devicedataurl = "https://www.helmsmart-cloud.com/getuser?gettype=pgnfilterprefsnames&userid=" + gUserID + "&deviceid=" +  gDeviceID 
+    
+    
+   return $.ajax({
+					   //async: false,
+					   cache: false,
+					   url: devicedataurl,
+					   dataType: "json",
+					   timeout: 10000,
+					   statusCode: {    
+					   	404: function() {      alert( "page not found" );    }, 
+					   	200: function() {      } 
+					   	 },
+					   success: function(response) {
+					   		handleGetDevicePramNames(response)
+					   },
+					   complete: function() {  
+		                      // unblock when remote call returns 
+		                      // document.getElementById("SearchStatus").innerHTML = "Search Complete";
+		                    //   ShowGraphSmartChart(gindex);
+		                	//$.unblockUI();   
+		            	}, 
+		            	error: function(request,status,errorThrown) {  
+		                         // document.getElementById("SearchStatus").innerHTML = "Search Error";
+		               		$.unblockUI();   
+		            	} 
+		 		  });
+
+
+}	 
+
+function handleGetDevicePramDetails(response)
+ {
+ var index=0;
+ 
+ 	var pgn_filters_enable_xml;
+	var pgn_filters_globals_xml;
+	var pgn_filters_rate_xml;
+	var pgn_filters_source_xml;
+	var xmlValues;
+ 
+   	$.unblockUI();
+   	
+	if(response.status == "error")
+		return;
+
+/*
+"records": [
+        [
+            "<DeviceID>0CDC7E871670<DeviceID><CANFILTERLB>10370744</CANFILTERLB><CANFILTERHB>1073741824</CANFILTERHB>",
+            "<PGNSOURCE_DISABLE>f4,ff,18,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,</PGNSOURCE_DISABLE>",
+            "<PGNRATE>1,1,1,1,1,20,1,20,1,10,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,</PGNRATE>",
+            "<PGNSOURCE_ENABLE>ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,</PGNSOURCE_ENABLE>"
+        ]
+    ]
+*/	
+		
+   	response.records.forEach(function(row){
+   	
+
+			xmlValues = row [0];
+			xmlValues = xmlValues + row [1];
+			xmlValues = xmlValues + row [2];
+			xmlValues = xmlValues + row [3];
+
+			 initializewifivars(xmlValues)
+			 
+   		   
+	 });
+	   		
+	   		 ParameterInit = true;
+
+ 		//	InitalizePrefs();
+		updatePGNFilterList(gAWSuserid)
+
+ 
+}
+
+
+function getDeviceParamDetails(userid)
+{
+
+        $.blockUI({ 
+     message: '<h1>Search in progress...</h1>',    
+     css: {             
+     border: 'none',             
+     padding: '15px',             
+     backgroundColor: '#000', 
+        
+     '-webkit-border-radius': '10px',             
+     '-moz-border-radius': '10px',             
+     opacity: .5,             
+     color: '#fff'         
+     } }); 
+
+	var devicedataurl;
+	var optionmenuindex=0;
+	var prefkey;
+
+   //optionmenuindex = document.getElementById("XMLFilesSelect").selectedIndex;
+   //prefkey = parseInt(document.getElementById("XMLFilesSelect").options[optionmenuindex].value);
+   
+ 
+   devicedataurl = "https://www.helmsmart-cloud.com/getuser?gettype=pgnfilterprefdetails&userid=" + gUserID + "&prefkey=" + gprefkey;
+         
+   return $.ajax({
+					   //async: false,
+					   cache: false,
+					   url: devicedataurl,
+					   dataType: "json",
+					   timeout: 10000,
+					   statusCode: {    
+					   	404: function() {      alert( "page not found" );    }, 
+					   	200: function() {      } 
+					   	 },
+					   success: function(response) {
+					   		handleGetDevicePramDetails(response)
+					   },
+					   complete: function() {  
+		                      // unblock when remote call returns 
+		                      // document.getElementById("SearchStatus").innerHTML = "Search Complete";
+		                    //   ShowGraphSmartChart(gindex);
+		                	//$.unblockUI();   
+		            	}, 
+		            	error: function(request,status,errorThrown) {  
+		                          document.getElementById("SearchStatus").innerHTML = "Search Error";
+		                           ParameterInit = true;
+
+		               		$.unblockUI();   
+		            	} 
+		 		  });
+
+
+}	 
+
+
+
 function UpdateLogAlert()
 {
 
@@ -1871,15 +2170,15 @@ function UpdateLogAlert()
 
 	if(gprefkey == 0)
 	{
-		AddNewPref();
+		savePref(0);
 	}
 	else
 	{
-		ModifyPref();
+		savePref(1);
 	}
 }
 
-function AddNewPref()
+function savePref(mode)
 {
 	// Guests do not get to make changes
 	if (checkUserAccountPermissions(gAWSuserid, gAWSAccountType) == false) return;
@@ -1903,17 +2202,24 @@ function AddNewPref()
 	var nextConfigOption=0;
 	     
     var optionmenuindex=0;
+	
+	var optionmenuindex=0;
+ 	var nextConfigOption;
+	
+	nextConfigOption = document.getElementById("XMLFilesSelect").options.length -1;
  
     var prefName = "SeaSmart PGNFilter Prefs";
+	     // prefName = document.getElementById("XMLFilesSelect").options[optionmenuindex].text;
+	var prefName = document.getElementById("AddPreferenceName").value;
 
  //var PGNFilterEnable = new Array(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,);
 	//var PGNFilterRate = new Array(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,);
 	//var PGNFilterSource = new Array(255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,);
 	//var PGNFilterExcludeSource = new Array(255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255);
 
-	var pgn_filters_enable_xml = "<DeviceID>" + gDeviceID + "<DeviceID>";
+	var pgn_filters_enable_xml = "<DeviceID>" + gDeviceID + "</DeviceID>";
 	
-	
+	pgn_filters_enable_xml = pgn_filters_enable_xml + "<VersionInfo>" + gVersionInfo + "</VersionInfo>";
 	
 	pgn_filters_enable_xml = pgn_filters_enable_xml + "<CANFILTERLB>";
 	
@@ -1990,17 +2296,30 @@ function AddNewPref()
 	
 	
  
-  //devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=add&userid=" + gUserID + "&pagetype=6&prefkey=" +  nextConfigOption + "&options="
+	//devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=add&userid=" + gUserID + "&pagetype=6&prefkey=" +  nextConfigOption + "&options="
 
-  //devicedataurl =  devicedataurl  + "'" + prefName + "'";
-  
- devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=update_pgnFilter_pref&userid=" + gUserID + "&deviceid=" +  gDeviceID + "&prefkey=" +  gprefkey + "&prefname=" +  prefName; 
- devicedataurl = devicedataurl + "&pgn_filters_enable_xml=" + pgn_filters_enable_xml; 
- devicedataurl = devicedataurl + "&pgn_filters_rate_xml=" + pgn_filters_rate_xml; 
- devicedataurl = devicedataurl + "&pgn_filters_source_xml=" + pgn_filters_source_xml; 
- devicedataurl = devicedataurl + "&pgn_filters_globals_xml=" + pgn_filters_globals_xml; 
- 
-
+	//devicedataurl =  devicedataurl  + "'" + prefName + "'";
+	if(mode == 0)
+	{
+		 devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=add_pgnFilter_pref&userid=" + gUserID + "&deviceid=" +  gDeviceID + "&prefkey=" +  gprefkey + "&prefname=" +  prefName; 
+		 devicedataurl = devicedataurl + "&pgn_filters_enable_xml=" + pgn_filters_enable_xml; 
+		 devicedataurl = devicedataurl + "&pgn_filters_rate_xml=" + pgn_filters_rate_xml; 
+		 devicedataurl = devicedataurl + "&pgn_filters_source_xml=" + pgn_filters_source_xml; 
+		 devicedataurl = devicedataurl + "&pgn_filters_globals_xml=" + pgn_filters_globals_xml; 
+	}
+	else if (mode == 1)
+{
+		 devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=update_pgnFilter_pref&userid=" + gUserID + "&deviceid=" +  gDeviceID + "&prefkey=" +  gprefkey; 
+		 devicedataurl = devicedataurl + "&pgn_filters_enable_xml=" + pgn_filters_enable_xml; 
+		 devicedataurl = devicedataurl + "&pgn_filters_rate_xml=" + pgn_filters_rate_xml; 
+		 devicedataurl = devicedataurl + "&pgn_filters_source_xml=" + pgn_filters_source_xml; 
+		 devicedataurl = devicedataurl + "&pgn_filters_globals_xml=" + pgn_filters_globals_xml; 
+	}
+	else
+	{
+		$.unblockUI();
+		returrn;
+	}
     
    return $.ajax({
 					   //async: false,
@@ -2035,97 +2354,24 @@ function AddNewPref()
 
 }
 
-function ModifyPref()
-{
-	// Guests do not get to make changes
-	if (checkUserAccountPermissions(gAWSuserid, gAWSAccountType) == false) return;
-
-        $.blockUI({ 
-     message: '<h1>Adding Preferences...</h1>',
-      css: {
-      border: 'none',
-      padding: '15px',
-      backgroundColor: '#000',
-
-      '-webkit-border-radius': '10px',
-      '-moz-border-radius': '10px',
-      opacity: .5,
-      color: '#fff'
-      } });
-
-      var devicedataurl;
-      var optionmenuindex=0;
-     // var prefkey;
-      var prefName = "SeaSmart Dimmer Prefs";
-
-	//DialText[0] = document.getElementById("Dimmer0Name").value;
-	//DialText[1] = document.getElementById("Dimmer1Name").value;
-	//DialText[2] = document.getElementById("Dimmer2Name").value;
-	//DialText[3] = document.getElementById("Dimmer3Name").value;
-	//DialText[4] = document.getElementById("Dimmer4Name").value;
-	
-     // optionmenuindex = document.getElementById("XMLFilesSelect").selectedIndex;
-     // prefkey = parseInt(document.getElementById("XMLFilesSelect").options[optionmenuindex].value);
-     // prefName = document.getElementById("XMLFilesSelect").options[optionmenuindex].text;
-	
-
-      devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=update&userid=" + gUserID + "&prefkey=" +  gprefkey + "&options="
-
-      devicedataurl =  devicedataurl  + optionmenuindex;
-      devicedataurl =  devicedataurl + ",'" + prefName + "'";
-      devicedataurl =  devicedataurl + "," + PageLayout;
-      devicedataurl =  devicedataurl + "," + DialStart ;
-      devicedataurl =  devicedataurl + ",'" + PageBackGroundColor.replace("#", "") + "'";
-      devicedataurl =  devicedataurl + ",'" + PageForeGroundColor.replace("#", "") + "'";
-      devicedataurl =  devicedataurl + "," + ClockLCDColor ;
-      devicedataurl =  devicedataurl + "," + SystemClockPGNID ;
-      devicedataurl =  devicedataurl + "," + UpdateInterval ;
-      devicedataurl =  devicedataurl + "," + DialTimeout ;
-      devicedataurl =  devicedataurl + ",'" + DialType + "'";
-      devicedataurl =  devicedataurl + ",'" + DialPGNInstance + "'";
-      devicedataurl =  devicedataurl + ",'" + DialPGNNumber + "'";
-      devicedataurl =  devicedataurl + ",'" + DialPGNParameter + "'";
-      devicedataurl =  devicedataurl + ",'" + DialUnits + "'";
-      devicedataurl =  devicedataurl + ",'" + DialMin + "'";
-      devicedataurl =  devicedataurl + ",'" + DialMax + "'";
-      devicedataurl =  devicedataurl + ",'" + DialAlarm + "'";
-      devicedataurl =  devicedataurl + ",'" + DialAlarmState + "'";
-      devicedataurl =  devicedataurl + ",'" + DialText + "'";
-      devicedataurl =  devicedataurl + ",'" + DialFrameType + "'";
-      devicedataurl =  devicedataurl + ",'" + DialBackground + "'";
-      devicedataurl =  devicedataurl + ",'" + DialLCDColor + "'";
-      devicedataurl =  devicedataurl + ",'" + DialPointerColor + "'";
-      devicedataurl =  devicedataurl + ",'" + DialPonterType + "'";
-      devicedataurl =  devicedataurl + ",0,0,0,0";
-
-      return $.ajax({
-      //async: false,
-      cache: false,
-      url: devicedataurl,
-      dataType: "json",
-      timeout: 10000,
-      statusCode: {
-      404: function() {      alert( "page not found" );    },
-      200: function() {      }
-      },
-      success: function(response) {
-      handleModifyPref(response)
-      },
-      complete: function() {
-      // unblock when remote call returns
-      // document.getElementById("SearchStatus").innerHTML = "Search Complete";
-      //   ShowGraphSmartChart(gindex);
-      //$.unblockUI();
-      },
-      error: function(request,status,errorThrown) {
-      //document.getElementById("SearchStatus").innerHTML = "Pref Update Error";
-
-      $.unblockUI();
-      }
-      });
 
 
-}
+function handleDeletePref(response)
+ {
+ var index=0;
+ 
+ 	//nextConfigOption = document.getElementById("XMLFilesSelect").options.length -2;
+
+ 
+ 
+   	$.unblockUI();
+   	
+   	//InitalizePageDials();
+   	
+	//ConfigOptions = 0;
+	getDeviceParamList(gAWSuserid);
+
+}	
 
 function DeletePref()
 {
@@ -2156,7 +2402,7 @@ function DeletePref()
   // optionmenuindex = document.getElementById("XMLFilesSelect").selectedIndex;
   // prefkey = parseInt(document.getElementById("XMLFilesSelect").options[optionmenuindex].value);
 
-   devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=delete&userid=" + gUserID + "&prefkey=" +  gprefkey ;
+   devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=delete_pgnfilters_pref&userid=" + gUserID + "&prefkey=" +  gprefkey ;
 
    return $.ajax({
 					   //async: false,
@@ -2186,7 +2432,60 @@ function DeletePref()
 
 
 }	   
-  
+function CreateConfigFiles()
+{
+
+var myOptionValue = document.getElementById("CreateConfigXMLFiles").selectedIndex ;
+
+	if(myOptionValue == 0)
+		return;
+
+
+/*
+	if(myOptionValue == 2)
+		alert("CreateConfigFiles - override");
+	else if(myOptionValue == 1)
+		alert("CreateConfigFiles - inactive");
+	else 
+		alert("CreateConfigFiles - disabled");
+*/
+
+	$.blockUI({ 
+     message: '<h1>Creating Config Files...</h1><p><h2>please wait while .xml files are saved to SD card</h2>',
+    css: {
+    border: 'none',
+    padding: '15px',
+    backgroundColor: '#000',
+
+    '-webkit-border-radius': '10px',
+    '-moz-border-radius': '10px',
+    opacity: .5,
+    color: '#fff'
+    } });
+	
+	
+	
+	var  optionmenuindex = document.getElementById("XMLFilesSelect").selectedIndex;
+   var prefkey = parseInt(document.getElementById("XMLFilesSelect").options[optionmenuindex].value);
+
+	if(myOptionValue == 2)
+		devicedataurl = "https://www.helmsmart-cloud.com/createPGNfiltersXMLfile?saveXML=2&userid=" + myuserid + "&prefidkey=" + prefkey;
+	else if(myOptionValue == 3)
+		devicedataurl = "https://www.helmsmart-cloud.com/createPGNfiltersXMLfile?saveXML=3&userid=" + myuserid + "&prefidkey=" + prefkey;
+	else 
+		devicedataurl = "https://www.helmsmart-cloud.com/createPGNfiltersXMLfile?saveXML=1&userid=" + myuserid + "&prefidkey=" + prefkey;
+		
+		
+	//devicedataurl = "https://www.helmsmart-cloud.com/createSGG4XMLfile?saveXML=2";
+
+    window.location = devicedataurl;
+	   
+    $.unblockUI();
+
+	
+
+
+}  
   
 </script>
  
