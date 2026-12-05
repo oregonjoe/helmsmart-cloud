@@ -1027,7 +1027,7 @@ def create_seasmart_pgnfilters_globals_xml(postdata):
   log.info("create_seasmart_pgnfilters_globals_xml postdata %s", postdata)
 
   pgnsource_disenable = get_xml_value(postdata, "PGNSOURCE_DISABLE") 
-  pgnsource_disenable_values = pgnsource_enable.split(",")
+  pgnsource_disenable_values = pgnsource_disenable.split(",")
 
 
   xmlfile = ''
@@ -1171,7 +1171,7 @@ def create_pgn_filters_rate_xml(postdata):
   log.info("create_pgn_filters_rate_xml postdata %s", postdata)
 
   pgnrate = get_xml_value(postdata, "PGNRATE") 
-  pgnrate_values = pgnsource_enable.split(",")
+  pgnrate_values = pgnrate.split(",")
 
 
   xmlfile = ''
