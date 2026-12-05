@@ -2146,6 +2146,34 @@ function UpdateLogAlert()
 	
 }
 
+function handleSavePref(response)
+{
+/*
+{
+  "result": "OK"
+}
+*/
+
+$.unblockUI()
+
+if(response.status == "error")
+   {
+    //  document.getElementById("SearchStatus").innerHTML = "No data from search";
+      return;
+      
+     }
+
+
+if(response.status == "ok")
+   {
+    //  document.getElementById("SearchStatus").innerHTML = "No data from search";
+      return;
+      
+     }	 
+	 
+	 
+}
+
 function savePref(prefkey)
 {
 	// Guests do not get to make changes
@@ -2313,8 +2341,8 @@ function savePref(prefkey)
 					   	200: function() {      } 
 					   	 },
 					   success: function(response) {
-					   		//handleAddNewPref(response)
-							$.unblockUI()
+					   		handleSavePref(response)
+							//$.unblockUI()
 					   },
 					   complete: function() {  
 		                      // unblock when remote call returns 
