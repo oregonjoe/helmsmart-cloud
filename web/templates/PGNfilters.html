@@ -258,30 +258,35 @@ select option {
 				
 				<div class="form-group">	
 				<label class="control-label col-sm-2" for="CreateConfigXMLFiles">Save XML files</label> 
-				<!--
+				
 				<div class="col-sm-6"> 
-				<select class="form-control"  id="CreateConfigXMLFiles" name="CreateConfigXMLFiles"  onchange="CreateConfigFiles();">
-				<option  hidden  value="0">Save XML </option>
-				<option   value="1">Save XML - PGN Filter Globals</option>
-				<option   value="2">Save XML - PGN Filter Source</option>
-				<option   value="3">Save XML - PGN Filter Rate</option>
+				
+				<select id="CreateConfigXMLFiles"  onchange="CreateXMLConfigFiles();">
+				
+				<option value="0">Save XML </option>
+				<option value="1">Save XML - PGN Filter Globals</option>
+				<option value="2">Save XML - PGN Filter Source</option>
+				<option value="3">Save XML - PGN Filter Rate</option>
+				
 				</div>
-				-->
+				
 				</div>
 				
 				
-				<!--
+				
 				<div class="col-sm-6">
-						  <select class="form-control"  id="CreateConfigXMLFiles" name="CreateConfigXMLFiles"  onchange="CreateConfigFiles();">
+				
+						  <select class="form-control"  id="CreateConfigXMLFiles"  onchange="CreateConfigXMLFiles();">
+				<!--		  
 						  <option  hidden  value="0">Save XML </option>
 						  <option   value="1">Save XML - PGN Filter Globals</option>
 						  <option   value="2">Save XML - PGN Filter Source</option>
 						  <option   value="3">Save XML - PGN Filter Rate</option>
-			
-						 
+				-->	
+					 
 				 </div>
 				
-				-->
+			
 				
 				</div>
 
@@ -2405,7 +2410,7 @@ function DeletePref()
 
 
 }	   
-function CreateConfigFiles()
+function CreateConfigXMLFiles()
 {
 
 var myOptionValue = document.getElementById("CreateConfigXMLFiles").selectedIndex ;
