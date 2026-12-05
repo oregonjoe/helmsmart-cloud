@@ -697,6 +697,9 @@ function StartUpMyScript()
 	
 	buildPGNfilterTable();
 	
+	myOptionValue = 0;
+	document.getElementById("CreateConfigXMLFiles").selectedIndex =0;
+	
 	
        var config = {
     apiKey: "AIzaSyD2HTSEWcIiUr9vn4YnG7_dQx2F19tMapQ",
@@ -2453,8 +2456,8 @@ var myOptionValue = document.getElementById("CreateConfigXMLFiles").selectedInde
 	   
     $.unblockUI();
 
-	
-
+	myOptionValue =0;
+	document.getElementById("CreateConfigXMLFiles").selectedIndex =0;
 
 }  
 
