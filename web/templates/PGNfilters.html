@@ -274,7 +274,7 @@ select option {
 				
 				<div class="form-group">
 				<label class="control-label col-sm-2" > Helmsmart-Cloud</label> 
-				<div class="col-sm-6"><label class="form-control col-sm-6" >PGN Filters preferences</label></div>
+				<div class="col-sm-6"><label class="form-control " >PGN Filters preferences</label></div>
 				</div>
 				
 				
@@ -2157,13 +2157,13 @@ function handleSavePref(response)
 $.unblockUI()
 
 
-if(response.result == "OK")
-   {
+	if(response.result == "OK")
+	{
     //  document.getElementById("SearchStatus").innerHTML = "No data from search";
-      return;
-	  //getDeviceParamList(gAWSuserid);
+      //return;
+	  getDeviceParamList(gAWSuserid);
       
-     }	 
+    }	 
 	 
 	 
 }
