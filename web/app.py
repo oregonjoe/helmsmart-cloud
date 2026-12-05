@@ -5009,6 +5009,129 @@ def set_seasmart_network_xml(postdata):
   log.info("set_seasmart_network_xml networkxml %s", networkxml)  
   return  
 """
+# ######################################################
+# gets PGN filters config.xml parameters
+# #####################################################  
+@app.route('/getPGNfiltersxml')
+@cross_origin()
+def getPGNfiltersxml():
+
+
+  #userid = request.args.get('userid', 'a91140300971bfb9244989a9bffde53c')
+  prefidkey = request.args.get('prefidkey', 0)
+
+  log.info('getseagaugeg4configxml: prefidkey %s:  ', prefidkey)   
+
+  try:  
+    conn = db_pool.getconn()
+
+  except:
+    e = sys.exc_info()[0]
+    log.info("getuser_endpoint error - db_pool.getconn %s", deviceid)
+    log.info('getuser_endpoint error: db_pool.getconn %s:  ' % e)
+    db_pool.closeall()  
+
+    return jsonify( message='Could not open a connection', status='error')
+  
+  cursor = conn.cursor()
+
+  #select configxml from user_sgg4configxml where deviceidkey = '1f389afd27e33799752b11838e7bc4ef'
+  #sqlstr = 'select configxml from user_sgg4configxml where deviceidkey = %s;'
+  sqlstr = 'select devicexml, networkxml, pulsexml, runtimexml, pgnsxml from user_sgg4configxml where prefidkey = %s;'
+  cursor.execute(sqlstr, (int(prefidkey),))
+
+  records = cursor.fetchone()
+
+
+  log.info('getuser_endpoint: records found for userid %s:  ', records)              
+
+  sgg4config =str(records[0]) + str(records[1] )+ str(records[2]) + str(records[3]) + str(records[4])
+
+  db_pool.putconn(conn)
+
+  #return sgg4config
+  return jsonify(result="OK", sgg4config=sgg4config)
+
+
+# ######################################################
+# creates PGN filters config.xml parameters
+# #####################################################  
+@app.route('/createPGNfiltersXMLfile')
+@cross_origin()
+def createPGNfiltersXMLfile():
+
+  prefidkey = request.args.get('prefidkey', 0)
+  userid = request.args.get('userid', '00000000000000000000000000000000')
+  
+  deviceidkey = request.args.get('deviceidkey', '00000000000000000000000000000000')
+  saveXML=request.args.get('saveXML', 0)
+
+  log.info('createPGNfiltersXMLfile: saveXML %s:  ', saveXML)              
+
+  if int(prefidkey) == 0:
+    return jsonify(result="Cant modify default")
+
+  if userid == '00000000000000000000000000000000':
+    return jsonify(result="only user can modify prefs")
+
+  if int(saveXML) == 0:
+    return jsonify(result="No file selected")
+    
+  try:  
+    conn = db_pool.getconn()
+
+  except:
+    e = sys.exc_info()[0]
+    log.info("getuser_endpoint error - db_pool.getconn %s", deviceid)
+    log.info('getuser_endpoint error: db_pool.getconn %s:  ' % e)
+    db_pool.closeall()  
+
+    return jsonify( message='Could not open a connection', status='error')
+  
+  cursor = conn.cursor()
+
+  #select configxml from user_sgg4configxml where deviceidkey = '1f389afd27e33799752b11838e7bc4ef'
+  #sqlstr = 'select configxml from user_sgg4configxml where deviceidkey = %s;'
+
+
+  sqlstr = 'select pgn_filters_enable_xml, pgn_filters_source_xml, pgn_filters_rate_xml,pgn_filters_globals_xml from user_pgnfiltersxml where prefidkey = %s;'
+
+  cursor.execute(sqlstr, (prefidkey,))
+
+  records = cursor.fetchone()
+
+
+  log.info('createPGNfiltersXMLfile: records found for userid %s:  ', records)              
+
+  pgnfilltersonfig =str(records[0]) + str(records[1]) + str(records[2]) + str(records[3]) 
+
+  db_pool.putconn(conn)
+  
+
+  if int(saveXML) == 1: 
+    xmlfile = seagaugeg4.create_pgn_filters_enable_xml(pgnfilltersonfig)
+    filename = "pgn_filters_globals.xml"
+
+  elif int(saveXML) == 2: 
+    xmlfile = seagaugeg4.create_pgn_filters_source_xml(pgnfilltersonfig)
+    filename = "pgn_filters_source.xml"
+
+  elif int(saveXML) == 3: 
+    xmlfile = seagaugeg4.create_pgn_filters_rate_xml(pgnfilltersonfig)
+    filename = "pgn_filters_rate.xml"
+  
+
+  response = make_response(xmlfile)
+  #response = make_response(json.dumps(outputcsv))
+  #response = make_response(json.dumps(outputjson))
+  response.headers['Content-Type'] = 'text/csv'
+  response.headers["Content-Disposition"] = "attachment; filename=" + filename
+  return response
+
+  #return sgg4config
+  #return jsonify(result="OK", sgg4config=sgg4config)
+
+
 
 # ######################################################
 # gets seagaugeg4 config POST parameters methods=['GET','POST'])

@@ -293,7 +293,7 @@ def get_pgnhex_from_tag(postdata, tag):
   else:
     return "0x000000"
 
-def add_seagauge_xml(request):
+def set_seasmart_network_xml(request):
 
   log.info("add_seagauge_xml request %s", request)
 
@@ -1013,4 +1013,312 @@ def set_seasmart_network_xml(prefidkey, request):
 
  
 
+  return
+
+
+#"<DeviceID>0CDC7E871670<DeviceID><CANFILTERLB>10370744</CANFILTERLB><CANFILTERHB>1073741824</CANFILTERHB>",
+#"<PGNSOURCE_DISABLE>f4,ff,18,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,</PGNSOURCE_DISABLE>",
+#"<PGNRATE>1,1,1,1,1,20,1,20,1,10,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,</PGNRATE>",
+#"<PGNSOURCE_ENABLE>ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,</PGNSOURCE_ENABLE>"
+
+
+def create_seasmart_pgnfilters_globals_xml(postdata):
+
+  log.info("create_seasmart_pgnfilters_globals_xml postdata %s", postdata)
+
+  pgnsource_disenable = get_xml_value(postdata, "PGNSOURCE_DISABLE") 
+  pgnsource_disenable_values = pgnsource_enable.split(",")
+
+
+  xmlfile = ''
+  xmlfile = xmlfile +  '<?xml version="1.0" standalone="yes"?>\r\n'
+  xmlfile = xmlfile + '<configrecord version="24.12.20">\r\n'
+  xmlfile = xmlfile + '<configgroup name = "XMLACTION">\r\n'
+  xmlfile = xmlfile + '<configitem name="LOADXML"><value>1</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="Save_NVRAM"><value>1</value></configitem>\r\n'
+  xmlfile = xmlfile + '</configgroup>\r\n'
+  xmlfile = xmlfile + '<configgroup name = "DEVICE">\r\n'
+  xmlfile = xmlfile + '<configitem name="DeviceID"><value>'+  get_xml_value(postdata, "DeviceID") + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="VersionInfo"><value>'+  get_xml_value(postdata, "VersionInfo") + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '</configgroup>\r\n'
+  xmlfile = xmlfile + '<configgroup name = "PGNEnable">\r\n'
+  xmlfile = xmlfile + '<configitem name="CANFILTERHB"><value>'+  get_xml_value(postdata, "CANFILTERHB") + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="CANFILTERLB"><value>'+  get_xml_value(postdata, "CANFILTERLB") + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '</configgroup>\r\n'
+  xmlfile = xmlfile + '<configgroup name = "GlobalSource">\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_DISABLE_00"><value>'+  int(pgnsource_disenable_values[0], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_DISABLE_01"><value>'+  int(pgnsource_disenable_values[1], 16) + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_DISABLE_02"><value>'+  int(pgnsource_disenable_values[2], 16) + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_DISABLE_03"><value>'+  int(pgnsource_disenable_values[3], 16) + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_DISABLE_04"><value>'+  int(pgnsource_disenable_values[4], 16) + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_DISABLE_05"><value>'+  int(pgnsource_disenable_values[5], 16) + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_DISABLE_06"><value>'+  int(pgnsource_disenable_values[6], 16) + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_DISABLE_07"><value>'+  int(pgnsource_disenable_values[7], 16) + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_DISABLE_08"><value>'+  int(pgnsource_disenable_values[8], 16) + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_DISABLE_09"><value>'+  int(pgnsource_disenable_values[9], 16) + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_DISABLE_10"><value>'+  int(pgnsource_disenable_values[10], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_DISABLE_11"><value>'+  int(pgnsource_disenable_values[11], 16) + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_DISABLE_12"><value>'+  int(pgnsource_disenable_values[12], 16) + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_DISABLE_13"><value>'+  int(pgnsource_disenable_values[13], 16) + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_DISABLE_14"><value>'+  int(pgnsource_disenable_values[14], 16) + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_DISABLE_15"><value>'+  int(pgnsource_disenable_values[15], 16) + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '</configgroup>\r\n'
+  
+  return  xmlfile
+
+#"<DeviceID>0CDC7E871670<DeviceID><CANFILTERLB>10370744</CANFILTERLB><CANFILTERHB>1073741824</CANFILTERHB>",
+#"<PGNSOURCE_DISABLE>f4,ff,18,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,</PGNSOURCE_DISABLE>",
+#"<PGNRATE>1,1,1,1,1,20,1,20,1,10,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,</PGNRATE>",
+#"<PGNSOURCE_ENABLE>ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,</PGNSOURCE_ENABLE>"
+
+
+def create_pgn_filters_source_xml(postdata):
+
+  log.info("create_pgn_filters_source_xml postdata %s", postdata)
+
+  pgnsource_enable = get_xml_value(postdata, "PGNSOURCE_ENABLE") 
+  pgnsource_enable_values = pgnsource_enable.split(",")
+
+
+  xmlfile = ''
+  xmlfile = xmlfile +  '<?xml version="1.0" standalone="yes"?>\r\n'
+  xmlfile = xmlfile + '<configrecord version="24.12.20">\r\n'
+  xmlfile = xmlfile + '<configgroup name = "XMLACTION">\r\n'
+  xmlfile = xmlfile + '<configitem name="LOADXML"><value>1</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="Save_NVRAM"><value>1</value></configitem>\r\n'
+  xmlfile = xmlfile + '</configgroup>\r\n'
+  xmlfile = xmlfile + '<configgroup name = "DEVICE">\r\n'
+  xmlfile = xmlfile + '<configitem name="DeviceID"><value>'+  get_xml_value(postdata, "DeviceID") + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="VersionInfo"><value>'+  get_xml_value(postdata, "VersionInfo") + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '</configgroup>\r\n'
+  xmlfile = xmlfile + '<configgroup name = "PGNSource">\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x0FF06"><value>' +  int(pgnsource_enable_values[0], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F010"><value>' +  int(pgnsource_enable_values[1], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F809"><value>' +  int(pgnsource_enable_values[2], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F801"><value>' +  int(pgnsource_enable_values[3], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F802"><value>' +  int(pgnsource_enable_values[4], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F112"><value>' +  int(pgnsource_enable_values[5], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F119"><value>' +  int(pgnsource_enable_values[6], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F113"><value>' +  int(pgnsource_enable_values[7], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F10D"><value>' +  int(pgnsource_enable_values[8], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1FD02"><value>' +  int(pgnsource_enable_values[9], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1FD07"><value>' +  int(pgnsource_enable_values[10], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1FD08"><value>' +  int(pgnsource_enable_values[11], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1FD0C"><value>' +  int(pgnsource_enable_values[12], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F50B"><value>' +  int(pgnsource_enable_values[13], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F503"><value>' +  int(pgnsource_enable_values[14], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1FD13"><value>' +  int(pgnsource_enable_values[15], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1FA04"><value>' +  int(pgnsource_enable_values[16], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F214"><value>' +  int(pgnsource_enable_values[17], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F200"><value>' +  int(pgnsource_enable_values[18], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F201"><value>' +  int(pgnsource_enable_values[19], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F205"><value>' +  int(pgnsource_enable_values[20], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1FD0A"><value>' +  int(pgnsource_enable_values[21], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F209"><value>' +  int(pgnsource_enable_values[22], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F211"><value>' +  int(pgnsource_enable_values[23], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F20D"><value>' +  int(pgnsource_enable_values[24], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F20E"><value>' +  int(pgnsource_enable_values[25], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1FA03"><value>' +  int(pgnsource_enable_values[26], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F814"><value>' +  int(pgnsource_enable_values[27], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F805"><value>' +  int(pgnsource_enable_values[28], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F80F"><value>' +  int(pgnsource_enable_values[29], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F810"><value>' +  int(pgnsource_enable_values[30], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F212"><value>' +  int(pgnsource_enable_values[31], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F20F"><value>' +  int(pgnsource_enable_values[32], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F210"><value>' +  int(pgnsource_enable_values[33], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F213"><value>' +  int(pgnsource_enable_values[34], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F215"><value>' +  int(pgnsource_enable_values[35], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F903"><value>' +  int(pgnsource_enable_values[36], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F904"><value>' +  int(pgnsource_enable_values[37], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1F11A"><value>' +  int(pgnsource_enable_values[38], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x0FEEE"><value>' +  int(pgnsource_enable_values[39], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x0FEEF"><value>' +  int(pgnsource_enable_values[40], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x0FEF7"><value>' +  int(pgnsource_enable_values[41], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x0F004"><value>' +  int(pgnsource_enable_values[42], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x0FEF2"><value>' +  int(pgnsource_enable_values[43], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x0FEFC"><value>' +  int(pgnsource_enable_values[44], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x0FEF8"><value>' +  int(pgnsource_enable_values[45], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x0FDF6"><value>' +  int(pgnsource_enable_values[46], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x0FDF3"><value>' +  int(pgnsource_enable_values[47], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x0FDF0"><value>' +  int(pgnsource_enable_values[48], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x0FDF9"><value>' +  int(pgnsource_enable_values[49], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x0FDED"><value>' +  int(pgnsource_enable_values[50], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x0FE03"><value>' +  int(pgnsource_enable_values[51], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x0FE00"><value>' +  int(pgnsource_enable_values[52], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x0FDFD"><value>' +  int(pgnsource_enable_values[53], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x0FE06"><value>' +  int(pgnsource_enable_values[54], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x0FDFA"><value>' +  int(pgnsource_enable_values[55], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x0FF07"><value>' +  int(pgnsource_enable_values[56], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x0FF08"><value>' +  int(pgnsource_enable_values[57], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x0FF0C"><value>' +  int(pgnsource_enable_values[58], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x0FF0E"><value>' +  int(pgnsource_enable_values[59], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1FF80"><value>' +  int(pgnsource_enable_values[60], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x0FEF6"><value>' +  int(pgnsource_enable_values[61], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1FFFF"><value>' +  int(pgnsource_enable_values[62], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNSOURCE_0x1FFFF"><value>' +  int(pgnsource_enable_values[63], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '</configgroup>\r\n'
+  
+  return  xmlfile
+
+
+#"<DeviceID>0CDC7E871670<DeviceID><CANFILTERLB>10370744</CANFILTERLB><CANFILTERHB>1073741824</CANFILTERHB>",
+#"<PGNSOURCE_DISABLE>f4,ff,18,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,</PGNSOURCE_DISABLE>",
+#"<PGNRATE>1,1,1,1,1,20,1,20,1,10,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,</PGNRATE>",
+#"<PGNSOURCE_ENABLE>ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,ff,</PGNSOURCE_ENABLE>"
+
+def create_pgn_filters_rate_xml(postdata):
+
+  log.info("create_pgn_filters_rate_xml postdata %s", postdata)
+
+  pgnrate = get_xml_value(postdata, "PGNRATE") 
+  pgnrate_values = pgnsource_enable.split(",")
+
+
+  xmlfile = ''
+  xmlfile = xmlfile +  '<?xml version="1.0" standalone="yes"?>\r\n'
+  xmlfile = xmlfile + '<configrecord version="24.12.20">\r\n'
+  xmlfile = xmlfile + '<configgroup name = "XMLACTION">\r\n'
+  xmlfile = xmlfile + '<configitem name="LOADXML"><value>1</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="Save_NVRAM"><value>1</value></configitem>\r\n'
+  xmlfile = xmlfile + '</configgroup>\r\n'
+  xmlfile = xmlfile + '<configgroup name = "DEVICE">\r\n'
+  xmlfile = xmlfile + '<configitem name="DeviceID"><value>'+  get_xml_value(postdata, "DeviceID") + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="VersionInfo"><value>'+  get_xml_value(postdata, "VersionInfo") + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '</configgroup>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x0FF06"><value>' +  int(pgnrate_values[0], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F010"><value>' +  int(pgnrate_values[1], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F809"><value>' +  int(pgnrate_values[2], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F801"><value>' +  int(pgnrate_values[3], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F802"><value>' +  int(pgnrate_values[4], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F112"><value>' +  int(pgnrate_values[5], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F119"><value>' +  int(pgnrate_values[6], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F113"><value>' +  int(pgnrate_values[7], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F10D"><value>' +  int(pgnrate_values[8], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1FD02"><value>' +  int(pgnrate_values[9], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1FD07"><value>' +  int(pgnrate_values[10], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1FD08"><value>' +  int(pgnrate_values[11], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1FD0C"><value>' +  int(pgnrate_values[12], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F50B"><value>' +  int(pgnrate_values[13], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F503"><value>' +  int(pgnrate_values[14], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1FD13"><value>' +  int(pgnrate_values[15], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1FA04"><value>' +  int(pgnrate_values[16], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F214"><value>' +  int(pgnrate_values[17], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F200"><value>' +  int(pgnrate_values[18], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F201"><value>' +  int(pgnrate_values[19], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F205"><value>' +  int(pgnrate_values[20], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1FD0A"><value>' +  int(pgnrate_values[21], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F209"><value>' +  int(pgnrate_values[22], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F211"><value>' +  int(pgnrate_values[23], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F20D"><value>' +  int(pgnrate_values[24], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F20E"><value>' +  int(pgnrate_values[25], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1FA03"><value>' +  int(pgnrate_values[26], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F814"><value>' +  int(pgnrate_values[27], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F805"><value>' +  int(pgnrate_values[28], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F80F"><value>' +  int(pgnrate_values[29], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F810"><value>' +  int(pgnrate_values[30], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F212"><value>' +  int(pgnrate_values[31], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F20F"><value>' +  int(pgnrate_values[32], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F210"><value>' +  int(pgnrate_values[33], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F213"><value>' +  int(pgnrate_values[34], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F215"><value>' +  int(pgnrate_values[35], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F903"><value>' +  int(pgnrate_values[36], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F904"><value>' +  int(pgnrate_values[37], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1F11A"><value>' +  int(pgnrate_values[38], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x0FEEE"><value>' +  int(pgnrate_values[39], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x0FEEF"><value>' +  int(pgnrate_values[40], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x0FEF7"><value>' +  int(pgnrate_values[41], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x0F004"><value>' +  int(pgnrate_values[42], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x0FEF2"><value>' +  int(pgnrate_values[43], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x0FEFC"><value>' +  int(pgnrate_values[44], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x0FEF8"><value>' +  int(pgnrate_values[45], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x0FDF6"><value>' +  int(pgnrate_values[46], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x0FDF3"><value>' +  int(pgnrate_values[47], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x0FDF0"><value>' +  int(pgnrate_values[48], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x0FDF9"><value>' +  int(pgnrate_values[49], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x0FDED"><value>' +  int(pgnrate_values[50], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x0FE03"><value>' +  int(pgnrate_values[51], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x0FE00"><value>' +  int(pgnrate_values[52], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x0FDFD"><value>' +  int(pgnrate_values[53], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x0FE06"><value>' +  int(pgnrate_values[54], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x0FDFA"><value>' +  int(pgnrate_values[55], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x0FF07"><value>' +  int(pgnrate_values[56], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x0FF08"><value>' +  int(pgnrate_values[57], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x0FF0C"><value>' +  int(pgnrate_values[58], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x0FF0E"><value>' +  int(pgnrate_values[59], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1FF80"><value>' +  int(pgnrate_values[60], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x0FEF6"><value>' +  int(pgnrate_values[61], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1FFFF"><value>' +  int(pgnrate_values[62], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '<configitem name="PGNRATE_0x1FFFF"><value>' +  int(pgnrate_values[63], 16)  + '</value></configitem>\r\n'
+  xmlfile = xmlfile + '</configgroup>\r\n'
+  return  xmlfile
+
+
+
+
+
+#<CANFILTERHB>1073741824</CANFILTERHB>
+#<CANFILTERLB>10370744</CANFILTERLB>
+#<PGNRATE>01,01,01,01,01,20,01,20,01,10,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,</PGNRATE>
+#<PGNSOURCE_ENABLE>FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,</PGNSOURCE_ENABLE>
+#<PGNSOURCE_DISABLE>F4,FF,18,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,</PGNSOURCE_DISABLE>
+
+def set_seasmart_pgnfilters_globals_xml(prefidkey, request):
+
+  #log.info("set_seasmart_network_xml postdata", request.args)
+
+  #prefidkey = request.args.get('PrefKeyXML',0)
+  #prefName = request.args.get('PrefNameXML','')
+
+  networkxml = ""
+  networkxml = networkxml +  '<DeviceID>'     +  request.args.get('DeviceIDXML','')       + '</DeviceID>'
+  networkxml = networkxml +  '<VersionInfo>'  +  request.args.get('VersionXML','')          + '</VersionInfo>'
+  networkxml = networkxml +  '<WIFIType>'    +  request.args.get('WIFINetType_CB','')  + '</WIFIType>'
+  networkxml = networkxml +  '<STAWIFISSID>'    +  request.args.get('SSID','')  + '</STAWIFISSID>\r\n'
+  networkxml = networkxml +  '<STAWIFIPW>'    +  request.args.get('STAPASSWORD','')  + '</STAWIFIPW>'
+  networkxml = networkxml +  '<APWIFISSID>'    +  request.args.get('APSSID','')  + '</APWIFISSID>'
+  networkxml = networkxml +  '<APWIFIPW>'    +  request.args.get('APSECKEY','')  + '</APWIFIPW>'
+  networkxml = networkxml +  '<APWIFIMode>'    +  request.args.get('APSECTYPE','')  + '</APWIFIMode>'
+  networkxml = networkxml +  '<MESHCHANNEL>'    +  request.args.get('MESHCHANNEL','')  + '</MESHCHANNEL>'
+  networkxml = networkxml +  '<MESHID>'    +  request.args.get('MESHID','')  + '</MESHID>'
+  networkxml = networkxml +  '<CIPAddress>'    +  request.args.get('IPaddressXML','')  + '</CIPAddress>'
+  networkxml = networkxml +  '<CIPMask>'    +  request.args.get('IPMaskXML','')  + '</CIPMask>'
+  networkxml = networkxml +  '<CIPGW>'    +  request.args.get('IPGatewayXML','')  + '</CIPGW>'
+  networkxml = networkxml +  '<DHCP>'    +  request.args.get('DHCPCLIENT_ON_CB','')  + '</DHCP>'
+  networkxml = networkxml +  '<IPAddress>'    +  request.args.get('IPADDR','')  + '</IPAddress>'
+  networkxml = networkxml +  '<IPMask>'    +  request.args.get('SUBNET','')  + '</IPMask>'
+  networkxml = networkxml +  '<IPGateway>'    +  request.args.get('GATEWAY','')  + '</IPGateway>'
+  networkxml = networkxml +  '<DNS1>'    +  request.args.get('DNS1','')  + '</DNS1>'
+  networkxml = networkxml +  '<DNS2>'    +  request.args.get('DNS2','')  + '</DNS2>'
+  networkxml = networkxml +  '<HpptPostInterval>'    +  request.args.get('HttpPostInterval','')  + '</HpptPostInterval>'
+  networkxml = networkxml +  '<HTTPPostMenu>'    +  request.args.get('HTTPPostMenu','')  + '</HTTPPostMenu>'
+  networkxml = networkxml +  '<SSIDDefault>'    +  request.args.get('SSID','')  + '</SSIDDefault>'
+  networkxml = networkxml +  '<NETTYPE>'    +  request.args.get('NetTypeXML','')  + '</NETTYPE>'
+  networkxml = networkxml +  '<TCPServerPort>'    +  request.args.get('TCPSERVERPORT','')  + '</TCPServerPort>'
+  networkxml = networkxml +  '<TCPEnable>'    +  request.args.get('TCPSERVER_ON_CB','')  + '</TCPEnable>'
+  networkxml = networkxml +  '<UDPClientPort>'    +  request.args.get('UDPBROADPORT','')  + '</UDPClientPort>'
+  networkxml = networkxml +  '<UDPBroadcastEnable>'    +  request.args.get('UDPBROADCAST_ON_CB','')  + '</UDPBroadcastEnable>'
+
+
+  log.info("set_seasmart_pgnfilters_globals_xml networkxml %s", networkxml)  
+
+  try:  
+    conn = db_pool.getconn()
+
+  except:
+    e = sys.exc_info()[0]
+    #log.info("getuser_endpoint error - db_pool.getconn %s", deviceid)
+    log.info("getuser_endpoint error - db_pool.getconn ")
+    log.info('getuser_endpoint error: db_pool.getconn %s:  ' % e)
+    db_pool.closeall()  
+  
+  cursor = conn.cursor()
+  sqlstr = " update user_sgg4configxml SET networkxml =%s where  prefidkey = %s;" 
+  cursor.execute(sqlstr, (networkxml, prefidkey, ))   
+  conn.commit()
+
+  db_pool.putconn(conn)
+
+ 
+
   return  
+
