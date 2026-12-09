@@ -532,9 +532,10 @@ var tableRowCaption1 = 	'<tr  span=6> <td> &nbsp;</td></tr>' +
 
 var tableRowCaption2 = 	'<tr class="auto-style4" span=6> <td> &nbsp;</td></tr>'+
 						'<tr >'+ 
-						'<td colspan="3" style="text-align: center;"> <b><input type="button" style="margin-right: 10px; text-align:left; width: 180px; height: 30px;"  id="RefreshPage"  name="RefreshPage" value="Refresh PGN counts"  onclick="refreshPage()" /></b></td>' +
-						'<td colspan="2" style="text-align: center;"> <b><input type="button" style="margin-right: 10px; text-align:left; width: 180px; height: 30px;"  id="CancelPGNupdates"  name="CancelUpdates" value="Cancel Updates"  onclick="cancelPGNupdates()" /></b></td>'+
-						'<td colspan="3" style="text-align: center;"> <b><input type="button" style="margin-right: 10px; text-align:left; width: 160px; height: 30px;"  id="enable all PGNs"  name="enable all" value="Enable All PGNs"  onclick="enableAllPGNs()" /></b></td>'+
+						'<td colspan="2" style="text-align: center;"> <b><input type="button" style="margin-right: 10px; text-align:left; width: 180px; height: 30px;"  id="RefreshPage"  name="RefreshPage" value="Refresh PGN counts"  onclick="refreshPage()" /></b></td>' +
+						'<td colspan="2" style="text-align: center;"> <b><input type="button" style="margin-right: 10px; text-align:left; width: 180px; height: 30px;"  id="CancelPGNupdates"  name="SendUpdates" value="Send Updates"  onclick="sendPGNupdates()" /></b></td>'+
+						'<td colspan="2" style="text-align: center;"> <b><input type="button" style="margin-right: 10px; text-align:left; width: 180px; height: 30px;"  id="CancelPGNupdates"  name="CancelUpdates" value="Cancel Updates"  onclick="cancelPGNupdates()" /></b></td>'+					
+						'<td colspan="2" style="text-align: center;"> <b><input type="button" style="margin-right: 10px; text-align:left; width: 160px; height: 30px;"  id="enable all PGNs"  name="enable all" value="Enable All PGNs"  onclick="enableAllPGNs()" /></b></td>'+
 						'</tr>';
 						
 						
@@ -1581,6 +1582,28 @@ function updatePGNfilters(pgnindex)
 	
 
 }
+
+function sendPGNupdates()
+{
+
+for(i=0; i< 64; i++)
+	{
+		dlsbcell = document.getElementById('dlsb' + i );
+		dlsbcell.style.backgroundColor = "#D1D3D8"; // Accepts hex, RGB, HSL, or color names
+	}
+		 
+	document.getElementById('StatusBarText' ).textContent = "Device PGN filter status bar - Select filters to get updates from device"
+
+	for(i=0; i< 64; i++)
+	{
+	
+		updatePGNfilters(pgnindex);
+	
+	}
+
+}
+
+
 
 function cancelPGNupdates()
 {
