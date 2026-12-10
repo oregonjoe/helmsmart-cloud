@@ -27056,10 +27056,10 @@ def set_pgnFilters():
     #switchitem = mc.get(deviceid + '_switch_'+str(instance))
     pgnfilteritem = mc.get(deviceid + '_pgnfilters')
 
-    log.info('setpgnfilterapi - MemCache   deviceid %s payload %s:  ', deviceid, pgnfilteritem)
+    log.info('set_pgnFilters - MemCache   deviceid %s payload %s:  ', deviceid, pgnfilteritem)
 
   except NameError as e:
-    log.info('setpgnfilterapi - MemCache NameError %s:  ' % str(e))
+    log.info('set_pgnFilters - MemCache NameError %s:  ' % str(e))
 
     
   except:
@@ -27095,7 +27095,7 @@ def set_pgnFilters():
     
     pgnfilter_source  = pgnsource_enable_values[pgnfilter_id]
     pgnfilter_rate = pgnsource_enable_values[pgnfilter_id]
-    pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source, 'pgnfilter_rate':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
+    pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source, 'pgnfilter_rate':pgnfilter_rate, 'unused4':'255', 'unused5':'255'}
 
     newpgnfilteritem.append(pgnfilter)
     log.info("set_pgnFilters - MemCache  new key  %s", json.dumps(pgnfilter))
