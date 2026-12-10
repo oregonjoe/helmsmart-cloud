@@ -27029,10 +27029,10 @@ def set_pgnFilters():
   if deviceid == "":
     return jsonify(result="Error", pgnfilter=pgnfilter_id)
 
-  pgnenableHB = seagaugeg4.get_xml_value(pgn_filters_enable_xml, "CANFILTERHB")
+  pgnenableHB = int(seagaugeg4.get_xml_value(pgn_filters_enable_xml, "CANFILTERHB"))
   log.info("set_pgnFilters CANFILTERHB %s", pgnenableHB)
   
-  pgnenableLB = seagaugeg4.get_xml_value(pgn_filters_enable_xml, "CANFILTERLB") 
+  pgnenableLB = int(seagaugeg4.get_xml_value(pgn_filters_enable_xml, "CANFILTERLB"))
   log.info("set_pgnFilters CANFILTERLB %s", pgnenableLB)
 
   pgnsource_enable = seagaugeg4.get_xml_value(pgn_filters_source_xml, "PGNSOURCE_ENABLE")
@@ -27093,8 +27093,8 @@ def set_pgnFilters():
     pgnfilter_state = (pgnenableLB & 0x00000001) 
     pgnenableLB = pgnenableLB >> 1
     
-    pgnfilter_source  = pgnsource_enable_values[pgnfilter_id]
-    pgnfilter_rate = pgnsource_enable_values[pgnfilter_id]
+    pgnfilter_source  = int(pgnsource_enable_values[pgnfilter_id])
+    pgnfilter_rate = int(pgnsource_enable_values[pgnfilter_id])
     pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source, 'pgnfilter_rate':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
 
     newpgnfilteritem.append(pgnfilter)
