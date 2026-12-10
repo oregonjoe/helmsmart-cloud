@@ -2541,7 +2541,16 @@ function DeletePref()
 	var devicedataurl;
 	//var optionmenuindex;
 	//var prefkey;
-
+	var optionmenuindex = document.getElementById("XMLFilesSelect").selectedIndex;
+   
+   if(optionmenuindex == 0)
+   {
+		gprefkey = 0;
+   }
+   else
+   {
+		gprefkey = parseInt(document.getElementById("XMLFilesSelect").options[optionmenuindex].value);
+   }
   // optionmenuindex = document.getElementById("XMLFilesSelect").selectedIndex;
   // prefkey = parseInt(document.getElementById("XMLFilesSelect").options[optionmenuindex].value);
 
