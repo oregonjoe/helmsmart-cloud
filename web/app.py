@@ -27090,11 +27090,11 @@ def set_pgnFilters():
     pgnfilter = {'pgnfilter_update':pgnfilter_id, 'unused1':pgnfilter_state, 'unused2':pgnfilter_source, 'unused3':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
   """
   for pgnfilter_id in range(0,32):
-    pgnfilter_state = (pgnenableLB & 0x00000001) 
+    pgnfilter_state = str((pgnenableLB & 0x00000001))
     pgnenableLB = pgnenableLB >> 1
     
-    pgnfilter_source  = int(pgnsource_enable_values[pgnfilter_id])
-    pgnfilter_rate = int(pgnsource_enable_values[pgnfilter_id])
+    pgnfilter_source  = pgnsource_enable_values[pgnfilter_id]
+    pgnfilter_rate = pgnsource_enable_values[pgnfilter_id]
     pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source, 'pgnfilter_rate':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
 
     newpgnfilteritem.append(pgnfilter)
