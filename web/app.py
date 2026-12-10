@@ -27094,7 +27094,7 @@ def set_pgnFilters():
     pgnenableLB = pgnenableLB >> 1
     
     pgnfilter_source  = str(int(pgnsource_enable_values[pgnfilter_id], 16))
-    pgnfilter_rate = str(int(pgnsource_enable_values[pgnfilter_id], 16))
+    pgnfilter_rate = str(int(pgnrate_values[pgnfilter_id], 16))
 
     
     pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source, 'pgnfilter_rate':pgnfilter_rate, 'unused4':'255', 'unused5':'255'}
