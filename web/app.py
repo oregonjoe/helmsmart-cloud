@@ -25758,9 +25758,9 @@ def events_endpoint(device_id, partition):
       #log.info("events_endpoint get switch jsondata %s %s %s", json_data.instance,  json_data.switchid, json_data.switchvalue)
       #pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source', pgnfilter_rate':pgnfilter_rate}
       pgnfilterid = int(data.get('pgnfilter_id', '255'))
-      pgnfilterstate = int(data.get('pgnfilter_state', '255'),16)
-      pgnfiltersource = int(data.get('pgnfilter_source', '255'),16)
-      pgnfilterrate = int(data.get('pgnfilter_rate', '255'),16)
+      pgnfilterstate = int(data.get('pgnfilter_state', '255'))
+      pgnfiltersource = int(data.get('pgnfilter_source', '255'))
+      pgnfilterrate = int(data.get('pgnfilter_rate', '255'))
       unused4 = int(data.get('unused4', '255'))
       unused5 = int(data.get('unused5', '255'))
       # append switch events so we write them once
@@ -27093,8 +27093,10 @@ def set_pgnFilters():
     pgnfilter_state = str((pgnenableLB & 0x00000001))
     pgnenableLB = pgnenableLB >> 1
     
-    pgnfilter_source  = pgnsource_enable_values[pgnfilter_id]
-    pgnfilter_rate = pgnsource_enable_values[pgnfilter_id]
+    pgnfilter_source  = str(int(pgnsource_enable_values[pgnfilter_id], 16))
+    pgnfilter_rate = str(int(pgnsource_enable_values[pgnfilter_id], 16))
+
+    
     pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source, 'pgnfilter_rate':pgnfilter_rate, 'unused4':'255', 'unused5':'255'}
 
     newpgnfilteritem.append(pgnfilter)
