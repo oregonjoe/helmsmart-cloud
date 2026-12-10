@@ -27102,6 +27102,29 @@ def set_pgnFilters():
     newpgnfilteritem.append(pgnfilter)
     log.info("set_pgnFilters - MemCache  new key  %s", json.dumps(pgnfilter))
 
+  for pgnfilter_id in range(32,63):
+    pgnfilter_state = str((pgnenableHB & 0x00000001))
+    pgnenableHB = pgnenableHB >> 1
+    
+    pgnfilter_source  = str(int(pgnsource_enable_values[pgnfilter_id], 16))
+    pgnfilter_rate = str(int(pgnrate_values[pgnfilter_id], 16))
+
+    
+    pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source, 'pgnfilter_rate':pgnfilter_rate, 'unused4':'255', 'unused5':'255'}
+
+    newpgnfilteritem.append(pgnfilter)
+    log.info("set_pgnFilters - MemCache  new key  %s", json.dumps(pgnfilter))
+
+  for pgnfilter_id in range(128,144):
+    
+    pgnfilter_source  = str(int(pgnsource_disenable_values[pgnfilter_id-128], 16))
+
+    
+    pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':'255', 'pgnfilter_source':pgnfilter_source, 'pgnfilter_rate':'255', 'unused4':'255', 'unused5':'255'}
+
+    newpgnfilteritem.append(pgnfilter)
+    log.info("set_pgnFilters - MemCache  new key  %s", json.dumps(pgnfilter))
+
    
   # Put an item
   #cache.put(cache="001EC0B415BF", key="switch", value="$PCDIN,01F20E,00000000,00,0055000000FFFFFF*23")
