@@ -2228,7 +2228,16 @@ function getDeviceParamDetails(userid)
 
    //optionmenuindex = document.getElementById("XMLFilesSelect").selectedIndex;
    //prefkey = parseInt(document.getElementById("XMLFilesSelect").options[optionmenuindex].value);
+   var optionmenuindex = document.getElementById("XMLFilesSelect").selectedIndex;
    
+   if(optionmenuindex == 0)
+   {
+		gprefkey = 0;
+   }
+   else
+   {
+		gprefkey = parseInt(document.getElementById("XMLFilesSelect").options[optionmenuindex].value);
+   }
  
    devicedataurl = "https://www.helmsmart-cloud.com/getuser?gettype=pgnfilterprefdetails&userid=" + gUserID + "&prefkey=" + gprefkey;
          
