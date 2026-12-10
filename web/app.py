@@ -27029,21 +27029,21 @@ def set_pgnFilters():
   if deviceid == "":
     return jsonify(result="Error", pgnfilter=pgnfilter_id)
 
-  pgnenableHB = seagaugeg4.get_xml_value(postdata, "CANFILTERHB")
+  pgnenableHB = seagaugeg4.get_xml_value(pgn_filters_enable_xml, "CANFILTERHB")
   log.info("set_pgnFilters CANFILTERHB %s", pgnenableHB)
   
-  pgnenableLB = seagaugeg4.get_xml_value(postdata, "CANFILTERLB") 
+  pgnenableLB = seagaugeg4.get_xml_value(pgn_filters_enable_xml, "CANFILTERLB") 
   log.info("set_pgnFilters CANFILTERLB %s", pgnenableLB)
 
-  pgnsource_enable = seagaugeg4.get_xml_value(postdata, "PGNSOURCE_ENABLE")
+  pgnsource_enable = seagaugeg4.get_xml_value(pgn_filters_source_xml, "PGNSOURCE_ENABLE")
   log.info("set_pgnFilters PGNSOURCE_ENABLE %s", pgnsource_enable)
   pgnsource_enable_values = pgnsource_enable.split(",")
 
-  pgnrate = seagaugeg4.get_xml_value(postdata, "PGNRATE")
+  pgnrate = seagaugeg4.get_xml_value(pgn_filters_rate_xml, "PGNRATE")
   log.info("set_pgnFilters PGNRATE %s", pgnrate)
   pgnrate_values = pgnrate.split(",")
 
-  pgnsource_disenable = get_xml_value(postdata, "PGNSOURCE_DISABLE")
+  pgnsource_disenable = seagaugeg4.get_xml_value(pgn_filters_globals_xml, "PGNSOURCE_DISABLE")
   log.info("set_pgnFilters PGNSOURCE_DISABLE %s", pgnsource_disenable)
   pgnsource_disenable_values = pgnsource_disenable.split(",")
 
