@@ -27003,6 +27003,131 @@ def freeboard_ac_status_array():
     callback = request.args.get('callback')
     return '{0}({1})'.format(callback, {'update':'False', 'status':'error' })
 
+# ######################################################
+# called bye HelmSmart PGNFilters web page to set pgn filters in bulk
+# #####################################################
+
+@app.route('/set_pgnFilters')
+@cross_origin()
+def set_pgnFilters():
+  deviceapikey = request.args.get('deviceapikey', "")
+  deviceid = request.args.get('deviceid', "")
+  pgn_filters_enable_xml = request.args.get('pgn_filters_enable_xml', '')
+  pgn_filters_globals_xml = request.args.get('pgn_filters_globals_xml', '')
+  pgn_filters_rate_xml = request.args.get('pgn_filters_rate_xml', '')
+  pgn_filters_source_xml = request.args.get('pgn_filters_source_xml', '')
+
+  if deviceapikey != "":
+    deviceid = getedeviceid(deviceapikey)
+
+  elif deviceid == "":
+    return jsonify(result="Error", pgnfilter=pgnfilter_id)
+    
+  log.info("set_pgnFilters deviceid %s", deviceid)
+  #log.info("sendswitchapi switchpgn %s", switchpgn)
+  
+  if deviceid == "":
+    return jsonify(result="Error", pgnfilter=pgnfilter_id)
+
+  pgnenableHB = seagaugeg4.get_xml_value(postdata, "CANFILTERHB")
+  log.info("set_pgnFilters CANFILTERHB %s", pgnenableHB)
+  
+  pgnenableLB = seagaugeg4.get_xml_value(postdata, "CANFILTERLB") 
+  log.info("set_pgnFilters CANFILTERLB %s", pgnenableLB)
+
+  pgnsource_enable = seagaugeg4.get_xml_value(postdata, "PGNSOURCE_ENABLE")
+  log.info("set_pgnFilters PGNSOURCE_ENABLE %s", pgnsource_enable)
+  pgnsource_enable_values = pgnsource_enable.split(",")
+
+  pgnrate = seagaugeg4.get_xml_value(postdata, "PGNRATE")
+  log.info("set_pgnFilters PGNRATE %s", pgnrate)
+  pgnrate_values = pgnrate.split(",")
+
+  pgnsource_disenable = get_xml_value(postdata, "PGNSOURCE_DISABLE")
+  log.info("set_pgnFilters PGNSOURCE_DISABLE %s", pgnsource_disenable)
+  pgnsource_disenable_values = pgnsource_disenable.split(",")
+
+
+  
+  pgnfilteritem=""
+
+
+  try:
+    #switchitem = mc.get(deviceid + '_switch_'+str(instance))
+    pgnfilteritem = mc.get(deviceid + '_pgnfilters')
+
+    log.info('setpgnfilterapi - MemCache   deviceid %s payload %s:  ', deviceid, pgnfilteritem)
+
+  except NameError as e:
+    log.info('setpgnfilterapi - MemCache NameError %s:  ' % str(e))
+
+    
+  except:
+    pgnfilteritem = ""
+    log.info('set_pgnFilters - MemCache error  deviceid %s payload %s:  ', deviceid, pgnfilteritem)
+    e = sys.exc_info()[0]
+    log.info('set_pgnFilters - MemCache error %s:  ' % e)
+
+
+  newpgnfilteritem=[]      
+  if pgnfilteritem != "" and pgnfilteritem != "" and pgnfilteritem is not None:
+    log.info("set_pgnFilters - MemCache  key exists %s", pgnfilteritem)
+    #jsondata = json.loads(switchitem)
+    jsondata = pgnfilteritem
+    for item in jsondata:
+      newpgnfilteritem.append(item)
+      
+  """
+  if int(pgnfilter_id) < 64:    
+    pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source, 'pgnfilter_rate':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
+  elif int(pgnfilter_id) < 128:
+    pgnfilter = {'pgnfilter_id':pgnfilter_id, 'unused1':pgnfilter_state, 'unused2':pgnfilter_source, 'unused3':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
+  elif int(pgnfilter_id) < 144:
+    pgnfilter = {'pgnfilter_id':pgnfilter_id, 'unused1':pgnfilter_state, 'pgnfilter_exsource':pgnfilter_source, 'unused3':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
+  elif int(pgnfilter_id) < 254:
+    pgnfilter = {'pgnfilter_id':pgnfilter_id, 'unused1':pgnfilter_state, 'unused2':pgnfilter_source, 'unused3':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
+  else:
+    pgnfilter = {'pgnfilter_update':pgnfilter_id, 'unused1':pgnfilter_state, 'unused2':pgnfilter_source, 'unused3':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
+  """
+  for pgnfilter_id in range(0,32):
+    pgnfilter_state = (pgnenableLB & 0x00000001) 
+    pgnenableLB = pgnenableLB >> 1
+    
+    pgnfilter_source  = pgnsource_enable_values[pgnfilter_id]
+    pgnfilter_rate = pgnsource_enable_values[pgnfilter_id]
+    pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source, 'pgnfilter_rate':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
+
+    newpgnfilteritem.append(pgnfilter)
+    log.info("set_pgnFilters - MemCache  new key  %s", json.dumps(pgnfilter))
+
+   
+  # Put an item
+  #cache.put(cache="001EC0B415BF", key="switch", value="$PCDIN,01F20E,00000000,00,0055000000FFFFFF*23")
+  #cache.put(cache="001EC0B415BF", key="switch", value=switchpgn )
+  #switchpgn = {'instance':instance, 'switchid':switchid, 'switchvalue':switchvalue}
+  log.info("set_pgnFilters MemCache put pgnfilter key %s", newpgnfilteritem)
+  log.info("set_pgnFilters - MemCache  put key %s", "pgnfilters_"+str(pgnfilter_id))
+  #item=cache.put(cache=deviceid, key="switch_"+str(instance), value=newswitchitem )
+  #log.info("IronCache response key %s", item)
+
+  try:
+    #mc.set(deviceid + "_switch_"+str(instance) , newswitchitem, time=600)
+    mc.set(deviceid + "_pgnfilters" , newpgnfilteritem, time=600)
+    log.info('set_pgnFilters - MemCache  set deviceid %s payload %s:  ', deviceid, newpgnfilteritem)
+
+  except NameError as e:
+    log.info('set_pgnFilters - MemCache set NameError %s:  ' % str(e))
+
+    
+  except:
+    newswitchitem = ""
+    log.info('set_pgnFilters - MemCache set error  deviceid %s payload %s:  ', deviceid, newpgnfilteritem)
+    e = sys.exc_info()[0]
+    log.info('set_pgnFilters - MemCache set error %s:  ' % e)
+
+
+  
+  return jsonify(result="OK", pgnfilters=newpgnfilteritem)
 
 # ######################################################
 # called from sqs_poller when it ques a set switch command via timmer task list
