@@ -25757,19 +25757,37 @@ def events_endpoint(device_id, partition):
       #json_data = json.loads(data)
       #log.info("events_endpoint get switch jsondata %s %s %s", json_data.instance,  json_data.switchid, json_data.switchvalue)
       #pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source', pgnfilter_rate':pgnfilter_rate}
-      pgnfilterid = int(data.get('pgnfilter_id', '255'))
-      pgnfilterstate = int(data.get('pgnfilter_state', '255'))
-      pgnfiltersource = int(data.get('pgnfilter_source', '255'))
-      pgnfilterrate = int(data.get('pgnfilter_rate', '255'))
-      unused4 = int(data.get('unused4', '255'))
-      unused5 = int(data.get('unused5', '255'))
-      # append switch events so we write them once
-      #pgnfilter = make_switchpgn(statusvalues, switchinstance,switchid,switchvalue)
-      pgnfilter = make_pgnfilter(pgnfilterid, pgnfilterstate, pgnfiltersource, pgnfilterrate, unused4, unused5)
-      log.info("events_endpoint get make pgnfilter %s", pgnfilter )
-      #add to list
-      pgnfilters.append(pgnfilter)
+      pgnfiltertype = data.get('pgnfilter_type', 'single')
 
+      if pgnfiltertype == "single":
+        
+        pgnfilterid = int(data.get('pgnfilter_id', '255'))
+        pgnfilterstate = int(data.get('pgnfilter_state', '255'))
+        pgnfiltersource = int(data.get('pgnfilter_source', '255'))
+        pgnfilterrate = int(data.get('pgnfilter_rate', '255'))
+        unused4 = int(data.get('unused4', '255'))
+        unused5 = int(data.get('unused5', '255'))
+        # append switch events so we write them once
+        #pgnfilter = make_switchpgn(statusvalues, switchinstance,switchid,switchvalue)
+        pgnfilter = make_pgnfilter(pgnfilterid, pgnfilterstate, pgnfiltersource, pgnfilterrate, unused4, unused5)
+        log.info("events_endpoint get make pgnfilter single %s", pgnfilter )
+        #add to list
+        pgnfilters.append(pgnfilter)
+
+      elif pgnfiltertype == "array":
+      
+        pgnfilterstates = data.get('pgnfilter_states', ''))
+        pgnfiltersources = data.get('pgnfilter_sources', '')
+        pgnfilterrates = data.get('pgnfilter_rates', '')
+        pgnfilterexsources = data.get('pgnfilter_exsources', '')
+       
+  
+        #pgnfilter = make_pgnfilter_array(pgnfilterid, pgnfilterstate, pgnfiltersource, pgnfilterrate, unused4, unused5)
+        log.info("events_endpoint get make pgnfilter array%s", pgnfilter )
+        #add to list
+        pgnfilters.append(pgnfilter)
+        
+    #pgnfilter = {'pgnfilter_type':'array', 'pgnfilter_states':pgnfilter_states, 'pgnfilter_sources':pgnfilter_sources, 'pgnfilter_rates':pgnfilter_rates,  'pgnfilter_exsources':pgnfilter_exsources}
     # Memcacher delete
     try:
       mc.delete(device_id + '_pgnfilters' )
@@ -27068,7 +27086,11 @@ def set_pgnFilters():
     e = sys.exc_info()[0]
     log.info('set_pgnFilters - MemCache error %s:  ' % e)
 
-
+  pgnfilter_states=[]
+  pgnfilter_sources = []
+  pgnfilter_rates=[]
+  pgnfilter_exsources=[]
+  
   newpgnfilteritem=[]      
   if pgnfilteritem != "" and pgnfilteritem != "" and pgnfilteritem is not None:
     log.info("set_pgnFilters - MemCache  key exists %s", pgnfilteritem)
@@ -27092,38 +27114,36 @@ def set_pgnFilters():
   for pgnfilter_id in range(0,32):
     pgnfilter_state = str((pgnenableLB & 0x00000001))
     pgnenableLB = pgnenableLB >> 1
+    pgnfilter_states.append(pgnfilter_state)
+
     
     pgnfilter_source  = str(int(pgnsource_enable_values[pgnfilter_id], 16))
-    pgnfilter_rate = str(int(pgnrate_values[pgnfilter_id], 16))
-
+    pgnfilter_sources.append(pgnfilter_source)
     
-    pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source, 'pgnfilter_rate':pgnfilter_rate, 'unused4':'255', 'unused5':'255'}
+    pgnfilter_rate = str(int(pgnrate_values[pgnfilter_id], 16))
+    pgnfilter_rates.append(pgnfilter_rate)
 
-    newpgnfilteritem.append(pgnfilter)
-    log.info("set_pgnFilters - MemCache  new key  %s", json.dumps(pgnfilter))
 
   for pgnfilter_id in range(32,63):
     pgnfilter_state = str((pgnenableHB & 0x00000001))
-    pgnenableHB = pgnenableHB >> 1
+    pgnfilter_states.append(pgnfilter_state)
     
     pgnfilter_source  = str(int(pgnsource_enable_values[pgnfilter_id], 16))
+    pgnfilter_sources.append(pgnfilter_source)
+    
     pgnfilter_rate = str(int(pgnrate_values[pgnfilter_id], 16))
-
+    pgnfilter_rates.append(pgnfilter_rate)
     
-    pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source, 'pgnfilter_rate':pgnfilter_rate, 'unused4':'255', 'unused5':'255'}
 
-    newpgnfilteritem.append(pgnfilter)
-    log.info("set_pgnFilters - MemCache  new key  %s", json.dumps(pgnfilter))
 
-  for pgnfilter_id in range(128,144):
-    
-    pgnfilter_source  = str(int(pgnsource_disenable_values[pgnfilter_id-128], 16))
+  for pgnfilter_id in range(0,16):
+    pgnfilter_exsource  = str(int(pgnsource_disenable_values[pgnfilter_id], 16))
+    pgnfilter_exsources.append(pgnfilter_exsource)
 
-    
-    pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':'255', 'pgnfilter_source':pgnfilter_source, 'pgnfilter_rate':'255', 'unused4':'255', 'unused5':'255'}
 
-    newpgnfilteritem.append(pgnfilter)
-    log.info("set_pgnFilters - MemCache  new key  %s", json.dumps(pgnfilter))
+  pgnfilter = {'pgnfilter_type':'array', 'pgnfilter_states':pgnfilter_states, 'pgnfilter_sources':pgnfilter_sources, 'pgnfilter_rates':pgnfilter_rates,  'pgnfilter_exsources':pgnfilter_exsources}
+  newpgnfilteritem.append(pgnfilter)
+  log.info("set_pgnFilters - MemCache  new key  %s", json.dumps(pgnfilter))
 
    
   # Put an item
@@ -27225,7 +27245,7 @@ def setpgnfilterapi():
   """
 
 
-  pgnfilter = {'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source, 'pgnfilter_rate':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
+  pgnfilter = {'pgnfilter_type':'single', 'pgnfilter_id':pgnfilter_id, 'pgnfilter_state':pgnfilter_state, 'pgnfilter_source':pgnfilter_source, 'pgnfilter_rate':pgnfilter_rate, 'unused4':pgnfilter_unused4, 'unused5':pgnfilter_unused5}
 
   newpgnfilteritem.append(pgnfilter)
   log.info("setpgnfilterapi - MemCache  new key  %s", json.dumps(pgnfilter))
