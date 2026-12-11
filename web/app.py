@@ -24832,6 +24832,61 @@ def make_pgnfilter(pgnfilterid, pgnfilterstate, pgnfiltersource, pgnfilterrate, 
 
   return pgnfilter
 
+def make_pgnfilterstates_array(pgnfilterstates):
+
+  #construct pgnfilter
+  #dimmerpgn = "$PCDIN,00FF09,00000000,00,99E1"
+  pgnfilter = "$00FF0A#"
+
+    for pgnfilterstate in pgnfilterstates:
+    pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterstate))                         # PGN Lookup index
+
+  pgnfilter = pgnfilter + "*56"
+
+  return pgnfilter
+
+def make_pgnfiltersources_array(pgnfiltersources):
+
+  #construct pgnfilter
+  #dimmerpgn = "$PCDIN,00FF09,00000000,00,99E1"
+  pgnfilter = "$00FF0B#"
+
+    for pgnfiltersource in pgnfiltersources:
+    pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfiltersource))                         # PGN Lookup index
+
+  pgnfilter = pgnfilter + "*56"
+
+  return pgnfilter
+
+def make_pgnfilterexsources_array(pgnfilterexsources):
+
+  #construct pgnfilter
+  #dimmerpgn = "$PCDIN,00FF09,00000000,00,99E1"
+  pgnfilter = "$00FF0C#"
+
+    for pgnfilterexsource in pgnfilterexsources:
+    pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterexsource))                         # PGN Lookup index
+
+  pgnfilter = pgnfilter + "*56"
+
+  return pgnfilter
+
+
+def make_pgnfilterratess_array(pgnfilterrates):
+
+  #construct pgnfilter
+  #dimmerpgn = "$PCDIN,00FF09,00000000,00,99E1"
+  pgnfilter = "$00FF0D#"
+
+    for pgnfilterrate in pgnfilterrates:
+    pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterrate))                         # PGN Lookup index
+
+  pgnfilter = pgnfilter + "*56"
+
+  return pgnfilter
+
+
+
 
 def make_timmerpgn_array(timmerArrays, timmerinstance, timmerid, timmervalues):
 
@@ -25782,12 +25837,12 @@ def events_endpoint(device_id, partition):
         pgnfilterexsources = data.get('pgnfilter_exsources', '')
        
   
-        #pgnfilter = make_pgnfilter_array(pgnfilterid, pgnfilterstate, pgnfiltersource, pgnfilterrate, unused4, unused5)
+        pgnfilter = make_pgnfilterstates_array(pgnfilterstates)
         log.info("events_endpoint get make pgnfilter array%s", pgnfilter )
         #add to list
         pgnfilters.append(pgnfilter)
         
-    #pgnfilter = {'pgnfilter_type':'array', 'pgnfilter_states':pgnfilter_states, 'pgnfilter_sources':pgnfilter_sources, 'pgnfilter_rates':pgnfilter_rates,  'pgnfilter_exsources':pgnfilter_exsources}
+
     # Memcacher delete
     try:
       mc.delete(device_id + '_pgnfilters' )
