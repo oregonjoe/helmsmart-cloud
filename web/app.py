@@ -24839,7 +24839,6 @@ def make_pgnfilter(pgnfilterid, pgnfilterstate, pgnfiltersource, pgnfilterrate, 
 
   pgnfilter = pgnfilter + "*" + checksumstr 
 
-  return pgnfilterpgnfilter = pgnfilter + "*56"
 
   return pgnfilter
 
