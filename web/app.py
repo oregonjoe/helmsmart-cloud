@@ -24872,7 +24872,7 @@ def make_pgnfilterexsources_array(pgnfilterexsources):
   return pgnfilter
 
 
-def make_pgnfilterratess_array(pgnfilterrates):
+def make_pgnfilterrates_array(pgnfilterrates):
 
   #construct pgnfilter
   #dimmerpgn = "$PCDIN,00FF09,00000000,00,99E1"
@@ -25838,7 +25838,22 @@ def events_endpoint(device_id, partition):
        
   
         pgnfilter = make_pgnfilterstates_array(pgnfilterstates)
-        log.info("events_endpoint get make pgnfilter array%s", pgnfilter )
+        log.info("events_endpoint get make pgnfilterstates array%s", pgnfilter )
+        #add to list
+        pgnfilters.append(pgnfilter)
+
+        pgnfilter = make_pgnfiltersourcess_array(pgnfiltersources)
+        log.info("events_endpoint get make pgnfiltersources array%s", pgnfilter )
+        #add to list
+        pgnfilters.append(pgnfilter)
+
+        pgnfilter = make_pgnfilterrates_array(pgnfilterrates)
+        log.info("events_endpoint get make pgnfilterrates array%s", pgnfilter )
+        #add to list
+        pgnfilters.append(pgnfilter)
+
+        pgnfilter = make_pgnfilterexsourcess_array(pgnfilterexsources)
+        log.info("events_endpoint get make pgnfilterexsources array%s", pgnfilter )
         #add to list
         pgnfilters.append(pgnfilter)
         
