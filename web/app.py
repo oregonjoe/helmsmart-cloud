@@ -24838,7 +24838,7 @@ def make_pgnfilterstates_array(pgnfilterstates):
   #dimmerpgn = "$PCDIN,00FF09,00000000,00,99E1"
   pgnfilter = "$00FF0A#"
 
-    for pgnfilterstate in pgnfilterstates:
+  for pgnfilterstate in pgnfilterstates:
     pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterstate))                         # PGN Lookup index
 
   pgnfilter = pgnfilter + "*56"
@@ -24851,7 +24851,7 @@ def make_pgnfiltersources_array(pgnfiltersources):
   #dimmerpgn = "$PCDIN,00FF09,00000000,00,99E1"
   pgnfilter = "$00FF0B#"
 
-    for pgnfiltersource in pgnfiltersources:
+  for pgnfiltersource in pgnfiltersources:
     pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfiltersource))                         # PGN Lookup index
 
   pgnfilter = pgnfilter + "*56"
@@ -24864,7 +24864,7 @@ def make_pgnfilterexsources_array(pgnfilterexsources):
   #dimmerpgn = "$PCDIN,00FF09,00000000,00,99E1"
   pgnfilter = "$00FF0C#"
 
-    for pgnfilterexsource in pgnfilterexsources:
+  for pgnfilterexsource in pgnfilterexsources:
     pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterexsource))                         # PGN Lookup index
 
   pgnfilter = pgnfilter + "*56"
@@ -24878,7 +24878,7 @@ def make_pgnfilterratess_array(pgnfilterrates):
   #dimmerpgn = "$PCDIN,00FF09,00000000,00,99E1"
   pgnfilter = "$00FF0D#"
 
-    for pgnfilterrate in pgnfilterrates:
+  for pgnfilterrate in pgnfilterrates:
     pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterrate))                         # PGN Lookup index
 
   pgnfilter = pgnfilter + "*56"
