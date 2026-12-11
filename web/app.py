@@ -6158,7 +6158,7 @@ def prefs_endpoint():
         sqlstr = sqlstr + 'set pgn_filters_enable_xml = %s, '
         sqlstr = sqlstr + 'pgn_filters_globals_xml = %s, '
         sqlstr = sqlstr + 'pgn_filters_rate_xml = %s, '
-        sqlstr = sqlstr + 'pgn_filters_source_xml = %s, '
+        sqlstr = sqlstr + 'pgn_filters_source_xml = %s '
         sqlstr = sqlstr + 'where prefidkey = %s;' 
         
         cursor.execute(sqlstr, (pgn_filters_enable_xml, pgn_filters_globals_xml, pgn_filters_rate_xml, pgn_filters_source_xml, prefkey))      
