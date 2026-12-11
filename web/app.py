@@ -24828,7 +24828,18 @@ def make_pgnfilter(pgnfilterid, pgnfilterstate, pgnfiltersource, pgnfilterrate, 
   pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterrate))                      # PGN Filter rate devide
   pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterexsourceindex))       # PGN Filter exclude sources index
   pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterexsource))               # PGN source to exclude all
-  pgnfilter = pgnfilter + "*56"
+  #pgnfilter = pgnfilter + "*56"
+  checksum =0
+
+  for c in pgnfilter[1:]:
+    checksum ^= ord(c)
+
+  #checksumstr = format(checksum, "02X")
+  checksumstr = ('%02X' % checksum)
+
+  pgnfilter = pgnfilter + "*" + checksumstr 
+
+  return pgnfilterpgnfilter = pgnfilter + "*56"
 
   return pgnfilter
 
@@ -24876,7 +24887,16 @@ def make_pgnfilterexsources_array(pgnfilterexsources):
   for pgnfilterexsource in pgnfilterexsources:
     pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterexsource))                         # PGN Lookup index
 
-  pgnfilter = pgnfilter + "*56"
+  #pgnfilter = pgnfilter + "*56"
+  checksum =0
+
+  for c in pgnfilter[1:]:
+    checksum ^= ord(c)
+
+  #checksumstr = format(checksum, "02X")
+  checksumstr = ('%02X' % checksum)
+
+  pgnfilter = pgnfilter + "*" + checksumstr 
 
   return pgnfilter
 
@@ -24890,7 +24910,16 @@ def make_pgnfilterrates_array(pgnfilterrates):
   for pgnfilterrate in pgnfilterrates:
     pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterrate))                         # PGN Lookup index
 
-  pgnfilter = pgnfilter + "*56"
+  #pgnfilter = pgnfilter + "*56"
+  checksum =0
+
+  for c in pgnfilter[1:]:
+    checksum ^= ord(c)
+
+  #checksumstr = format(checksum, "02X")
+  checksumstr = ('%02X' % checksum)
+
+  pgnfilter = pgnfilter + "*" + checksumstr 
 
   return pgnfilter
 
