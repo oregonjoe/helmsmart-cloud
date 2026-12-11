@@ -25776,7 +25776,7 @@ def events_endpoint(device_id, partition):
 
       elif pgnfiltertype == "array":
       
-        pgnfilterstates = data.get('pgnfilter_states', ''))
+        pgnfilterstates = data.get('pgnfilter_states', '')
         pgnfiltersources = data.get('pgnfilter_sources', '')
         pgnfilterrates = data.get('pgnfilter_rates', '')
         pgnfilterexsources = data.get('pgnfilter_exsources', '')
