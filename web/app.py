@@ -24873,7 +24873,16 @@ def make_pgnfiltersources_array(pgnfiltersources):
   for pgnfiltersource in pgnfiltersources:
     pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfiltersource))                         # PGN Lookup index
 
-  pgnfilter = pgnfilter + "*56"
+  #pgnfilter = pgnfilter + "*56"
+  checksum =0
+
+  for c in pgnfilter[1:]:
+    checksum ^= ord(c)
+
+  #checksumstr = format(checksum, "02X")
+  checksumstr = ('%02X' % checksum)
+
+  pgnfilter = pgnfilter + "*" + checksumstr 
 
   return pgnfilter
 
