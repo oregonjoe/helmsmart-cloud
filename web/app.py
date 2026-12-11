@@ -25842,7 +25842,7 @@ def events_endpoint(device_id, partition):
         #add to list
         pgnfilters.append(pgnfilter)
 
-        pgnfilter = make_pgnfiltersourcess_array(pgnfiltersources)
+        pgnfilter = make_pgnfiltersources_array(pgnfiltersources)
         log.info("events_endpoint get make pgnfiltersources array%s", pgnfilter )
         #add to list
         pgnfilters.append(pgnfilter)
@@ -25852,7 +25852,7 @@ def events_endpoint(device_id, partition):
         #add to list
         pgnfilters.append(pgnfilter)
 
-        pgnfilter = make_pgnfilterexsourcess_array(pgnfilterexsources)
+        pgnfilter = make_pgnfilterexsources_array(pgnfilterexsources)
         log.info("events_endpoint get make pgnfilterexsources array%s", pgnfilter )
         #add to list
         pgnfilters.append(pgnfilter)
