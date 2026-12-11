@@ -24841,7 +24841,16 @@ def make_pgnfilterstates_array(pgnfilterstates):
   for pgnfilterstate in pgnfilterstates:
     pgnfilter = pgnfilter  +   "{:02X}".format(int(pgnfilterstate))                         # PGN Lookup index
 
-  pgnfilter = pgnfilter + "*56"
+  #pgnfilter = pgnfilter + "*56"
+  checksum =0
+
+  for c in pgnfilter[1:]:
+    checksum ^= ord(c)
+
+  #checksumstr = format(checksum, "02X")
+  checksumstr = ('%02X' % checksum)
+
+  pgnfilter = pgnfilter + "*" + checksumstr 
 
   return pgnfilter
 
