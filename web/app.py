@@ -27194,7 +27194,7 @@ def set_pgnFilters():
     pgnfilter_rates.append(pgnfilter_rate)
 
 
-  for pgnfilter_id in range(32,63):
+  for pgnfilter_id in range(32,64):
     pgnfilter_state = str((pgnenableHB & 0x00000001))
     pgnfilter_states.append(pgnfilter_state)
     
