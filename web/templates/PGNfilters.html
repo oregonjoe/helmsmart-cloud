@@ -348,10 +348,10 @@ select option {
 		www.digitalmarinegauges.com</a></td>
 	</tr>
 		<tr>
-		<td>&nbsp;&nbsp; copyright 2026</td>
+		<td class="auto-style2" >&nbsp;&nbsp; copyright 2026</td>
 	</tr>
 	<tr>
-		<td>&nbsp;</td>
+		<td class="auto-style2">&nbsp;</td>
 	</tr>
 </table>
 
@@ -504,11 +504,11 @@ var tableCellHTML="";
 var tableCellindex=0;
 
 var tableRowHTML = '<tr>' +
-					'<td title="PGN00"><input type="checkbox" id="PGNFXX" name="PGNFILTER" value="PGNFXX" onclick="updatePGNfilters(XX);"><label id="PGNLXX">&nbsp;&nbsp;PGNLabel00</label></td>' +
+					'<td title="PGN00">&nbsp;&nbsp;<input type="checkbox" id="PGNFXX" name="PGNFILTER" value="PGNFXX" onclick="updatePGNfilters(XX);"><label id="PGNLXX">&nbsp;&nbsp;PGNLabel00</label></td>' +
 					'<td id=PGNXXCOUNT disabled></td>' +
 					'<td id=PGNXXSOURCE> </td>' +
 					'<td id=PGNXXRATE></td>' +
-					'<td title="PGN01"><input type="checkbox" id="PGNFYY" name="PGNFILTER" value="PGNFYY" onclick="updatePGNfilters(YY);"><label id="PGNLYY">&nbsp;&nbsp;PGNLabel01</label></td>' +		
+					'<td title="PGN01">&nbsp;&nbsp;<input type="checkbox" id="PGNFYY" name="PGNFILTER" value="PGNFYY" onclick="updatePGNfilters(YY);"><label id="PGNLYY">&nbsp;&nbsp;PGNLabel01</label></td>' +		
 					'<td id=PGNYYCOUNT disabled></td>' +
 					'<td id=PGNYYSOURCE> </td>'+
 					'<td id=PGNYYRATE> </td>'+
@@ -1067,7 +1067,7 @@ function handleUpdatePGNFilterList(deviceid)
 		dlsbcell.style.backgroundColor = "#D1D3D8"; // Accepts hex, RGB, HSL, or color names
 	}
 		 
-	document.getElementById('StatusBarText' ).textContent = "waiting for update from device..."
+	document.getElementById('StatusBarText' ).textContent = "&nbsp;Waiting for update from device..."
 
 }
 function updatePGNFilterList(deviceid)
@@ -1149,7 +1149,7 @@ var recordCount=0;
 		myPCDINvalues = myPCDINdata[index].split(",");
 		if(myPCDINvalues[0] == "$PCDIN")
 		{
-			document.getElementById('StatusBarText' ).textContent = "getting updates from device... " + recordCount.toString() + "/" + totalCount.toString();
+			document.getElementById('StatusBarText' ).textContent = "&nbsp;Getting updates from device... " + recordCount.toString() + "/" + totalCount.toString();
 			totalCount++;
 		
 			myPGN = myPCDINvalues[1];
@@ -1602,7 +1602,7 @@ function handleupdatePGNfilters(response)
 	
 	
 	    $.blockUI({ 
-		 message: '<h1>waiting for update from device ...</h1>', 
+		 message: '<h1>&nbsp;Waiting for update from device ...</h1>', 
 		timeout: gBlockUITimeout, // Unblocks automatically after 5 seconds (2000ms)		 
 		 css: {             
 		 border: 'none',             
@@ -1755,7 +1755,7 @@ function handleRefreshPage(response)
 		 
 	totalCount=0;	 
 		 
-	document.getElementById('StatusBarText' ).textContent = "waiting for update from device..."
+	document.getElementById('StatusBarText' ).textContent = "&nbsp;Waiting for update from device..."
 	
 		 
 }
