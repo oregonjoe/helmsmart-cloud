@@ -27242,7 +27242,10 @@ def set_pgnFilters():
 
   for pgnfilter_id in range(32,64):
     pgnfilter_state = str((pgnenableHB & 0x00000001))
+    pgnenableHB = pgnenableHB >> 1
     pgnfilter_states.append(pgnfilter_state)
+
+
     
     pgnfilter_source  = str(int(pgnsource_enable_values[pgnfilter_id], 16))
     pgnfilter_sources.append(pgnfilter_source)
