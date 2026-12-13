@@ -1438,7 +1438,10 @@ function setPGNSourceDisable(PGNIndex){
 
 function handleSetPGNfilters(response)
 {
-$.unblockUI();
+	$.unblockUI();
+
+
+	alert("Filters have been dent to device \r\nPlease use GET FILTERS FRROM DEICE to check status");
 
 }
 
@@ -1450,7 +1453,7 @@ function setPGNfilters()
  
  
         $.blockUI({ 
-     message: '<h1>Adding Preferences...</h1>',    
+     message: '<h1>Sending filters to device...</h1>',    
      css: {             
      border: 'none',             
      padding: '15px',             
@@ -1819,6 +1822,8 @@ function handleEnableAllPGNs(response)
 {
 
 	 	$.unblockUI();
+		
+		alert("Enable All PGNs has been sent to device\r\nPrease use GET FILTERS FROM DEVICE to check status");
 	/*
 	    $.blockUI({ 
 		 message: '<h1>waiting for update from device ...</h1>', 
