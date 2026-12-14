@@ -1,0 +1,2194 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html >
+<head> 
+<meta content="en-us" http-equiv="Content-Language" />
+<meta http-equiv="Cache-control:max-age=2592000"  />
+<title>SeaSmart PGN Filters Page</title>
+  
+	<link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet" type="text/css" />
+	<script type="text/javascript" src="{{ url_for('static', filename='js/modernizr-2.6.2.js') }}"></script>
+	<script type="text/javascript" src="{{ url_for('static', filename='js/jquery-2.1.1.js') }}"></script>
+	<script type="text/javascript" src="{{ url_for('static', filename='js/bootstrap.min.js') }}"></script>
+	<script type="text/javascript" src="{{ url_for('static', filename='js/jquery.unobtrusive-ajax.min.js') }}"></script>
+    <script type="text/javascript" src="{{ url_for('static', filename='js/jquery_blockUI.js') }}"></script>
+	<script type="text/javascript" src="{{ url_for('static', filename='js/jquery.validate.js') }}"></script>
+	<script type="text/javascript" src="{{ url_for('static', filename='js/jquery.validate.unobtrusive.js') }}"></script>
+	 <!-- <script type="text/javascript" src="{{ url_for('static', filename='js/PGNSelectFunctions.js') }}" ></script> -->
+	<!-- <script src="{{ url_for('static', filename='js/ParseN2KDataJSON.js') }}" type="text/javascript"></script> -->
+
+  <!-- <script type="text/javascript" src="{{ url_for('static', filename='js/ChangeDialStyleJSON.js') }}" ></script> -->
+
+	<script type="text/javascript" src="{{ url_for('static', filename='js/tween-min.js') }}"></script>
+<script type="text/javascript" src="{{ url_for('static', filename='js/SSsteelseries-min.js') }} " ></script>
+
+ 
+    <!-- <script type="text/javascript" src="{{ url_for('static', filename='js/jquery-ui-timepicker-addon.js') }}"></script> -->
+       <script type="text/javascript" src="{{ url_for('static', filename='js/jquery_blockUI.js') }}"></script>
+       <script type="text/javascript" src="{{ url_for('static', filename='js/jscolor.js') }} " ></script>
+  <script src="https://www.gstatic.com/firebasejs/3.6.4/firebase.js"></script>
+	   
+	   
+	<link rel="stylesheet" href="https://code.jquery.com/ui/1.10.3/themes/smoothness/jquery-ui.css" />  
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='stylesheets/fileuploadstyles.css') }}"/>
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='stylesheets/persona-buttons.css') }}"/>
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='stylesheets/helmsmart-buttons.css') }}"/>
+  
+<style type="text/css">
+.auto-style2 {
+	text-align: center;
+}
+.auto-style3 {
+	border-bottom-style: solid;
+	border-bottom-color: #000080;
+}
+.auto-style4 {
+	border-top-style: solid;
+	border-top-color: #000080;
+}
+.auto-style6 {
+	font-size: medium;
+	color: #12126C;
+	border-bottom-color: #000080;
+	border-top-color: #000080;
+}
+
+.auto-style7 {
+	font-size: medium;
+	color: #12126C;
+	background-color: #D1D3D8;
+	border-bottom-color: #000080;
+	border-top-color: #000080;
+}
+
+select option {
+  font-size: 12px;
+}
+
+.custom-dropdown {
+    font-size: 12px; /* Sets font size for the default display text */
+    padding: 5px;   /* Optional: adds spacing so larger text fits nicely */
+  }
+  
+
+  input[type="text"] {
+  font-size: 12px; 
+}
+
+  label {
+  display: inline-block; /* Allows width/height styling */
+  font-size: 14px;     /* Forces a fixed text size */
+  width: 100px;          /* Optional: fixes the label box width */
+}
+
+
+  table {
+    table-layout: fixed; /* Forces columns to obey set widths */
+    width: 100%;         /* The table must have a defined width (px or %) */
+    border-collapse: collapse;
+  }
+
+  /* Set fixed widths for individual columns */
+  .col-select { width: 60px; }
+  .col-label { width: 200px; }
+  .col-flexible { width: auto; } /* Takes up remaining space */
+
+  /* Prevent long text or URLs from breaking the layout */
+  td {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+
+</style>
+<style  type="text/css">
+ <!--
+ A{text-decoration:none}
+ -->
+ </style>
+ 
+ <script type="text/javascript">
+ 
+ 	var imgAddresses=["images/CDI_Logo.jpg", "images/SeaSmartBanner.jpg", "images/SeaSmartG3Logo.jpg" ];
+	
+	function loadmyimages(index)
+	{
+		
+	  // Break out if no more images
+		//if (index==imgAddresses.length) { newAJAXCommand('wificonfig.xml?mode=2', initializewifivars, false); return; }
+		if (index==imgAddresses.length) { initializewifivars; return; }
+		
+	
+		 var logo_image = document.getElementById("img"+index);
+		
+		// Monitor load or error events, moving on to next image in either case
+		logo_image.onload = logo_image.onerror = function() { loadmyimages(index+1);}
+
+		//Change source (then wait for event)
+		logo_image.src = imgAddresses[index];
+		
+		
+		InitializePGNNumberOptionList(64);
+		
+	}
+		
+</script>
+
+
+</head>
+
+ <body style="width: 100%; height: 100%; margin: 0;" onload ="StartUpMyScript(); " >
+ 
+<table style="width: 800px">
+
+		<tr > <td colspan="6" >
+		<center>
+			{% if session['aws_userid'] %}
+				<a href="https://www.helmsmart-cloud.com" id="login" class="persona-button">
+				<span>HelmSmart: {{session['aws_userid']}}</span></a>
+			{% else %}
+				<a href="https://www.helmsmart-cloud.com" id="login" class="persona-button">
+			  <span>HelmSmart: Guest</span></a>
+			{% endif %}
+	  </center>
+	</td></tr>
+		
+			<tr>
+				<td style="width: 100px" colspan="2"><img alt="" height="80" id='img0' src="static/img/CDI_Logo.jpg" width="80" /></td>
+				<td style="width: 450px" colspan="2"><img alt="" height="77" id='img1' src="static/img/SeaSmartLogo.jpg" width="400" /></td>
+				<td style="width: 100px" colspan="2"><img alt="" height="90"  id='img2' src="static/img/SeaSmartG3Logo.jpg" width="150" /></td>
+			</tr>	
+		</table>
+		
+		
+		
+	<style>
+	.form-group {
+		margin-bottom: 5px;
+	}
+
+	.control-label {
+		padding-right: 3px;
+	}
+
+	.timeAgo {
+		color: gray;
+	}
+
+	.valueFormat {
+		color: black;
+	}
+
+	#tabEvents .form-control-static,
+	#tabEvents .control-label {
+		padding-top: 0px;
+		padding-bottom: 0px;
+	}
+
+	hr {
+		margin-top: 2px;
+		margin-bottom: 6px;
+	}
+
+	input[type=checkbox] {
+		margin-left: 0px !important;
+	}
+</style>
+ 
+ 
+<script>
+	$(function () {
+		$(document).ajaxComplete(function (event, xhr, settings) {
+			if (xhr.getResponseHeader('ReloadWholePage')) {
+				window.location.reload();	//Reload the whole datapane
+			}
+		});
+		
+		$('.nav-tabs a[href="#tabConfig"]').tab('show');
+
+	});
+
+
+</script>		
+		
+  <!-- Nav tabs -->
+<ul class="nav nav-tabs" id="tab" role="tablist">
+	
+		<li><a href="#tabPref" role="tab" data-toggle="tab">Prefs</a></li>
+	<li><a href="#tabConfig" role="tab" data-toggle="tab">Config</a></li>
+	
+
+</ul>
+
+<!-- Tab panes -->
+<div class="tab-content" id="tabArea">		
+		
+    <!-- tabPrefs TAB> ###################################################   -->
+  	<div class="tab-pane" id="tabPref">
+
+ 
+ 
+ 
+
+		
+		
+
+		<div class="form-horizontal">
+
+				<div class="form-group">	
+				<label class="control-label col-sm-2" for="AddPreferenceName">Preference Name</label> 
+				<div class="col-sm-6"> 
+				<input type="text" class="form-control" id="AddPreferenceName"  />
+				</div>
+				</div>
+		
+	
+	  
+				<div class="form-group">
+				<label class="control-label col-sm-2" for="XMLFilesSelect">Preferences</label>
+				<div class="col-sm-6">
+				<select class="form-control"  id="XMLFilesSelect" onchange="selectUserPref(this);" >
+				<option value="0">Use defaults</option>
+				</select>
+				<button id="btnAddPref" class="btn btn-primary" name="btnValue" id="AddNewPref"  value="AddP" onclick="UpdateLogAlert(this);" >Add</button>
+				<button id="btnDeletePref" class="btn btn-primary" name="btnValue" id="DeletePref"  value="Delete" onclick="DeleteAlert(this);" >Delete</button>
+				</div>
+				
+				
+				</div>
+
+	 
+
+	</div>
+			   <div id="SearchStatus" class="auto-style9" style="width:100%;  padding: 5px 5px 5px 5px;" > </div>
+	<!-- ######### <div class="tab-pane" id="tabPref"> ###################################################   -->
+		</div>
+		
+	<div class="tab-pane" id="tabConfig">		
+		
+		
+		<table style="width: 800px">
+			<tr>
+			<td id="StatusBarText" colspan="64" style=" height: 4px;" class="auto-style3"><center> Device PGN filter Status. Select filters to get updates from device </center></td>
+			</tr>
+			
+			<tr id=dlsbrow>  </tr>
+			
+			<tr>
+			<td id="StatusBarText" colspan="64" style=" height: 8px;" class="auto-style4"><center> &nbsp; </center></td>
+			</tr>
+
+
+</table>	
+
+
+
+
+<div id="PGNfilters" style=" width:804px; height:1660px; background-color:#92b7d3;">
+ 
+ <table id="PGNFiltersTable" >
+ 
+<thead>
+   <tr>
+    <th class="col-label"  scope="col">PGN Enable</th>
+	<th class="col-select" scope="col">Count</th>
+    <th class="col-select" scope="col">Source</th>
+    <th class="col-select" scope="col">1/Rate</th>
+	<th class="col-label"  scope="col">PGN Enable</th>
+	<th class="col-select" scope="col">Count</th>
+    <th class="col-select" scope="col">Source</th>
+    <th class="col-select" scope="col">1/Rate</th>
+  </tr>
+ </thead>
+ 
+ <tbody>
+
+
+
+			
+
+</tbody>
+			
+</table>
+		
+</div></p>
+	
+
+
+	
+<table>
+	<tr>
+		<td class="auto-style2"><a href="http://www.chetcodigital.com">
+		www.chetcodigital.com</a> - <a href="http://www.seasmart.net">
+		www.seasmart.net</a> - <a href="http://www.netgauges.net">
+		www.netgauges.net</a> - <a href="http://www.digitalmarinegauges.com">
+		www.digitalmarinegauges.com</a>&nbsp;&nbsp; copyright 2026</td>
+	</tr>
+	<tr>
+		<td>&nbsp;</td>
+	</tr>
+</table>
+
+</div>
+ 
+<script type="text/javascript" >
+
+	const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+	var gAnalogStr = "00000000";
+	var chunkindex=0;
+	var gversionSubstrings
+    var device;
+    var mydata = new String();
+    var myDeviceID;
+    var AccountInit = false;
+    var ParameterInit = false;
+    var myuserid;
+	var myVersionString = "1.9.3.7.28"
+	var deviceAPIkeys = new Array();
+	
+	var rootRef;;
+	
+	var gAWSuserid = "";
+	var gAWSAccessToken="";
+	var gAWSDomain = "";
+	var gAWSClientID = "";
+	var gAWSUseid = "";
+	var gAWSUsername = "";
+	var gAWSPhone="";
+	var gAWSAccountType = "User";	
+	var gUserEmail = 'guest@helmsmart.com';
+	var gUserID = "";
+	var gDeviceID = "";
+	
+	
+	var gprefkey=0;
+	
+	let gFileHandle;
+	var gFileName =  ""
+	var gCalFileContents = "";
+	var gDescription = "";
+	var gType = "";
+	var gUnits = "";
+	var gResolution = "";
+	var gMin = "";
+	var gMax = "";
+	var gFileSource = "SPIFFS";
+	var gADCchannel=0;
+	var gCurrentFile = "Not_Defined.xml"
+		
+	var CookiePrefix = "SGG4CONFIG";	
+	var CurrentDialID;
+
+
+	var gnumOfZones = 12;
+	
+	var gSetADCChannel = "";
+	var gSetADCCalXMLFileName = "";
+
+	var imgAddresses=["images/CDI_Logo.jpg", "images/SeaSmartBanner.jpg", "images/SeaSmartG3Logo.jpg" ];
+	
+	
+	var PGNFilterEnable = new Array(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,);
+	var PGNFilterRate = new Array(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,);
+	var PGNFilterSource = new Array(255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,);
+	var PGNFilterExcludeSource = new Array(255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255);
+
+
+	
+	var gBlockUITimeout = 500;
+	var gBlockUITimeoutLong = 90000;
+	var gBlockUITimeoutLong = 2000;
+	
+
+const PGNfiltersHTML = [
+["0x0FF06","CDI Custom Dimmer"],
+["0x1F010","SystemTime"],
+["0x1F809","Time/Date"],
+["0x1F801","Position Rapid"],			
+["0x1F802","COG & SOG"],
+["0x1F112","Heading"],	
+["0x1F119","Attitude"],
+["0x1F113","rate of turn"],			
+["0x1F10D","rudder angle"],
+["0x1FD02","Wind Data"],	
+["0x1FD07","Environmential"],
+["0x1FD08","Temperature"],			
+["0x1FD0C","Temperature extended"],
+["0x1F50B","Water Depth"],	
+["0x1F503","Water Speed"],
+["0x1FD13","Meteo Station"],			
+["0x1FA04","GNNS Sats in View"],
+["0x1F214","Battery Status"],
+["0x1F200","Engine Rapid"],
+["0x1F201","Engine Dynamic"],			
+["0x1F205","Transmission"],
+["0x1FD0A","pressure"],	
+["0x1F209","Trip Engine"],
+["0x1F211","Fuel Level"],			
+["0x1F20D","Switch Status"],
+["0x1F20E","Switch Control"],	
+["0x1FA03","GNSS DOPs"],
+["0x1F814","Datum"],			
+["0x1F805","GNSS Position"],
+["0x1F80F","AIS Class B"],	
+["0x1F810","AIS Class B"],
+["0x1F212","DC Detailed"],			
+["0x1F20F","AC Input Status"],
+["0x1F210","AC Output Status"],	
+["0x1F213","Charger Status"],
+["0x1F215","Inverter Status"],			
+["0x1F903","Cross track error"],
+["0x1F904","Navigation Data"],	
+["0x1F11A","Magnetic Variation"],
+["0x0FEEE","J1939 Engine Temperatures"],	
+["0x0FEEF","J1939 Engine Pressures"],
+["0x0FEF7","J1939 Engine Volts"],	
+["0x0F004","J1939 Engine Speed"],
+["0x0FEF2","J1939 Fuel Rates"],			
+["0x0FEFC","J1939 Fuel Level"],
+["0x0FEF8","J1939 Transmission"],	
+["0x0FDF6","J1939 Utility Phase A"],
+["0x0FDF3","J1939 Utility Phase B"],			
+["0x0FDF0","J1939 Utility Phase C"],
+["0x0FDF9","J1939 Utility Average "],	
+["0x0FDED","J1939 Utility Total Energy"],
+["0x0FE03","J1939 Generator Phase A "],	
+["0x0FE00,J1939 Generator Phase B"],
+["0x0FDFD","J1939 Generator Phase C"],	
+["0x0FE06","J1939 Generator Average"],
+["0x0FDFA","J1939 Generator Total AC"],			
+["0x0FF07","Custom AC Power kWh"],
+["0x0FF08","Custom DC Power kWh"],	
+["0x0FF0C","Custom Indicator Runtime"],
+["0x0FF0E","Custom ADC status"],			
+["0x1FF80","Heartbeat"],
+["0x0FEF6","J1939 Exhaust"],	
+["0x0FF09","Custom PGN filters"],
+["0xFFFFF","Enable All PGNs"]];
+
+
+
+
+function buildPGNfilterTable()
+{
+
+var tableRowHTML;
+var tableCellHTML="";
+var tableCellindex=0;
+
+var tableRowHTML = '<tr>' +
+					'<td title="PGN00"><input type="checkbox" id="PGNFXX" name="PGNFILTER" value="PGNFXX" onclick="updatePGNfilters(XX);"><label id="PGNLXX">&nbsp;&nbsp;PGNLabel00</label></td>' +
+					'<td id=PGNXXCOUNT disabled></td>' +
+					'<td id=PGNXXSOURCE> </td>' +
+					'<td id=PGNXXRATE></td>' +
+					'<td title="PGN01"><input type="checkbox" id="PGNFYY" name="PGNFILTER" value="PGNFYY" onclick="updatePGNfilters(YY);"><label id="PGNLYY">&nbsp;&nbsp;PGNLabel01</label></td>' +		
+					'<td id=PGNYYCOUNT disabled></td>' +
+					'<td id=PGNYYSOURCE> </td>'+
+					'<td id=PGNYYRATE> </td>'+
+					'</tr>';
+
+var tableRowSourceExHTML ='<tr>' +
+							'<td style="width: 200px" ><label for="PGNSDAA">Disable all PGNs from Source</label></td>' +
+							'<td id=PGNAASOURCEDISABLE> </td>' +
+							'<td id=PGNBBSOURCEDISABLE> </td>' +
+							'<td > &nbsp;</td>' +
+							'<td style="width: 200px" ><label for="PGNSDCC">Disable all PGNs from Source</td>' +	
+							'<td id=PGNCCSOURCEDISABLE> </td>' +
+							'<td id=PGNDDSOURCEDISABLE> </td>' +
+							'<td > &nbsp;</td>' +
+							'</tr>';
+
+							
+var tableRowCaption1 = 	'<tr  span=6> <td> &nbsp;</td></tr>' +
+						'<tr class="auto-style4" > <td colspan="6" style="text-align: center;"> <b>Select CAN Bus source address to exclude from received PGNs </b></td></tr>';
+
+
+var tableRowCaption2 = 	'<tr class="auto-style4" span=6> <td> &nbsp;</td></tr>'+
+						'<tr >'+ 
+						'<td colspan="3" style="text-align: center;"> <b><input type="button" style="margin-right: 10px; text-align:left; width: 180px; height: 30px;"  id="RefreshPage"  name="RefreshPage" value="Refresh PGN counts"  onclick="refreshPage()" /></b></td>' +
+						'<td colspan="2" style="text-align: center;"> <b><input type="button" style="margin-right: 10px; text-align:left; width: 180px; height: 30px;"  id="CancelPGNupdates"  name="CancelUpdates" value="Cancel Updates"  onclick="cancelPGNupdates()" /></b></td>'+
+						'<td colspan="3" style="text-align: center;"> <b><input type="button" style="margin-right: 10px; text-align:left; width: 160px; height: 30px;"  id="enable all PGNs"  name="enable all" value="Enable All PGNs"  onclick="enableAllPGNs()" /></b></td>'+
+						'</tr>';
+						
+						
+//const PGNfiltertable = document.getElementById("PGNFiltersTable");
+const tbody = document.querySelector('#PGNFiltersTable tbody');
+
+	for(trowindex=0; trowindex<32; trowindex++)
+	{
+
+		
+		
+		var newRow = tableRowHTML.replaceAll('XX',tableCellindex);
+		newRow = newRow.replaceAll('PGNLabel00',PGNfiltersHTML[tableCellindex][1]);
+		newRow = newRow.replaceAll('PGN00',PGNfiltersHTML[tableCellindex][0]);
+				
+		tableCellindex++;
+		newRow = newRow.replaceAll('YY',tableCellindex);
+		newRow = newRow.replaceAll('PGNLabel01',PGNfiltersHTML[tableCellindex][1]);
+		newRow = newRow.replaceAll('PGN01',PGNfiltersHTML[tableCellindex][0]);		
+		tableCellindex++;
+		
+		//tableCellHTML = tableCellHTML + newRow;
+		tbody.insertAdjacentHTML('beforeend', newRow);
+
+	}
+	
+
+
+	tbody.insertAdjacentHTML('beforeend', tableRowCaption1);
+
+	//tbody.insertAdjacentHTML('beforeend', tableCellHTML);
+	tableCellindex=0;
+	
+	for(trowindex=0; trowindex<4; trowindex++)
+	{
+
+		
+		
+		var newRow = tableRowSourceExHTML.replaceAll('AA',tableCellindex);		
+		tableCellindex++;
+		
+		newRow = newRow.replaceAll('BB',tableCellindex);
+		tableCellindex++;
+
+		newRow = newRow.replaceAll('CC',tableCellindex);
+		tableCellindex++;
+		
+		newRow = newRow.replaceAll('DD',tableCellindex);
+		tableCellindex++;
+		
+		
+		//tableCellHTML = tableCellHTML + newRow;
+		tbody.insertAdjacentHTML('beforeend', newRow);
+
+	}
+	
+	
+	tbody.insertAdjacentHTML('beforeend', tableRowCaption2);
+}
+
+		
+function StartUpMyScript()
+{
+    var x
+    var i;
+    var tempXMLdata;
+    var XMLFile;
+    var DialIndex=0;
+    var CanvasIndex=0;
+	var adcchannel;
+	
+
+
+	  
+	  
+	  
+	  // AccountDataFolder = GetCookie(CookiePrefix + 'Account');
+    // Initialize Device ID droup down list
+    // InitializeDeviceOptionList();
+
+    myuserid = "0";
+    {% if session['userid'] %}
+    myuserid = "{{session['userid']}}";
+    {% else %}
+    myuserid = "0";
+    {% endif %}
+
+
+		
+
+
+	
+	
+	      // Initialize the User ID from the Session variable
+	{% if session['aws_username'] %}
+		gAWSUsername = "{{session['aws_username']}}";
+	{% endif %}
+	
+	
+	{% if session['aws_domain'] %}
+		gAWSDomain = "{{session['aws_domain']}}";
+	{% endif %}
+		
+	{% if session['aws_clientid'] %}
+		gAWSClientID = "{{session['aws_clientid']}}";
+	{% endif %}
+		
+
+    {% if session['aws_userid'] %}
+		gAWSuserid = "{{session['aws_userid']}}";
+		gDeviceID = "{{session['aws_userid']}}";
+    {% endif %}
+	
+
+	
+    {% if session['username'] %}
+		gUserEmail = "{{session['username']}}";
+    {% endif %}
+	
+	
+	{% if session['userid'] %}
+		gUserID = "{{session['userid']}}";
+    {% endif %}
+	
+	
+    {% if session['aws_email'] %}
+		gUserEmail = "{{session['aws_email']}}";
+    {% endif %}
+	
+	{% if session['aws_phone'] %}
+		gAWSPhone = "{{session['aws_phone']}}";
+    {% endif %}
+	
+	{% if session['aws_account_type'] %}
+		gAWSAccountType = "{{session['aws_account_type']}}";
+    {% endif %}
+	
+	
+	
+	{% if session['aws_email_verified'] %}
+		gAWSEmailVerified = "{{session['aws_email_verified']}}";
+    {% endif %}
+
+    {% if session['aws_phone_verified'] %}
+		gAWSPhoneVerified = "{{session['aws_phone_verified']}}";
+    {% endif %}
+	
+   
+
+      if (myuserid == null)
+      {
+         myuserid = "0";
+      }
+      else
+      {
+          //getDeviceList(gUserEmail);
+          //getDeviceParamList(myuserid);
+      }
+	
+	
+	buildPGNfilterTable();
+	
+	
+       var config = {
+    apiKey: "AIzaSyD2HTSEWcIiUr9vn4YnG7_dQx2F19tMapQ",
+    authDomain: "helmsmart-ios-pcdin.firebaseapp.com",
+    databaseURL: "https://helmsmart-ios-pcdin.firebaseio.com",
+    storageBucket: "helmsmart-ios-pcdin.appspot.com",
+    messagingSenderId: "824876491410"
+  };
+   
+  
+  
+  firebase.initializeApp(config);
+  
+	if(gAWSuserid != "")
+	{
+	
+		InitalizeFirebase(gAWSuserid);
+	}
+
+
+    ParameterInit = true;
+    //   InitalizePageDials();
+	InitializePGNNumberOptionList(64);
+	
+	if(gAWSuserid != "")
+	{
+	
+		updatePGNFilterList(gAWSuserid)
+	}
+
+}
+
+function checkUserAccountPermissions(AWSuserid, AWSAccountType)
+{
+	const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+	
+	if( AWSuserid == "")
+	{
+		var alertText = "Invalid account login\n";
+		alertText = alertText + "Please logout and and login with your device ID";
+		
+		alert(alertText);
+		return false;
+		
+	}
+	
+	
+	if( AWSuserid == "000000000000")
+	{
+		var alertText = "Guest account can not modify data\n";
+		alertText = alertText + "Please logout and and login with your device ID";
+		
+		alert(alertText);
+		return false;
+		
+	}
+	
+	if( emailPattern.test(AWSuserid))
+	{
+		var alertText = "You must be logged in with a device ID to modify data\n";
+		alertText = alertText + "Please logout and and login with your device ID";
+		
+		alert(alertText);
+		return false;
+		
+	}
+	
+
+	if(AWSAccountType == "sub user")
+	{
+		alert("Invalid: a sub user account can not modify a primary account")
+		return false;
+	}
+
+	if(AWSAccountType == "guest")
+	{
+		alert("Invalid: a guest account can not modify a primary account")
+		return false;
+	}
+
+	return true;
+ 
+ 
+}  
+
+function getConfigVars()
+{
+
+//newAJAXCommand('wificonfig.xml?mode=2', initializewifivars, false)
+
+
+}
+// Parses the xmlResponse from status.xml and updates the status box
+function initializewifivars(xmlData) {
+
+
+var myN2Kdata;
+	var PGNID
+	var  PGNEnableValue= 0;
+	var  PGNEnableValueHB = 0;
+	var  PGNEnableValueLB = 0;
+	var  PGNHTMLtag;
+	var  PGNSelectIndex;
+
+	// Check if a timeout occurred
+	if(xmlData)
+	{
+		var myHTTPPostMenu = parseInt(getXMLValue(xmlData, 'HTTPPostMenu' ));
+		var myUartInterval = parseInt(getXMLValue(xmlData, 'UartInterval' ));
+		
+		var myHpptPostInterval = parseInt(getXMLValue(xmlData, 'HpptPostInterval' ));
+		
+		if(myHTTPPostMenu > 0)
+		{
+			if(myHpptPostInterval > 240)
+			{
+				var myHpptPostIntervalSec = (myHpptPostInterval - 240) * 10;
+			}
+			else
+			{
+				var myHpptPostIntervalSec = (myHpptPostInterval ) * 60;
+			}
+			
+			document.getElementById("StatusBar").textContent = "Unfiltered PGN Count values are based on HTTP POST Interval = " + myHpptPostIntervalSec + " secounds";
+			document.getElementById("StatusBar").style.textAlign = "left";
+			
+		}
+		else
+		{
+		
+			document.getElementById("StatusBar").textContent = "Unfiltered PGN Count values are based on CAN Bus sample Interval = " + myUartInterval*0.5 + " secounds";
+			document.getElementById("StatusBar").style.textAlign = "left";
+		
+		}
+		
+
+	
+		
+	
+	
+		PGNEnableValueHB = parseInt(getXMLValue(xmlData, 'CANFILTERHB'))  >>> 0;;
+		PGNEnableValueLB = parseInt(getXMLValue(xmlData, 'CANFILTERLB'))  >>> 0;;
+		//var myXMLdata = getXMLValue(xmlData, 'DeviceID');
+		for(i=0; i< 32; i++)
+		{
+			PGNID = "PGNF" + i.toString();
+			
+			if((PGNEnableValueLB & 0x01) == 0x01)
+				document.getElementById(PGNID).checked = true;
+			else
+				document.getElementById(PGNID).checked = false;
+			
+			PGNEnableValueLB = PGNEnableValueLB >> 1;
+		}
+		
+		for(i=32; i< 64; i++)
+		{
+			PGNID = "PGNF" + i.toString();
+			
+			if((PGNEnableValueHB & 0x01) == 0x01)
+				document.getElementById(PGNID).checked = true;
+			else
+				document.getElementById(PGNID).checked = false;
+			
+			PGNEnableValueHB = PGNEnableValueHB >> 1;
+		}
+		
+		PGNEnableValueHB = parseInt(getXMLValue(xmlData, 'CANFILTERHB'))  >>> 0;;
+		
+		
+		myXMLdata = getXMLValue(xmlData, 'PGNRATE' );
+		
+		var PGNRates = myXMLdata.split(",")
+		
+		for(i=0; i< 64; i++)
+		{
+			PGNHTMLtag = 'PGNRate'+i.toString();
+			
+			
+			document.getElementById(PGNHTMLtag).selectedIndex = parseInt(PGNRates[i], 16);
+		 
+		}
+		
+		myXMLdata = getXMLValue(xmlData, 'PGNSOURCE_ENABLE' );
+		
+		var PGNSource = myXMLdata.split(",")
+		
+		for(i=0; i< 64; i++)
+		{
+			PGNHTMLtag = 'PGNSource'+i.toString();
+			
+			document.getElementById(PGNHTMLtag).selectedIndex = parseInt(PGNSource[i], 16);
+		 
+		}
+		
+		myXMLdata = getXMLValue(xmlData, 'PGNSOURCE_DISABLE' );
+		
+		var PGNSource = myXMLdata.split(",")
+		
+		for(i=0; i< 16; i++)
+		{
+			PGNHTMLtag = 'PGNSourceDisable'+i.toString();
+			
+			document.getElementById(PGNHTMLtag).selectedIndex = parseInt(PGNSource[i], 16);
+		 
+		}
+		
+		
+		myXMLdata = getXMLValue(xmlData, 'PGN_COUNT' );
+		
+		//var PGNCount = myXMLdata.split("[")
+		
+		const matches = [...myXMLdata.matchAll(/\[(.*?)\]/g)];
+		
+		const results = matches.map(match => match[1]);
+
+		//var PGNCount = results.split(",")
+		
+		
+		for(i=0; i< 64; i++)
+		{
+			
+			var PGNHTMLtag =  "PGN" + i.toString() + "COUNTVALUE" 
+			
+			var PGNCounts = results[i].split(",");
+			
+			//document.getElementById(PGNHTMLtag).selectedIndex = parseInt(PGNSource[i], 16);
+			
+			//document.getElementById(PGNHTMLtag).textContent = document.getElementById(PGNHTMLtag).textContent + " " + parseInt(PGNCounts);
+			
+			//document.getElementById(PGNHTMLtag).value =  parseInt(PGNCounts[0]);
+			if(parseInt(PGNCounts[1], 16) == 0)
+			{
+				document.getElementById(PGNHTMLtag).value =  parseInt(PGNCounts[0], 16);
+			}
+			else
+			{
+				
+				document.getElementById(PGNHTMLtag).value =  parseInt(PGNCounts[0], 16) + "/" + parseInt(PGNCounts[1], 16);
+			
+			}
+			
+			//document.getElementById(PGNHTMLtag).style.fontSize = "12px";
+			
+		}
+		
+		
+	}
+	
+
+
+
+}
+
+function InitalizeFirebase(gDeviceKey)
+{
+
+	
+	if(rootRef != null)
+		rootRef.off();
+
+
+    //FireBaseURL = "https://seasmart.firebaseio.com/events/" + AccountDataFolder + "/Alert/";
+	//FireBaseURL = "https://seasmart.firebaseio.com/events/" + gDeviceKey + "/Insert/";
+	 // FireBaseURL = "events/"  + gDeviceKey + "/Insert/"; 	
+	 FireBaseURL = "DEVICE/"  + gDeviceKey;
+	  
+    // alert(FireBaseURL);
+  //  fbdevice = new Firebase(FireBaseURL);
+  //  fbdevice.on('child_added', function(snapshot) {
+  //  ShowFirebaseData(snapshot.val());
+  //  });
+	
+	
+	rootRef = firebase.database().ref(FireBaseURL);
+	
+	
+    rootRef.on('value', function(snapshot) {
+    ShowFirebaseData(snapshot.val());
+    });
+	
+
+}
+
+
+
+
+function ShowFirebaseData(mydata)
+{
+
+
+ try{
+   //var myvalues = mydata.pushsmart;
+   //var myvalues = mydata.JSON;
+   var myvalues = mydata.PCDIN;
+   
+    if(myvalues != null)
+    {
+
+
+		UpdatePGNValues( myvalues)
+          
+  
+   }
+   }
+   catch(err)
+   {}
+   
+   
+}
+function handleUpdatePGNFilterList(deviceid)
+{
+
+	$.unblockUI();
+
+/*
+    $.blockUI({ 
+		 message: '<h1>waiting for update from device ...</h1>', 
+		 timeout: gBlockUITimeoutLong, // Unblocks automatically after 5 seconds (2000ms)
+		 css: {             
+		 border: 'none',             
+		 padding: '15px',             
+		 backgroundColor: '#000', 
+			
+		 '-webkit-border-radius': '10px',             
+		 '-moz-border-radius': '10px',             
+		 opacity: .5,             
+		 color: '#fff'         
+		 } }); 
+	*/	
+
+	
+	for(i=0; i< 64; i++)
+	{
+		dlsbcell = document.getElementById('dlsb' + i );
+		dlsbcell.style.backgroundColor = "#D1D3D8"; // Accepts hex, RGB, HSL, or color names
+	}
+		 
+	document.getElementById('StatusBarText' ).textContent = "waiting for update from device..."
+
+}
+function updatePGNFilterList(deviceid)
+{
+
+    $.blockUI({ 
+		 message: '<h1>Getting PGN Filters...</h1>', 
+		 timeout: gBlockUITimeout, // Unblocks automatically after 5 seconds (2000ms)
+		 css: {             
+		 border: 'none',             
+		 padding: '15px',             
+		 backgroundColor: '#000', 
+			
+		 '-webkit-border-radius': '10px',             
+		 '-moz-border-radius': '10px',             
+		 opacity: .5,             
+		 color: '#fff'         
+		 } }); 
+
+
+
+
+	 var devicedataurl = "https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid=" + deviceid + "&pgn=255";
+	 
+	 
+	 
+      
+   return $.ajax({
+					   //async: false,
+					   cache: false,
+					   url: devicedataurl,
+					   dataType: "json",
+					   timeout: 30000,
+					   statusCode: {    
+					   	404: function() {      alert( "page not found" );    }, 
+					   	200: function() {      } 
+					   	 },
+					   success: function(response) {
+					   		handleUpdatePGNFilterList(response)
+					   },
+					   complete: function() {  
+		                      // unblock when remote call returns 
+		                      // document.getElementById("SearchStatus").innerHTML = "Search Complete";
+		                    //   ShowGraphSmartChart(gindex);
+		                	//$.unblockUI();   
+		            	}, 
+		            	error: function(request,status,errorThrown) {  
+		                          document.getElementById("SearchStatus").innerHTML = "Search Error";
+		               		$.unblockUI();   
+		            	} 
+		 		  });
+
+
+}	 
+
+
+
+function UpdatePGNValues( mydata)
+{
+
+var myPCDINdata = mydata.split("\r\n");
+var myPCDINvalues;
+var myPGN;
+var myPGNpayload;
+var myPGNIndex;
+var myPGNIndex;
+var myPGNSource;
+var myPGNRate;
+var PGNHTMLtag;
+var myPGNCount;
+var PFindex;
+var dlsbcell;
+
+
+
+	for(index=0; index < (myPCDINdata.length); index++) //
+	{  
+		
+		myPCDINvalues = myPCDINdata[index].split(",");
+		if(myPCDINvalues[0] == "$PCDIN")
+		{
+			myPGN = myPCDINvalues[1];
+			if(myPGN == "00FF09") // check for custom PGNFilter pgn
+			{
+			
+				
+				myPGNpayload = myPCDINvalues[4];
+				
+				myHexStr = myPGNpayload.substr(0,4);
+				if(myHexStr == '99E1') // check for custom CDI PGN0COUNT
+				{
+				
+					$.unblockUI();
+							
+					myHexStr = "0x" + myPGNpayload.substr(4,2);
+					myPGNIndex = parseInt(myHexStr);
+					
+					if(myPGNIndex < 64)
+					{
+						
+						myHexStr = "0x" + myPGNpayload.substr(6,2);
+						myPGNState = parseInt(myHexStr);
+						
+						PGNID = "PGNF" + myPGNIndex.toString();
+				
+						if((myPGNState & 0x01) == 0x01)
+							document.getElementById(PGNID).checked = true;
+						else
+							document.getElementById(PGNID).checked = false;
+
+						myHexStr = "0x" + myPGNpayload.substr(8,2);
+						myPGNSource = parseInt(myHexStr);
+						
+						PGNHTMLtag = 'PGNSource'+ myPGNIndex.toString();
+						document.getElementById(PGNHTMLtag).selectedIndex = parseInt(myPGNSource);
+						
+						
+						myHexStr = "0x" + myPGNpayload.substr(10,2);
+						myPGNRate = parseInt(myHexStr);
+						
+						PGNHTMLtag = 'PGNRate'+ myPGNIndex.toString();
+						document.getElementById(PGNHTMLtag).selectedIndex = parseInt(myPGNRate);
+						
+						myHexStr = "0x" + myPGNpayload.substr(12,2);
+						myPGNSource = parseInt(myHexStr);
+						
+						PFindex = myPGNIndex & 0x0F;
+						
+						PGNHTMLtag = 'PGNSourceDisable' + PFindex.toString();
+						document.getElementById(PGNHTMLtag).selectedIndex = parseInt(myPGNSource);
+						
+						
+						myHexStr = "0x" + myPGNpayload.substr(16,2) + myPGNpayload.substr(14,2);
+						myPGNCount = parseInt(myHexStr);
+						
+						PGNHTMLtag =  "PGN" + myPGNIndex.toString() + "COUNTVALUE" 
+						document.getElementById(PGNHTMLtag).value =  parseInt(myPGNCount);
+						
+						
+				
+						dlsbcell = document.getElementById('dlsb' + myPGNIndex );
+						dlsbcell.style.backgroundColor = "#7DA9F9"; // Accepts hex, RGB, HSL, or color names
+						
+						if(myPGNIndex < 63)
+							document.getElementById('StatusBarText' ).textContent = "getting updates from device...";
+						else if(myPGNIndex == 63)
+							document.getElementById('StatusBarText' ).textContent = "PGN filter updates completed";
+					
+					}
+					
+				
+				}
+					
+				
+			}
+		}
+		
+	}
+
+
+}
+
+function setPGNRate(PGNIndex){
+
+	//var PGNNumberSelectID = 'PGNRate' + PGNIndex;
+	
+	//var selectedIndex = document.getElementById(PGNNumberSelectID).selectedIndex
+	
+	var PGNID = PGNIndex;
+	var  PGNEnableValue= 0;
+
+
+
+		
+		if(document.getElementById("PGNF" + PGNID).checked == true)
+		{
+			PGNEnableValue = 1;
+		}
+			
+	
+	var PGNSource = document.getElementById('PGNSource'+ PGNID).selectedIndex
+	
+	var PGNRate = document.getElementById('PGNRate'+ PGNID).selectedIndex
+
+	
+	$.blockUI({ 
+     message: '<h1>updating PGN Filter list...</h1>',
+	timeout: gBlockUITimeout, // Unblocks automatically after 5 seconds (2000ms)
+    css: {
+    border: 'none',
+    padding: '15px',
+    backgroundColor: '#000',
+
+    '-webkit-border-radius': '10px',
+    '-moz-border-radius': '10px',
+    opacity: .5,
+    color: '#fff'
+    } });
+	
+	//newAJAXCommand('command.cgi?PGNEnableValueHB='+PGNEnableValueHB+'&PGNEnableValueLB='+PGNEnableValueLB);
+	//devicedataurl = "https://www.helmsmart-cloud.com/getuser?gettype=sgg4prefnames&userid=" + userid + "&deviceid=" + deviceid;
+	devicedataurl = "https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid="+ gAWSuserid + "&pgn="+ PGNID +"&state="+ PGNEnableValue +"&source="+ PGNSource +"&rate="+ PGNRate +"&exindex=255&exsource=255"
+	
+   return $.ajax({
+					   //async: false,
+					   cache: false,
+					   url: devicedataurl,
+					   dataType: "json",
+					   timeout: 30000,
+					   statusCode: {    
+					   	404: function() {      alert( "page not found" );    }, 
+					   	200: function() {      } 
+					   	 },
+					   success: function(response) {
+					   		handleupdatePGNfilters(response)
+					   },
+					   complete: function() {  
+		                      // unblock when remote call returns 
+		                      // document.getElementById("SearchStatus").innerHTML = "Search Complete";
+		                    //   ShowGraphSmartChart(gindex);
+		                	//$.unblockUI();   
+		            	}, 
+		            	error: function(request,status,errorThrown) {  
+		                          //document.getElementById("SearchStatus").innerHTML = "Search Error";
+		               		$.unblockUI();   
+		            	} 
+		 		  });
+	
+	
+
+}
+
+function setPGNSourceEnable(PGNIndex){
+
+	//var PGNNumberSelectID = 'PGNSource' + PGNIndex;
+	//var selectedIndex = document.getElementById(PGNNumberSelectID).selectedIndex;
+	
+	var PGNID = PGNIndex;
+	var  PGNEnableValue= 0;
+
+
+
+		
+		if(document.getElementById("PGNF" + PGNID).checked == true)
+		{
+			PGNEnableValue = 1;
+		}
+			
+	
+	var PGNSource = document.getElementById('PGNSource'+ PGNID).selectedIndex
+	
+	var PGNRate = document.getElementById('PGNRate'+ PGNID).selectedIndex
+
+	
+	$.blockUI({ 
+     message: '<h1>updating PGN Filter list...</h1>',
+	 timeout: gBlockUITimeout, // Unblocks automatically after 5 seconds (2000ms)
+    css: {
+    border: 'none',
+    padding: '15px',
+    backgroundColor: '#000',
+
+    '-webkit-border-radius': '10px',
+    '-moz-border-radius': '10px',
+    opacity: .5,
+    color: '#fff'
+    } });
+	
+	//newAJAXCommand('command.cgi?PGNEnableValueHB='+PGNEnableValueHB+'&PGNEnableValueLB='+PGNEnableValueLB);
+	//devicedataurl = "https://www.helmsmart-cloud.com/getuser?gettype=sgg4prefnames&userid=" + userid + "&deviceid=" + deviceid;
+	devicedataurl = "https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid="+ gAWSuserid + "&pgn="+ PGNID +"&state="+ PGNEnableValue +"&source="+ PGNSource +"&rate="+ PGNRate +"&exindex=255&exsource=255"
+	
+   return $.ajax({
+					   //async: false,
+					   cache: false,
+					   url: devicedataurl,
+					   dataType: "json",
+					   timeout: 30000,
+					   statusCode: {    
+					   	404: function() {      alert( "page not found" );    }, 
+					   	200: function() {      } 
+					   	 },
+					   success: function(response) {
+					   		handleupdatePGNfilters(response)
+					   },
+					   complete: function() {  
+		                      // unblock when remote call returns 
+		                      // document.getElementById("SearchStatus").innerHTML = "Search Complete";
+		                    //   ShowGraphSmartChart(gindex);
+		                	//$.unblockUI();   
+		            	}, 
+		            	error: function(request,status,errorThrown) {  
+		                          //document.getElementById("SearchStatus").innerHTML = "Search Error";
+		               		$.unblockUI();   
+		            	} 
+		 		  });
+	
+		
+		
+		
+}
+
+function setPGNSourceDisable(PGNIndex){
+
+	var PGNNumberSelectID = 'PGNSourceDisable' + PGNIndex;
+	
+	var PGNSource = document.getElementById(PGNNumberSelectID).selectedIndex ;
+	
+	
+	$.blockUI({ 
+     message: '<h1>updating PGN Filter list...</h1>',
+	  timeout: 5000, // Unblocks automatically after 5 seconds (2000ms)
+    css: {
+    border: 'none',
+    padding: '15px',
+    backgroundColor: '#000',
+
+    '-webkit-border-radius': '10px',
+    '-moz-border-radius': '10px',
+    opacity: .5,
+    color: '#fff'
+    } });
+	
+	var PGNSourceIndex = parseInt(PGNIndex);
+	PGNSourceIndex = PGNSourceIndex + 128;
+	//newAJAXCommand('command.cgi?PGNEnableValueHB='+PGNEnableValueHB+'&PGNEnableValueLB='+PGNEnableValueLB);
+	//devicedataurl = "https://www.helmsmart-cloud.com/getuser?gettype=sgg4prefnames&userid=" + userid + "&deviceid=" + deviceid;
+	devicedataurl = "https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid="+ gAWSuserid + "&pgn="+ PGNSourceIndex +"&state=255&source="+ PGNSource ;
+	
+   return $.ajax({
+					   //async: false,
+					   cache: false,
+					   url: devicedataurl,
+					   dataType: "json",
+					   timeout: 30000,
+					   statusCode: {    
+					   	404: function() {      alert( "page not found" );    }, 
+					   	200: function() {      } 
+					   	 },
+					   success: function(response) {
+					   		handleupdatePGNfilters(response)
+					   },
+					   complete: function() {  
+		                      // unblock when remote call returns 
+		                      // document.getElementById("SearchStatus").innerHTML = "Search Complete";
+		                    //   ShowGraphSmartChart(gindex);
+		                	//$.unblockUI();   
+		            	}, 
+		            	error: function(request,status,errorThrown) {  
+		                          //document.getElementById("SearchStatus").innerHTML = "Search Error";
+		               		$.unblockUI();   
+		            	} 
+		 		  });
+	
+		
+		
+	
+
+}
+
+
+
+function setPGNfilters()
+{
+
+	if(document.getElementById("PGNF63").checked == true)
+	{
+		for(i=0; i< 63; i++)
+		{
+			PGNID = "PGNF" + i.toString();
+			document.getElementById(PGNID).checked = true;
+			//document.getElementById("PGNF00").checked = true;
+		}
+
+	}else
+	{
+	
+	for(i=0; i< 63; i++)
+		{
+			PGNID = "PGNF" + i.toString();
+			document.getElementById(PGNID).checked = false;
+			//document.getElementById("PGNF00").checked = true;
+		}
+	
+	
+	}
+	
+	updatePGNfilters();
+	
+	
+
+}
+
+function handleupdatePGNfilters(response)
+{
+
+ 	$.unblockUI();
+	
+	
+	    $.blockUI({ 
+		 message: '<h1>waiting for update from device ...</h1>', 
+		timeout: gBlockUITimeout, // Unblocks automatically after 5 seconds (2000ms)		 
+		 css: {             
+		 border: 'none',             
+		 padding: '15px',             
+		 backgroundColor: '#000', 
+			
+		 '-webkit-border-radius': '10px',             
+		 '-moz-border-radius': '10px',             
+		 opacity: .5,             
+		 color: '#fff'         
+		 } }); 
+	/*	 
+		 
+		 for(i=0; i< 64; i++)
+	{
+		dlsbcell = document.getElementById('dlsb' + i );
+		dlsbcell.style.backgroundColor = "#D1D3D8"; // Accepts hex, RGB, HSL, or color names
+	}
+		 
+	document.getElementById('StatusBarText' ).textContent = "waiting for update from device..."
+
+	*/	 
+
+}
+
+
+function updatePGNfilters(pgnindex)
+{
+	var PGNID
+	var  PGNEnableValue= 0;
+
+	PGNID = pgnindex;
+
+		
+		if(document.getElementById("PGNF" + PGNID).checked == true)
+		{
+			PGNEnableValue = 1;
+		}
+			
+	
+	var PGNSource = document.getElementById('PGNSource'+ PGNID).selectedIndex
+	
+	var PGNRate = document.getElementById('PGNRate'+ PGNID).selectedIndex
+	
+	if(pgnindex == 63)
+	{
+		for(i=0; i< 63; i++)
+		{
+			if(PGNEnableValue == 1)
+				document.getElementById("PGNF" + i).checked = true;
+			else
+				document.getElementById("PGNF" + i).checked = false;
+		
+		}
+	
+	
+	}
+
+	
+	$.blockUI({ 
+     message: '<h1>updating PGN Filter list...</h1>',
+	 timeout: gBlockUITimeout, // Unblocks automatically after 5 seconds (2000ms)
+    css: {
+    border: 'none',
+    padding: '15px',
+    backgroundColor: '#000',
+
+    '-webkit-border-radius': '10px',
+    '-moz-border-radius': '10px',
+    opacity: .5,
+    color: '#fff'
+    } });
+	
+	//newAJAXCommand('command.cgi?PGNEnableValueHB='+PGNEnableValueHB+'&PGNEnableValueLB='+PGNEnableValueLB);
+	//devicedataurl = "https://www.helmsmart-cloud.com/getuser?gettype=sgg4prefnames&userid=" + userid + "&deviceid=" + deviceid;
+	devicedataurl = "https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid="+ gAWSuserid + "&pgn="+ PGNID +"&state="+ PGNEnableValue +"&source="+ PGNSource +"&rate="+ PGNRate +"&exindex=255&exsource=255"
+	
+   return $.ajax({
+					   //async: false,
+					   cache: false,
+					   url: devicedataurl,
+					   dataType: "json",
+					   timeout: 30000,
+					   statusCode: {    
+					   	404: function() {      alert( "page not found" );    }, 
+					   	200: function() {      } 
+					   	 },
+					   success: function(response) {
+					   		handleupdatePGNfilters(response)
+					   },
+					   complete: function() {  
+		                      // unblock when remote call returns 
+		                      // document.getElementById("SearchStatus").innerHTML = "Search Complete";
+		                    //   ShowGraphSmartChart(gindex);
+		                	//$.unblockUI();   
+		            	}, 
+		            	error: function(request,status,errorThrown) {  
+		                          //document.getElementById("SearchStatus").innerHTML = "Search Error";
+		               		$.unblockUI();   
+		            	} 
+		 		  });
+	
+	
+
+}
+
+function cancelPGNupdates()
+{
+
+for(i=0; i< 64; i++)
+	{
+		dlsbcell = document.getElementById('dlsb' + i );
+		dlsbcell.style.backgroundColor = "#D1D3D8"; // Accepts hex, RGB, HSL, or color names
+	}
+		 
+	document.getElementById('StatusBarText' ).textContent = "Device PGN filter status bar - Select filters to get updates from device"
+
+
+}
+
+
+function handleRefreshPage(response)
+{
+
+ 	$.unblockUI();
+	
+	/*
+	    $.blockUI({ 
+		 message: '<h1>waiting for update from device ...</h1>', 
+		timeout: gBlockUITimeoutLong, // Unblocks automatically after 5 seconds (2000ms)		 
+		 css: {             
+		 border: 'none',             
+		 padding: '15px',             
+		 backgroundColor: '#000', 
+			
+		 '-webkit-border-radius': '10px',             
+		 '-moz-border-radius': '10px',             
+		 opacity: .5,             
+		 color: '#fff'         
+		 } }); 
+
+	*/
+
+	for(i=0; i< 64; i++)
+	{
+		dlsbcell = document.getElementById('dlsb' + i );
+		dlsbcell.style.backgroundColor = "#D1D3D8"; // Accepts hex, RGB, HSL, or color names
+	}
+		 
+	document.getElementById('StatusBarText' ).textContent = "waiting for update from device..."
+	
+		 
+}
+
+
+function refreshPage()
+{
+// Force the browser to grab a completely new version by changing the query string
+//window.location.href = window.location.pathname + window.location.search + (window.location.search ? '&' : '?') + 't=' + Date.now();
+
+//window.location.href = window.location.pathname;
+
+	$.blockUI({ 
+     message: '<h1>updating PGN Filter list...</h1>',
+	 timeout: gBlockUITimeout, // Unblocks automatically after 5 seconds (2000ms)
+    css: {
+    border: 'none',
+    padding: '15px',
+    backgroundColor: '#000',
+
+    '-webkit-border-radius': '10px',
+    '-moz-border-radius': '10px',
+    opacity: .5,
+    color: '#fff'
+    } });
+	
+	//newAJAXCommand('command.cgi?PGNEnableValueHB='+PGNEnableValueHB+'&PGNEnableValueLB='+PGNEnableValueLB);
+	//devicedataurl = "https://www.helmsmart-cloud.com/getuser?gettype=sgg4prefnames&userid=" + userid + "&deviceid=" + deviceid;
+	devicedataurl = "https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid="+ gAWSuserid + "&pgn="+ 255 +"&state="+ 255 +"&source="+ 255 +"&rate="+ 255 +"&exindex=255&exsource=255"
+	
+   return $.ajax({
+					   //async: false,
+					   cache: false,
+					   url: devicedataurl,
+					   dataType: "json",
+					   timeout: 30000,
+					   statusCode: {    
+					   	404: function() {      alert( "page not found" );    }, 
+					   	200: function() {      } 
+					   	 },
+					   success: function(response) {
+					   		handleRefreshPage(response)
+					   },
+					   complete: function() {  
+		                      // unblock when remote call returns 
+		                      // document.getElementById("SearchStatus").innerHTML = "Search Complete";
+		                    //   ShowGraphSmartChart(gindex);
+		                	//$.unblockUI();   
+		            	}, 
+		            	error: function(request,status,errorThrown) {  
+		                          //document.getElementById("SearchStatus").innerHTML = "Search Error";
+		               		$.unblockUI();   
+		            	} 
+		 		  });
+				  
+				  
+				  
+
+}
+function handleEnableAllPGNs(response)
+{
+
+	 	$.unblockUI();
+	/*
+	    $.blockUI({ 
+		 message: '<h1>waiting for update from device ...</h1>', 
+		timeout: gBlockUITimeoutLong, // Unblocks automatically after 5 seconds (2000ms)		 
+		 css: {             
+		 border: 'none',             
+		 padding: '15px',             
+		 backgroundColor: '#000', 
+			
+		 '-webkit-border-radius': '10px',             
+		 '-moz-border-radius': '10px',             
+		 opacity: .5,             
+		 color: '#fff'         
+		 } }); 
+	*/
+}
+
+
+function enableAllPGNs()
+{
+
+	$.blockUI({ 
+     message: '<h1>updating PGN Filter list...</h1>',
+	 timeout: gBlockUITimeout, // Unblocks automatically after 5 seconds (2000ms)
+    css: {
+    border: 'none',
+    padding: '15px',
+    backgroundColor: '#000',
+
+    '-webkit-border-radius': '10px',
+    '-moz-border-radius': '10px',
+    opacity: .5,
+    color: '#fff'
+    } });
+	
+	
+	
+	for(myPGNIndex=0;  myPGNIndex < 64; myPGNIndex ++)
+	{
+			
+		PGNID = "PGNF" + myPGNIndex.toString();
+	
+		document.getElementById(PGNID).checked = true;
+			
+		PGNHTMLtag = 'PGNSource'+ myPGNIndex.toString();
+		document.getElementById(PGNHTMLtag).selectedIndex = 255;
+			
+		PGNHTMLtag = 'PGNRate'+ myPGNIndex.toString();
+		document.getElementById(PGNHTMLtag).selectedIndex = 1;
+			
+		PFindex = myPGNIndex & 0x0F;
+			
+		PGNHTMLtag = 'PGNSourceDisable' + PFindex.toString();
+		document.getElementById(PGNHTMLtag).selectedIndex = 255;
+			
+			
+		PGNHTMLtag =  "PGN" + myPGNIndex.toString() + "COUNTVALUE" 
+		document.getElementById(PGNHTMLtag).value = 0;
+		
+	}
+	
+	
+	
+	
+	
+	//newAJAXCommand('command.cgi?PGNEnableValueHB='+PGNEnableValueHB+'&PGNEnableValueLB='+PGNEnableValueLB);
+	//devicedataurl = "https://www.helmsmart-cloud.com/getuser?gettype=sgg4prefnames&userid=" + userid + "&deviceid=" + deviceid;
+	devicedataurl = "https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid="+ gAWSuserid + "&pgn=64&state=1";
+	
+   return $.ajax({
+					   //async: false,
+					   cache: false,
+					   url: devicedataurl,
+					   dataType: "json",
+					   timeout: 30000,
+					   statusCode: {    
+					   	404: function() {      alert( "page not found" );    }, 
+					   	200: function() {      } 
+					   	 },
+					   success: function(response) {
+					   		handleEnableAllPGNs(response)
+					   },
+					   complete: function() {  
+		                      // unblock when remote call returns 
+		                      // document.getElementById("SearchStatus").innerHTML = "Search Complete";
+		                    //   ShowGraphSmartChart(gindex);
+		                	//$.unblockUI();   
+		            	}, 
+		            	error: function(request,status,errorThrown) {  
+		                          //document.getElementById("SearchStatus").innerHTML = "Search Error";
+		               		$.unblockUI();   
+		            	} 
+		 		  });
+				  
+				  
+				  
+}
+
+
+function InitializePGNNumberOptionList(numOfZones)
+{
+
+
+	//var PGNFilterEnable = new Array(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,);
+	//var PGNFilterRate = new Array(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,);
+	//var PGNFilterSource = new Array(255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,);
+	//var PGNFilterExcludeSource = new Array(255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255);
+
+
+	//	document.getElementById("StatusBar").textContent = "HTTP POST Interval = 20 secounds";
+	var tablerow="";
+	
+	for(rowindex=0; rowindex < 64; rowindex++)
+	{
+				var tablerow = tablerow +  '<td style="width: 12px" id=dlsb'  + rowindex + ' class="auto-style7">&nbsp;</td>';	
+	
+	}
+	
+	document.getElementById('dlsbrow').innerHTML =tablerow;
+	
+	
+	for(rowindex=0; rowindex < 64; rowindex++)
+	{
+
+		var selectDDid = "PGN" + rowindex + "COUNT" ;
+				var tablerow = '<input type="text" style="width: 40px;" id=PGN' + rowindex +'COUNTVALUE value= ""  disabled/>';
+			
+			document.getElementById(selectDDid).innerHTML =tablerow;
+	
+	}
+
+
+	//var PGNFilterEnable = new Array(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,);
+	for(i=0; i< 63; i++)
+	{
+			if(PGNFilterEnable[i] == 1)
+				document.getElementById("PGNF" + i).checked = true;
+			else
+				document.getElementById("PGNF" + i).checked = false;
+		
+	}
+
+
+	var PGNSourceOptions = "";
+
+	for(optionIndex=0; optionIndex < 255; optionIndex++)
+	{
+		
+		PGNSourceOptions = PGNSourceOptions  + '<option value="' + optionIndex + '">' + optionIndex + '</option>';
+	}
+	
+	PGNSourceOptions = PGNSourceOptions  + '<option value="' + optionIndex + '">' + "ALL" + '</option>';
+
+var tdSourceContent = '<select id="PGNSourceXX" name="PGNSourceXX"   style="width: 55px; height: 25px;"   class="custom-dropdown" onchange="setPGNSourceEnable(XX)";> ';
+		tdSourceContent = tdSourceContent + PGNSourceOptions + ' </select> ';
+
+	for(rowindex=0; rowindex < 64; rowindex++)
+	{
+		var selectid = "PGNSource" + rowindex  ;
+		var selectDDid = "PGN" + rowindex + "SOURCE" ;
+				var tablerow = tdSourceContent.replaceAll('XX',rowindex);
+			
+			document.getElementById(selectDDid).innerHTML =tablerow;
+			
+			//var PGNFilterSource = new Array(255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,);
+
+			document.getElementById(selectid).selectedIndex = PGNFilterSource[rowindex];
+	
+	}
+	
+	
+
+	
+	
+	var PGNRateOptions = "";
+
+	for(optionIndex=0; optionIndex < 255; optionIndex++)
+	{
+		
+		PGNRateOptions = PGNRateOptions  + '<option value="' + optionIndex + '">' + optionIndex + '</option>';
+	}
+
+	PGNRateOptions = PGNRateOptions  + '<option value="' + optionIndex + '">' + "ALL" + '</option>';
+	
+	
+var tdRateContent = '<select id="PGNRateXX" name="PGNRateXX"   style="width: 55px; height: 25px;"    class="custom-dropdown" onchange="setPGNRate(XX)";> ';
+		tdRateContent = tdRateContent + PGNRateOptions + ' </select> ';
+
+	for(rowindex=0; rowindex < 64; rowindex++)
+	{
+
+			var selectid = "PGNRate" + rowindex  ;
+			var selectDDid = "PGN" + rowindex + "RATE" ;
+			
+			var tablerow = tdRateContent.replaceAll('XX',rowindex);
+			
+			document.getElementById(selectDDid).innerHTML =tablerow;
+			//var PGNFilterRate = new Array(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,);
+
+			document.getElementById(selectid).selectedIndex = PGNFilterRate[rowindex];
+	}
+	
+	
+		var PGNRateOptions = "";
+
+	for(optionIndex=0; optionIndex < 255; optionIndex++)
+	{
+		
+		PGNRateOptions = PGNRateOptions  + '<option value="' + optionIndex + '">' + optionIndex + '</option>';
+	}
+
+	PGNRateOptions = PGNRateOptions  + '<option value="' + optionIndex + '">' + "---" + '</option>';
+	
+	
+var tdRateContent = '<select id="PGNSourceDisableXX" name="PGNSourceDisableXX"   style="width: 55px; height: 25px;"    class="custom-dropdown" onchange="setPGNSourceDisable(XX)";> ';
+		tdRateContent = tdRateContent + PGNRateOptions + ' </select> ';
+
+	for(rowindex=0; rowindex < 16; rowindex++)
+	{
+
+	
+	
+		var selectid = "PGNSourceDisable" + rowindex.toString();  
+	
+		var selectDDid = "PGN" + rowindex + "SOURCEDISABLE" ;
+				var tablerow = tdRateContent.replaceAll('XX',rowindex);
+			
+			document.getElementById(selectDDid).innerHTML =tablerow;
+			
+			//var PGNFilterExcludeSource = new Array(255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255);
+
+			document.getElementById(selectid).selectedIndex = PGNFilterExcludeSource[rowindex];
+			
+	
+	}
+	
+
+}
+
+function UpdateLogAlert()
+{
+
+	//if (checkUserAccountPermissions(gAWSuserid, gAWSAccountType) == false) return;
+
+	if(gprefkey == 0)
+	{
+		AddNewPref();
+	}
+	else
+	{
+		ModifyPref();
+	}
+}
+
+function AddNewPref()
+{
+	// Guests do not get to make changes
+	if (checkUserAccountPermissions(gAWSuserid, gAWSAccountType) == false) return;
+ 
+ 
+        $.blockUI({ 
+     message: '<h1>Adding Preferences...</h1>',    
+     css: {             
+     border: 'none',             
+     padding: '15px',             
+     backgroundColor: '#000', 
+        
+     '-webkit-border-radius': '10px',             
+     '-moz-border-radius': '10px',             
+     opacity: .5,             
+     color: '#fff'         
+     } }); 
+
+	var devicedataurl;
+	var optionmenuindex;
+	var nextConfigOption=0;
+	     
+    var optionmenuindex=0;
+ 
+    var prefName = "SeaSmart PGNFilter Prefs";
+
+ //var PGNFilterEnable = new Array(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,);
+	//var PGNFilterRate = new Array(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,);
+	//var PGNFilterSource = new Array(255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,);
+	//var PGNFilterExcludeSource = new Array(255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255);
+
+	var pgn_filters_enable_xml = "<DeviceID>" + gDeviceID + "<DeviceID>";
+	
+	
+	
+	pgn_filters_enable_xml = pgn_filters_enable_xml + "<CANFILTERLB>";
+	
+	var PGNfilterLB = 0;
+	
+	for(i=0; i<32; i++)
+	{
+	
+		PGNID = "PGNF" + i.toString();
+
+		if(document.getElementById(PGNID).checked == true)
+			PGNfilterLB |= (1 << i);
+        else
+			PGNfilterLB  &= ~(1 << i);
+			
+	}
+	
+	//const unsigned64 = BigInt.asUintN(64, PGNfilterLB);
+	pgn_filters_enable_xml =  pgn_filters_enable_xml + (PGNfilterLB >>> 0).toString();
+	
+	pgn_filters_enable_xml =  pgn_filters_enable_xml  + "</CANFILTERLB>";
+	
+	pgn_filters_enable_xml =  pgn_filters_enable_xml  + "<CANFILTERHB>";
+	
+	var PGNfilterHB = 0;
+	
+	for(i=32; i<64; i++)
+	{
+		PGNID = "PGNF" + i.toString();
+
+		if(document.getElementById(PGNID).checked == true)
+            PGNfilterHB |= (1 << i-32);
+        else
+            PGNfilterHB &= ~(1 << i-32);
+			
+	}
+	pgn_filters_enable_xml =  pgn_filters_enable_xml + (PGNfilterHB >>> 0).toString();
+	
+	pgn_filters_enable_xml =  pgn_filters_enable_xml  + "</CANFILTERHB>";
+	
+	
+	
+	var pgn_filters_rate_xml = "<PGNRATE>";
+	
+	for(i=0; i<64; i++)
+	{
+		PGNHTMLtag = 'PGNRate'+ i.toString();
+		pgn_filters_rate_xml =  pgn_filters_rate_xml + document.getElementById(PGNHTMLtag).selectedIndex.toString(16) + ",";
+			
+	}
+	pgn_filters_rate_xml =  pgn_filters_rate_xml + "</PGNRATE>";
+	
+	
+	var pgn_filters_source_xml = "<PGNSOURCE_ENABLE>";
+	
+	for(i=0; i<64; i++)
+	{
+		PGNHTMLtag = 'PGNSource'+ i.toString();
+		pgn_filters_source_xml =  pgn_filters_source_xml + document.getElementById(PGNHTMLtag).selectedIndex.toString(16) + ",";
+			
+	}
+	pgn_filters_source_xml =  pgn_filters_source_xml + "</PGNSOURCE_ENABLE>";
+	
+	var pgn_filters_globals_xml = "<PGNSOURCE_DISABLE>";
+	
+	for(i=0; i<16; i++)
+	{
+		PGNHTMLtag = 'PGNSourceDisable' + i.toString();
+		pgn_filters_globals_xml =  pgn_filters_globals_xml + document.getElementById(PGNHTMLtag).selectedIndex.toString(16) + ",";
+			
+	}
+	
+	pgn_filters_globals_xml =  pgn_filters_globals_xml + "</PGNSOURCE_DISABLE>";
+	
+	
+ 
+  //devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=add&userid=" + gUserID + "&pagetype=6&prefkey=" +  nextConfigOption + "&options="
+
+  //devicedataurl =  devicedataurl  + "'" + prefName + "'";
+  
+ devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=update_pgnFilter_pref&userid=" + gUserID + "&deviceid=" +  gDeviceID + "&prefkey=" +  gprefkey + "&prefname=" +  prefName; 
+ devicedataurl = devicedataurl + "&pgn_filters_enable_xml=" + pgn_filters_enable_xml; 
+ devicedataurl = devicedataurl + "&pgn_filters_rate_xml=" + pgn_filters_rate_xml; 
+ devicedataurl = devicedataurl + "&pgn_filters_source_xml=" + pgn_filters_source_xml; 
+ devicedataurl = devicedataurl + "&pgn_filters_globals_xml=" + pgn_filters_globals_xml; 
+ 
+
+    
+   return $.ajax({
+					   //async: false,
+					   cache: false,
+					   url: devicedataurl,
+					   dataType: "json",
+					   timeout: 10000,
+					   statusCode: {    
+					   	404: function() {      alert( "page not found" );    }, 
+					   	200: function() {      } 
+					   	 },
+					   success: function(response) {
+					   		//handleAddNewPref(response)
+							$.unblockUI()
+					   },
+					   complete: function() {  
+		                      // unblock when remote call returns 
+		                      // document.getElementById("SearchStatus").innerHTML = "Search Complete";
+		                    //   ShowGraphSmartChart(gindex);
+		                	//$.unblockUI();   
+		            	}, 
+		            	error: function(request,status,errorThrown) {  
+		                      //    document.getElementById("SearchStatus").innerHTML = "Pref Update Error";
+		                          
+		               		$.unblockUI();   
+		            	} 
+		 		  });
+
+
+
+
+
+}
+
+function ModifyPref()
+{
+	// Guests do not get to make changes
+	if (checkUserAccountPermissions(gAWSuserid, gAWSAccountType) == false) return;
+
+        $.blockUI({ 
+     message: '<h1>Adding Preferences...</h1>',
+      css: {
+      border: 'none',
+      padding: '15px',
+      backgroundColor: '#000',
+
+      '-webkit-border-radius': '10px',
+      '-moz-border-radius': '10px',
+      opacity: .5,
+      color: '#fff'
+      } });
+
+      var devicedataurl;
+      var optionmenuindex=0;
+     // var prefkey;
+      var prefName = "SeaSmart Dimmer Prefs";
+
+	//DialText[0] = document.getElementById("Dimmer0Name").value;
+	//DialText[1] = document.getElementById("Dimmer1Name").value;
+	//DialText[2] = document.getElementById("Dimmer2Name").value;
+	//DialText[3] = document.getElementById("Dimmer3Name").value;
+	//DialText[4] = document.getElementById("Dimmer4Name").value;
+	
+     // optionmenuindex = document.getElementById("XMLFilesSelect").selectedIndex;
+     // prefkey = parseInt(document.getElementById("XMLFilesSelect").options[optionmenuindex].value);
+     // prefName = document.getElementById("XMLFilesSelect").options[optionmenuindex].text;
+	
+
+      devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=update&userid=" + gUserID + "&prefkey=" +  gprefkey + "&options="
+
+      devicedataurl =  devicedataurl  + optionmenuindex;
+      devicedataurl =  devicedataurl + ",'" + prefName + "'";
+      devicedataurl =  devicedataurl + "," + PageLayout;
+      devicedataurl =  devicedataurl + "," + DialStart ;
+      devicedataurl =  devicedataurl + ",'" + PageBackGroundColor.replace("#", "") + "'";
+      devicedataurl =  devicedataurl + ",'" + PageForeGroundColor.replace("#", "") + "'";
+      devicedataurl =  devicedataurl + "," + ClockLCDColor ;
+      devicedataurl =  devicedataurl + "," + SystemClockPGNID ;
+      devicedataurl =  devicedataurl + "," + UpdateInterval ;
+      devicedataurl =  devicedataurl + "," + DialTimeout ;
+      devicedataurl =  devicedataurl + ",'" + DialType + "'";
+      devicedataurl =  devicedataurl + ",'" + DialPGNInstance + "'";
+      devicedataurl =  devicedataurl + ",'" + DialPGNNumber + "'";
+      devicedataurl =  devicedataurl + ",'" + DialPGNParameter + "'";
+      devicedataurl =  devicedataurl + ",'" + DialUnits + "'";
+      devicedataurl =  devicedataurl + ",'" + DialMin + "'";
+      devicedataurl =  devicedataurl + ",'" + DialMax + "'";
+      devicedataurl =  devicedataurl + ",'" + DialAlarm + "'";
+      devicedataurl =  devicedataurl + ",'" + DialAlarmState + "'";
+      devicedataurl =  devicedataurl + ",'" + DialText + "'";
+      devicedataurl =  devicedataurl + ",'" + DialFrameType + "'";
+      devicedataurl =  devicedataurl + ",'" + DialBackground + "'";
+      devicedataurl =  devicedataurl + ",'" + DialLCDColor + "'";
+      devicedataurl =  devicedataurl + ",'" + DialPointerColor + "'";
+      devicedataurl =  devicedataurl + ",'" + DialPonterType + "'";
+      devicedataurl =  devicedataurl + ",0,0,0,0";
+
+      return $.ajax({
+      //async: false,
+      cache: false,
+      url: devicedataurl,
+      dataType: "json",
+      timeout: 10000,
+      statusCode: {
+      404: function() {      alert( "page not found" );    },
+      200: function() {      }
+      },
+      success: function(response) {
+      handleModifyPref(response)
+      },
+      complete: function() {
+      // unblock when remote call returns
+      // document.getElementById("SearchStatus").innerHTML = "Search Complete";
+      //   ShowGraphSmartChart(gindex);
+      //$.unblockUI();
+      },
+      error: function(request,status,errorThrown) {
+      //document.getElementById("SearchStatus").innerHTML = "Pref Update Error";
+
+      $.unblockUI();
+      }
+      });
+
+
+}
+
+function DeletePref()
+{
+      // Guests do not get to make changes
+      //if(gUserID == 0)
+	  
+	  if (checkUserAccountPermissions(gAWSuserid, gAWSAccountType) == false) return;
+	  
+	  
+     
+      $.blockUI({
+      message: '<h1>Adding Preferences...</h1>',    
+     css: {             
+     border: 'none',             
+     padding: '15px',             
+     backgroundColor: '#000', 
+        
+     '-webkit-border-radius': '10px',             
+     '-moz-border-radius': '10px',             
+     opacity: .5,             
+     color: '#fff'         
+     } }); 
+
+	var devicedataurl;
+	//var optionmenuindex;
+	//var prefkey;
+
+  // optionmenuindex = document.getElementById("XMLFilesSelect").selectedIndex;
+  // prefkey = parseInt(document.getElementById("XMLFilesSelect").options[optionmenuindex].value);
+
+   devicedataurl = "https://www.helmsmart-cloud.com/prefs?type=delete&userid=" + gUserID + "&prefkey=" +  gprefkey ;
+
+   return $.ajax({
+					   //async: false,
+					   cache: false,
+					   url: devicedataurl,
+					   dataType: "json",
+					   timeout: 10000,
+					   statusCode: {    
+					   	404: function() {      alert( "page not found" );    }, 
+					   	200: function() {      } 
+					   	 },
+					   success: function(response) {
+					   		handleDeletePref(response)
+					   },
+					   complete: function() {  
+		                      // unblock when remote call returns 
+		                      // document.getElementById("SearchStatus").innerHTML = "Search Complete";
+		                    //   ShowGraphSmartChart(gindex);
+		                	//$.unblockUI();   
+		            	}, 
+		            	error: function(request,status,errorThrown) {  
+		                      //    document.getElementById("SearchStatus").innerHTML = "Pref Delete Error";
+		                          
+		               		$.unblockUI();   
+		            	} 
+		 		  });
+
+
+}	   
+  
+  
+</script>
+ 
+</body>
+</html>

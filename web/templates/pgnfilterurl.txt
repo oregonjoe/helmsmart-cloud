@@ -32,3 +32,26 @@ https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid=0CDC7E871670&pgn=128&st
 https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid=0CDC7E871670&pgn=16&state=0&source=255&rate=6
 
 https://www.helmsmart-cloud.com/setpgnfilterapi?deviceid=0CDC7E871670&pgn=255
+
+
+update user_devices SET useremail = 'jp@suntiq.ai' where deviceid = '0CDC7E871B48';
+update user_devices SET useremail = 'jp@suntiq.ai' where deviceid = '0CDC7E871B38';
+
+
+https://www.helmsmart-cloud.com/addnewdevice?deviceid=0CDC7E871B48&useremail=jp@suntiq.ai&devicename=SeaSmart3G4G-1B48
+
+{
+  "deviceapikey": "0864b051eabc7771b99ae7005393afa2",
+  "message": "Added user deviceid",
+  "userstatus": "deviceapikey new deviceapikey added"
+}
+
+
+https://www.helmsmart-cloud.com/addnewdevice?deviceid=0CDC7E871B38&useremail=jp@suntiq.ai&devicename=SeaSmart3G4G-1B38
+{
+  "deviceapikey": "a0f15677f37ebfa6fc8c7841c73e839c",
+  "message": "user deviceidapikey already exists",
+  "userstatus": "user deviceid 0CDC7E871B38 already exists"
+}
+
+
