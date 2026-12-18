@@ -59,7 +59,7 @@ from influxdb.client import InfluxDBClientError
 
 from influxdb_client_3 import InfluxDBClient3, Point, WriteOptions
 from influxdb_client_3.exceptions import InfluxDBWriteException, InfluxDBPartialWriteException
-
+from influxdb_client_3.exceptions import InfluxDB3ClientQueryException
 
 #from flask_awscognito import AWSCognitoAuthentication
 
@@ -9973,8 +9973,8 @@ def inFluxDB3_environmental():
       #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
       log.info('inFluxDB3_environmental: AttributeError in InfluxDB  %s:  ' % str(e))     
 
-    except InfluxDBWriteException as e:
-      log.info('inFluxDB3_environmental: InfluxDBWriteException Error in InfluxDB  %s:  ' % str(e))
+    except InfluxDB3ClientQueryException  as e:
+      log.info('inFluxDB3_environmental: InfluxDB3ClientQueryException  Error in InfluxDB  %s:  ' % str(e))
 
 
             
