@@ -9769,9 +9769,9 @@ def inFluxDB3_environmental():
 
     deviceapikey = request.args.get('apikey','')
     serieskey = request.args.get('datakey','')
-    Interval = request.args.get('interval',"5min")
+    Interval = request.args.get('interval',"1 hours")
     Instance = request.args.get('instance','0')
-    resolution = request.args.get('resolution',"")
+    resolution = request.args.get('resolution',"5 minutes")
     env_type = request.args.get('type',"outside")
     mytimezone = request.args.get('timezone',"UTC")
     units= request.args.get('units',"US")
@@ -9882,6 +9882,7 @@ def inFluxDB3_environmental():
     if serieskeys.find("*") > 0:
         serieskeys = serieskeys.replace("*", ".*")
 
+    """
     if mode == "median":
         query = ('select  median(temperature) AS temperature, median(atmospheric_pressure) AS  atmospheric_pressure, median(humidity) AS humidity , median(altitude) AS altitude from {} '
                      'where {} AND time > {}s and time < {}s '
@@ -9915,7 +9916,12 @@ def inFluxDB3_environmental():
                 .format( measurement, serieskeys,
                         startepoch, endepoch,
                         resolution)
- 
+    """
+    query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, mean(temperature) AS temperature, mean(atmospheric_pressure) AS  atmospheric_pressure, mean(humidity) AS humidity, mean(altitude) AS altitude from {} '
+                   'where {} AND time >= now() - INTERVAL {} '
+                   'group by 1, hstime
+                   'order by 1 DESC) ') \
+              .format( resolution, measurement, serieskeys,  Interval)
 
     """
     if serieskeys.find("*") > 0:
