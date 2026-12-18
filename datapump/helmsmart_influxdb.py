@@ -15,8 +15,8 @@ import logging
 # Debug Output defines
 # Comment to enable/disable
 # ********************************************************************
-#debug_all = True
-debug_all = False
+debug_all = True
+#debug_all = False
 
 
 
@@ -32,8 +32,8 @@ debug_all = False
 #NOTSET
 #If you set the root logger level when configuring as logging.DEBUG, it will write all the logs with the levels above that.
 
-#logging.basicConfig(level=logging.DEBUG)
-logging.basicConfig(level=logging.ERROR)
+logging.basicConfig(level=logging.DEBUG)
+#logging.basicConfig(level=logging.ERROR)
 log = logging
 
 
