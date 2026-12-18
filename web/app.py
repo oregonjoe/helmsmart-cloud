@@ -9950,19 +9950,19 @@ def inFluxDB3_environmental():
         response= dbc.query(query)
         
     except TypeError as e:
-        log.info('inFluxDB3_environmental: Type Error in InfluxDB mydata append %s:  ', response)
+        log.info('inFluxDB3_environmental: Type Error in InfluxDB mydata append %s:  ', deviceid)
         log.info('inFluxDB3_environmental: Type Error in InfluxDB mydata append %s:  ' % str(e))
             
     except KeyError as e:
-        log.info('inFluxDB3_environmental: Key Error in InfluxDB mydata append %s:  ', response)
+        log.info('inFluxDB3_environmental: Key Error in InfluxDB mydata append %s:  ', deviceid)
         log.info('inFluxDB3_environmental: Key Error in InfluxDB mydata append %s:  ' % str(e))
 
     except NameError as e:
-        log.info('inFluxDB3_environmental: Name Error in InfluxDB mydata append %s:  ', response)
+        log.info('inFluxDB3_environmental: Name Error in InfluxDB mydata append %s:  ', deviceid)
         log.info('inFluxDB3_environmental: Name Error in InfluxDB mydata append %s:  ' % str(e))
             
     except IndexError as e:
-        log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
+        log.info('freeboard: Index error in InfluxDB mydata append %s:  ', deviceid)
         log.info('freeboard: Index Error in InfluxDB mydata append %s:  ' % str(e))  
 
     except ValueError as e:
@@ -9973,13 +9973,13 @@ def inFluxDB3_environmental():
       #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
       log.info('inFluxDB3_environmental: AttributeError in InfluxDB  %s:  ' % str(e))     
 
-    except InfluxDBClientError as e:
-      log.info('inFluxDB3_environmental: Exception Error in InfluxDB  %s:  ' % str(e))
+    except InfluxDBWriteException as e:
+      log.info('inFluxDB3_environmental: InfluxDBWriteException Error in InfluxDB  %s:  ' % str(e))
 
 
             
     except:
-        log.info('inFluxDB3_environmental: Error in InfluxDB mydata append %s:', response)
+        log.info('inFluxDB3_environmental: Error in InfluxDB mydata append %s:', deviceid)
         e = sys.exc_info()[0]
         log.info("freeboard: Error: %s" % e)
         pass
