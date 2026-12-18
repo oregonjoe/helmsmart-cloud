@@ -691,7 +691,7 @@ def insert_influxdb3_cloud(deviceid, mydataIDBC):
     #client.write_points(mydataIDBC, time_precision='ms')
     client.write(database=database, record=points) 
     #shim.write_multi(mydata)
-    if debug_all: log.info("Sync: write_points influxDB3-Cloud! %s", deviceid)
+    if debug_all: log.info("insert_influxdb3_cloud: write_points influxDB3-Cloud! %s", deviceid)
 
     
   #except influxdb.InfluxDBClientError as e:   
@@ -723,6 +723,7 @@ def insert_influxdb3_cloud(deviceid, mydataIDBC):
     if debug_all: log.error('insert_influxdb3_cloud: AttributeError in InfluxDB3-Cloud write %s:  ' % str(e))
     
   except:
+    e = sys.exc_info()[0]
     print(f"Message: {e}")
     print(f"Args: {e.args}")
 
