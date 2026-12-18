@@ -671,7 +671,7 @@ def insert_influxdb3_cloud(deviceid, mydataIDBC):
       except InfluxDBWriteException as e:
         if debug_all: log.error('insert_influxdb3_cloud: KEY InfluxDBServerError error in InfluxDB3-Cloud write %s:  ' % str(e))
         pass
-      
+       
       except:
         
         if debug_all: log.error('insert_influxdb3_cloud: KEY Error in InfluxDB3-Cloud create point %s:  ', key)
