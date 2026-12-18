@@ -9947,7 +9947,7 @@ def inFluxDB3_environmental():
     log.info("inFluxDB3_environmental data Query %s", query)
 
     try:
-        response= dbc.query(query)
+        response= dbc.query(query=query, language="sql")
         
     except TypeError as e:
         log.info('inFluxDB3_environmental: Type Error in InfluxDB mydata append %s:  ', deviceid)
