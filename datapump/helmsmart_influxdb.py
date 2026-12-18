@@ -42,7 +42,7 @@ from influxdb.client import InfluxDBClientError
 from influxdb.client import InfluxDBServerError
 
 
-from influxdb_client_3 import InfluxDBClient3,  Point, WriteOptions
+from influxdb_client_3 import InfluxDBClient3, InfluxDBWriteException, Point, WriteOptions
 
 def convert_influxdbcloud_json(mytime, value, key):
 
@@ -685,7 +685,7 @@ def insert_influxdb3_cloud(deviceid, mydataIDBC):
 
     
   #except influxdb.InfluxDBClientError as e:   
-  except InfluxDBClient3.InfluxDBError as e:
+  except InfluxDBClient3.InfluxDBWriteException as e:
 
     if debug_all: log.error('Sync: InfluxDBServerError error in InfluxDB3-Cloud write %s:  ' % str(e))
 
