@@ -103,7 +103,7 @@ logging.getLogger('urllib3').setLevel(logging.CRITICAL)
 #queue_url = 'https://sqs.us-east-1.amazonaws.com/291312677175/SeaSmart'
 queue_url= os.environ.get('SQS_POSTS_URL')
 
-queue_url= "https://sqs.us-west-2.amazonaws.com/291312677175/helmsmart-cloud"
+#queue_url= "https://sqs.us-west-2.amazonaws.com/291312677175/helmsmart-cloud"
 
 fbqueue_url = os.environ.get('SQS_FIREBASE_URL')
 
