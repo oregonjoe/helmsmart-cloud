@@ -620,6 +620,8 @@ def insert_influxdb3_cloud(deviceid, mydataIDBC):
 	
     client = InfluxDBClient3(host=IFDBCURL, token=IFDBCToken, org=IFDBCOrg)
 
+    if debug_all: log.info('insert_influxdb3_cloud: client initilized %s:  ', deviceid)
+
     points = []
     
     for key in mydataIDBC:
@@ -694,9 +696,7 @@ def insert_influxdb3_cloud(deviceid, mydataIDBC):
     
   #except influxdb.InfluxDBClientError as e:   
   except InfluxDBWriteException as e:
-
     if debug_all: log.error('insert_influxdb3_cloud: InfluxDBServerError error in InfluxDB3-Cloud write %s:  ' % str(e))
-
 
   except TypeError as e:
     if debug_all: log.error('insert_influxdb3_cloud: TypeError in InfluxDB3-Cloud write %s:  ', deviceid)
@@ -717,13 +717,16 @@ def insert_influxdb3_cloud(deviceid, mydataIDBC):
     if debug_all: log.error('insert_influxdb3_cloud: NameError in InfluxDB3-Cloud write %s:  ' % str(e))   
     
   except AttributeError as e:
-    if debug_all: log.error('Sync: AttributeError in InfluxDB3-Cloud write %s:  ', deviceid)
+    if debug_all: log.error('insert_influxdb3_cloud: AttributeError in InfluxDB3-Cloud write %s:  ', deviceid)
     #e = sys.exc_info()[0]
 
-    if debug_all: log.error('Sync: AttributeError in InfluxDB3-Cloud write %s:  ' % str(e))
+    if debug_all: log.error('insert_influxdb3_cloud: AttributeError in InfluxDB3-Cloud write %s:  ' % str(e))
     
   except:
-    if debug_all: log.error('Sync: Error in InfluxDB3-Cloud write %s:  ', deviceid)
+    print(f"Message: {e}")
+    print(f"Args: {e.args}")
+
+    if debug_all: log.error('insert_influxdb3_cloud: Base Error in InfluxDB3-Cloud write %s:  ', deviceid)
     e = sys.exc_info()[0]
     if debug_all: log.error("Error: %s" % e)
     
