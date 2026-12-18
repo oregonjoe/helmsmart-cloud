@@ -664,20 +664,27 @@ def insert_influxdb3_cloud(deviceid, mydataIDBC):
       # if debug_all: log.error('Sync: InfluxDBServerError error in InfluxDB3-Cloud write %s:  ' % str(e))
 
       except AttributeError as e:
-        if debug_all: log.error('Sync: AttributeError in InfluxDB3-Cloud points %s:  ', key)
-        if debug_all: log.error("Sync: AttributeError in InfluxDB3-Cloud points: %s" % e)
+        if debug_all: log.error('insert_influxdb3_cloud: KEY AttributeError in InfluxDB3-Cloud points %s:  ', key)
+        if debug_all: log.error("insert_influxdb3_cloud: KEY AttributeError in InfluxDB3-Cloud points: %s" % e)
+        pass
+
+      except InfluxDBWriteException as e:
+        if debug_all: log.error('insert_influxdb3_cloud: KEY InfluxDBServerError error in InfluxDB3-Cloud write %s:  ' % str(e))
         pass
       
       except:
         
-        if debug_all: log.error('Sync: Error in InfluxDB3-Cloud create point %s:  ', key)
+        if debug_all: log.error('insert_influxdb3_cloud: KEY Error in InfluxDB3-Cloud create point %s:  ', key)
         e = sys.exc_info()[0]
         if debug_all: log.error("Error: %s" % e)
+        print(f"Message: {e}")
+        print(f"Args: {e.args}")
+        traceback.print_exc()
 
         pass
         
 
-    if debug_all: log.info('insert_influxdb_cloud: convert_influxdbcloud_json points %s:  ', len(points))
+    if debug_all: log.info('insert_influxdb3_cloud: convert_influxdbcloud_json points %s:  ', len(points))
     
     #client.write_points(mydataIDBC, time_precision='ms')
     client.write(database=database, record=points) 
@@ -688,26 +695,26 @@ def insert_influxdb3_cloud(deviceid, mydataIDBC):
   #except influxdb.InfluxDBClientError as e:   
   except InfluxDBWriteException as e:
 
-    if debug_all: log.error('Sync: InfluxDBServerError error in InfluxDB3-Cloud write %s:  ' % str(e))
+    if debug_all: log.error('insert_influxdb3_cloud: InfluxDBServerError error in InfluxDB3-Cloud write %s:  ' % str(e))
 
 
   except TypeError as e:
-    if debug_all: log.error('Sync: TypeError in InfluxDB3-Cloud write %s:  ', deviceid)
+    if debug_all: log.error('insert_influxdb3_cloud: TypeError in InfluxDB3-Cloud write %s:  ', deviceid)
     #e = sys.exc_info()[0]
 
-    if debug_all: log.error('Sync: TypeError in InfluxDB3-Cloud write %s:  ' % str(e))
+    if debug_all: log.error('insert_influxdb3_cloud: TypeError in InfluxDB3-Cloud write %s:  ' % str(e))
     
   except KeyError as e:
-    if debug_all: log.error('Sync: KeyError in InfluxDB3-Cloud write %s:  ', deviceid)
+    if debug_all: log.error('insert_influxdb3_cloud: KeyError in InfluxDB3-Cloud write %s:  ', deviceid)
     #e = sys.exc_info()[0]
 
-    if debug_all: log.error('Sync: KeyError in InfluxDB3-Cloud write %s:  ' % str(e))
+    if debug_all: log.error('insert_influxdb3_cloud: KeyError in InfluxDB3-Cloud write %s:  ' % str(e))
 
   except NameError as e:
-    if debug_all: log.error('Sync: NameError in InfluxDB3-Cloud write %s:  ', deviceid)
+    if debug_all: log.error('insert_influxdb3_cloud: NameError in InfluxDB3-Cloud write %s:  ', deviceid)
     #e = sys.exc_info()[0]
 
-    if debug_all: log.error('Sync: NameError in InfluxDB3-Cloud write %s:  ' % str(e))   
+    if debug_all: log.error('insert_influxdb3_cloud: NameError in InfluxDB3-Cloud write %s:  ' % str(e))   
     
   except AttributeError as e:
     if debug_all: log.error('Sync: AttributeError in InfluxDB3-Cloud write %s:  ', deviceid)
