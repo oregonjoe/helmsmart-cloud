@@ -9778,6 +9778,13 @@ def inFluxDB3_environmental():
     mode  = request.args.get('mode',"median")
     
     starttime = request.args.get('start','0')
+
+
+    IFDBCToken = os.environ.get('InfluxDBCloudToken')
+    IFDBCOrg = os.environ.get('InfluxDBCloudOrg')
+    IFDBCBucket = os.environ.get('InfluxDBCloudBucket')
+    IFDBCURL = os.environ.get('InfluxDBCloudURL')
+    
     
     response = None
     
@@ -9860,11 +9867,10 @@ def inFluxDB3_environmental():
     log.info("inFluxDB3_environmental Query InfluxDB-Cloud:%s", serieskeys)
     log.info("inFluxDB3_environmental Create InfluxDB %s", IFDBCBucket)
 
+    
 
-    IFDBCToken = os.environ.get('InfluxDBCloudToken')
-    IFDBCOrg = os.environ.get('InfluxDBCloudOrg')
-    IFDBCBucket = os.environ.get('InfluxDBCloudBucket')
-    IFDBCURL = os.environ.get('InfluxDBCloudURL')
+
+
 	
     #dbc = InfluxDBCloud(host, port, username, password, database,  ssl=True)	
     dbc = InfluxDBClient3(host=IFDBCURL, token=IFDBCToken, database=IFDBCBucket, org=IFDBCOrg)
