@@ -42,7 +42,7 @@ from influxdb.client import InfluxDBClientError
 from influxdb.client import InfluxDBServerError
 
 
-from influxdb_client_3 import InfluxDBClient3, InfluxDBError, Point, WriteOptions
+from influxdb_client_3 import InfluxDBClient3,  Point, WriteOptions
 
 def convert_influxdbcloud_json(mytime, value, key):
 
