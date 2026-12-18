@@ -9919,7 +9919,7 @@ def inFluxDB3_environmental():
     """
     query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, mean(temperature) AS temperature, mean(atmospheric_pressure) AS  atmospheric_pressure, mean(humidity) AS humidity, mean(altitude) AS altitude from {} '
                    'where {} AND time >= now() - INTERVAL {} '
-                   'group by 1, hstime
+                   'group by 1, hstime '
                    'order by 1 DESC) ') \
               .format( resolution, measurement, serieskeys,  Interval)
 
