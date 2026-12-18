@@ -618,7 +618,7 @@ def insert_influxdb3_cloud(deviceid, mydataIDBC):
     database=os.environ.get('IFDBDatabase')	
 	
 	
-    client = InfluxDBClient3(host=IFDBCURL, token=IFDBCToken, org=IFDBCOrg)
+    client = InfluxDBClient3(host=IFDBCURL, token=IFDBCToken, database=IFDBCBucket, org=IFDBCOrg)
 
     if debug_all: log.info('insert_influxdb3_cloud: client initilized %s:  ', deviceid)
 
@@ -679,9 +679,9 @@ def insert_influxdb3_cloud(deviceid, mydataIDBC):
         if debug_all: log.error('insert_influxdb3_cloud: KEY Error in InfluxDB3-Cloud create point %s:  ', key)
         e = sys.exc_info()[0]
         if debug_all: log.error("Error: %s" % e)
-        print(f"Message: {e}")
-        print(f"Args: {e.args}")
-        traceback.print_exc()
+        #print(f"Message: {e}")
+        #print(f"Args: {e.args}")
+        #traceback.print_exc()
 
         pass
         
@@ -724,8 +724,8 @@ def insert_influxdb3_cloud(deviceid, mydataIDBC):
     
   except:
     e = sys.exc_info()[0]
-    print(f"Message: {e}")
-    print(f"Args: {e.args}")
+    #print(f"Message: {e}")
+    #print(f"Args: {e.args}")
 
     if debug_all: log.error('insert_influxdb3_cloud: Base Error in InfluxDB3-Cloud write %s:  ', deviceid)
     e = sys.exc_info()[0]
