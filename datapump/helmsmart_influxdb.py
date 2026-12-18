@@ -686,7 +686,7 @@ def insert_influxdb3_cloud(deviceid, mydataIDBC):
 
     
   #except influxdb.InfluxDBClientError as e:   
-  except InfluxDBClient3.InfluxDBWriteException as e:
+  except InfluxDBWriteException as e:
 
     if debug_all: log.error('Sync: InfluxDBServerError error in InfluxDB3-Cloud write %s:  ' % str(e))
 
