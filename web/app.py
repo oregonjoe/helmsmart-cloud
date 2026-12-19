@@ -10023,6 +10023,16 @@ def inFluxDB3_environmental():
       points = response.select(['hstime', 'temperature', 'atmospheric_pressure', 'humidity'])
       log.info('inFluxDB3_environmental:  InfluxDB-Cloud points %s:', points)
 
+      rows_as_dicts = response.to_pylist()
+      log.info('inFluxDB3_environmental:  InfluxDB-Cloud rows_as_dicts %s:', rows_as_dicts)
+      
+      cols_as_dict = response.to_pydict()
+      log.info('inFluxDB3_environmental:  InfluxDB-Cloud cols_as_dict %s:', cols_as_dict)
+
+      temperature = table['temperature'][0].as_py()
+      log.info('inFluxDB3_environmental:  InfluxDB-Cloud temperature[0] %s:', temperature)
+
+      
       ts_points = response.select(['hstime'])
       log.info('inFluxDB3_environmental:  InfluxDB-Cloud ts_points %s:', ts_points)
 
@@ -10141,12 +10151,12 @@ def inFluxDB3_environmental():
       log.info('inFluxDB3_environmental: AttributeError in freeboard_environmental %s:  ' % str(e))
       
     except TypeError as e:
-      log.info('inFluxDB3_environmental:  TypeError in freeboard_environmental point %s:  ', point)
+      log.info('inFluxDB3_environmental:  TypeError in freeboard_environmental point %s:  ', response)
       #e = sys.exc_info()[0]
       log.info('inFluxDB3_environmental: TypeError in freeboard_environmental %s:  ' % str(e))
       
     except ValueError as e:
-      log.info('inFluxDB3_environmental: ValueError in freeboard_environmental point %s:  ', point)
+      log.info('inFluxDB3_environmental: ValueError in freeboard_environmental point %s:  ', response)
       #e = sys.exc_info()[0]
 
       log.info('inFluxDB3_environmental: ValueError in freeboard_environmental point%s:  ' % str(e))            
@@ -10157,12 +10167,12 @@ def inFluxDB3_environmental():
       log.info('inFluxDB3_environmental: NameError in freeboard_environmental %s:  ' % str(e))           
 
     except IndexError as e:
-      log.info('inFluxDB3_environmental: IndexError in freeboard_environmental point %s:  ', point)
+      log.info('inFluxDB3_environmental: IndexError in freeboard_environmental point %s:  ', response)
       #e = sys.exc_info()[0]
       log.info('inFluxDB3_environmental: IndexError in freeboard_environmental %s:  ' % str(e))
 
     except OverflowError as e:
-      log.info('inFluxDB3_environmental: OverflowError in freeboard_environmental point %s:  ', point)
+      log.info('inFluxDB3_environmental: OverflowError in freeboard_environmental point %s:  ', response)
       #e = sys.exc_info()[0]
       log.info('inFluxDB3_environmental: OverflowError in freeboard_environmental %s:  ' % str(e))
 
@@ -10177,7 +10187,7 @@ def inFluxDB3_environmental():
     #    print('OnePlatformException: {0}'.format(ex))
        
     except:
-        log.info('inFluxDB3_environmental: Error in geting freeboard_environmental response %s:  ', strvalue)
+        log.info('inFluxDB3_environmental: Error in geting freeboard_environmental response %s:  ', response)
         e = sys.exc_info()[0]
         log.info('inFluxDB3_environmental: Error in geting freeboard_environmental ststs %s:  ' % e)
         #return jsonify(update=False, status='missing' )
