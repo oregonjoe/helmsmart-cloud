@@ -990,6 +990,10 @@ function InitalizeFirebase(gDeviceKey)
 	if(rootRef != null)
 		rootRef.off();
 
+		
+	
+		// Guests do not get to make changes
+	if (checkUserAccountPermissions(gAWSuserid, gAWSAccountType) == false) return;
 
     //FireBaseURL = "https://seasmart.firebaseio.com/events/" + AccountDataFolder + "/Alert/";
 	//FireBaseURL = "https://seasmart.firebaseio.com/events/" + gDeviceKey + "/Insert/";
