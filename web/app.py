@@ -10017,9 +10017,9 @@ def inFluxDB3_environmental():
 
 
       
-      points = list(response.get_points())
-
-      #log.info('freeboard:  InfluxDB-Cloud points%s:', points)
+      #points = list(response.get_points())
+      points = response.select(['hstime', 'temperature', 'atmospheric_pressure', 'humidity'])
+      log.info('freeboard:  InfluxDB-Cloud points%s:', points)
 
       for point in points:
         #log.info('freeboard:  InfluxDB-Cloud point%s:', point)
