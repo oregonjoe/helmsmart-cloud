@@ -10020,21 +10020,26 @@ def inFluxDB3_environmental():
 
       
       #points = list(response.get_points())
-      points = response.select(['hstime', 'temperature', 'atmospheric_pressure', 'humidity'])
-      log.info('inFluxDB3_environmental:  InfluxDB-Cloud points %s:', points)
+      #points = response.select(['hstime', 'temperature', 'atmospheric_pressure', 'humidity'])
+      #log.info('inFluxDB3_environmental:  InfluxDB-Cloud points %s:', points)
 
       rows_as_dicts = response.to_pylist()
       log.info('inFluxDB3_environmental:  InfluxDB-Cloud rows_as_dicts %s:', rows_as_dicts)
 
       for row in rows_as_dicts:
         log.info('inFluxDB3_environmental:  InfluxDB-Cloud row %s:', row)
+
+        mydatetimestr = = row['hstime']
+        mydatetime = datetime.datetime.fromisoformat(mydatetimestr)
+        log.info('inFluxDB3_environmental:: mydatetime %s:  ' % mydatetime)
         
         temperature = row['temperature']     
         log.info('inFluxDB3_environmental:  InfluxDB-Cloud temperature %s:', temperature)
 
         temperature = row.get('temperature', "---")        
         log.info('inFluxDB3_environmental:  InfluxDB-Cloud temperature %s:', temperature)
-      
+
+      """      
       cols_as_dict = response.to_pydict()
       log.info('inFluxDB3_environmental:  InfluxDB-Cloud cols_as_dict %s:', cols_as_dict)
 
@@ -10053,8 +10058,9 @@ def inFluxDB3_environmental():
 
       humidity_points = response.select(['humidity'])
       log.info('inFluxDB3_environmental:  InfluxDB-Cloud humidity_points %s:', humidity_points)
-
-      for ts_point in ts_points:
+      """
+      
+      for row in rows_as_dicts:
         log.info('inFluxDB3_environmental:  InfluxDB-Cloud point %s:', ts_points)
         
         value1 = '---'
@@ -10063,8 +10069,8 @@ def inFluxDB3_environmental():
         value4 = '---'
         value5 = '---'
       
-        if ts_point is not None:
-            mydatetimestr = ts_point
+        if row is not None:
+            mydatetimestr = row['hstime']
             log.info('inFluxDB3_environmental:: mydatetimestr %s:  ' % mydatetimestr)
             
             # convert string to datetime opject
