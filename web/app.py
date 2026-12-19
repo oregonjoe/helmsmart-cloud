@@ -9999,7 +9999,7 @@ def inFluxDB3_environmental():
         #return '{0}({1})'.format(callback, {'update':'False', 'status':'missing' })
         return '{0}({1})'.format(callback, {'date_time':myjsondate, 'status':'missing', 'update':'False','temperature':list(reversed(temperature)), 'atmospheric_pressure':list(reversed(atmospheric_pressure)), 'humidity':list(reversed(humidity))})     
 
-    log.info('inFluxDB3_environmental:  InfluxDB-Cloud response  %s:', response)
+    #log.info('inFluxDB3_environmental:  InfluxDB-Cloud response  %s:', response)
 
     dbc.close()
     
@@ -10025,7 +10025,7 @@ def inFluxDB3_environmental():
       #log.info('inFluxDB3_environmental:  InfluxDB-Cloud points %s:', points)
 
       rows_as_dicts = response.to_pylist()
-      log.info('inFluxDB3_environmental:  InfluxDB-Cloud rows_as_dicts %s:', rows_as_dicts)
+      #log.info('inFluxDB3_environmental:  InfluxDB-Cloud rows_as_dicts %s:', rows_as_dicts)
 
       """
       for row in rows_as_dicts:
@@ -10076,17 +10076,17 @@ def inFluxDB3_environmental():
         if point is not None:
           
           mydatetimestr = point['hstime']
-          log.info('inFluxDB3_environmental:: mydatetimestr %s:  ' % mydatetimestr)
+          #log.info('inFluxDB3_environmental:: mydatetimestr %s:  ' % mydatetimestr)
           
           # convert string to datetime opject
           #mydatetime = datetime.datetime.strptime(mydatetimestr, '%Y-%m-%dT%H:%M:%S%z')
           #mydatetime = datetime.fromisoformat(mydatetimestr)
           mydatetime =point['hstime']
-          log.info('inFluxDB3_environmental:: mydatetime %s:  ' % mydatetime)
+          #log.info('inFluxDB3_environmental:: mydatetime %s:  ' % mydatetime)
 
           # set timezone of new datetime opbect
           mydatetimetz = mydatetime.replace(tzinfo=ZoneInfo(mytimezone))
-          log.info('inFluxDB3_environmental:: mydatetimetz %s:  ' % mydatetimetz)    
+          #log.info('inFluxDB3_environmental:: mydatetimetz %s:  ' % mydatetimetz)    
 
           ## This dosnt work for python 3.11 anymore
           ## throws an OverFlow error
@@ -10096,11 +10096,11 @@ def inFluxDB3_environmental():
 
           # get seconds offset for selected timezone
           tzoffset = mydatetimetz.utcoffset().total_seconds()
-          log.info('inFluxDB3_environmental:: tzoffset %s:  ' % tzoffset)           
+          #log.info('inFluxDB3_environmental:: tzoffset %s:  ' % tzoffset)           
 
           # adjust GMT time for slected timezone for display purposes
           ts = int((mydatetime.timestamp() + tzoffset) * 1000 )
-          log.info('inFluxDB3_environmental:: ts %s:  ' % ts)
+          #log.info('inFluxDB3_environmental:: ts %s:  ' % ts)
 
           
         if 'temperature' in point:    
