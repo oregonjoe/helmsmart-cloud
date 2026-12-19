@@ -6417,6 +6417,73 @@ def getuseremail(deviceapikey):
 
     return ""
 
+
+def getuserapiratemax(deviceapikey):
+
+    conn = db_pool.getconn()
+
+    log.info("freeboard getuserapiratemax data Query %s", deviceapikey)
+    #query = "select deviceid from user_devices where deviceapikey = %s"
+
+    #query = ("select deviceid from user_devices where deviceapikey = '{}' ") \
+    #            .format(deviceapikey )
+
+
+    #log.info("freeboard getedeviceid Query %s", query)
+
+
+    try:
+    # first check db to see if deviceapikey is matched to device id
+
+        cursor = conn.cursor()
+        #cursor.execute(query, (deviceapikey,))
+        #cursor.execute("select deviceid from user_devices where deviceapikey = '%s'" % deviceapikey)
+        #key=('bfeba0c3c5244269b4c8d276872519a6',)
+        cursor.execute("select apiratemax from user_devices where deviceapikey = %s" , (deviceapikey,))
+        #response= cursor.query(query)
+        i = cursor.fetchone()
+        log.info("freeboard getuserapiratemax response %s", i)            
+        # see we got any matches
+        if cursor.rowcount == 0:
+        #if not response:
+            # cursor.close
+            db_pool.putconn(conn) 
+            return ""
+        
+        else:
+            apiratemax = str(i[0])
+            db_pool.putconn(conn) 
+            return apiratemax 
+
+
+    except TypeError as e:
+        log.info('getuserapiratemax: TypeError in geting useremail  %s:  ', deviceapikey)
+        log.info('getuserapiratemax: TypeError in geting deviceid  %s:  ' % str(e))
+            
+    except KeyError as e:
+        log.info('getuserapiratemax: KeyError in geting useremail  %s:  ', deviceapikey)
+        log.info('getuserapiratemax: KeyError in geting useremail  %s:  ' % str(e))
+
+    except NameError as e:
+        log.info('getuserapiratemax: NameError in geting useremail  %s:  ', deviceapikey)
+        log.info('getuserapiratemax: NameError in geting useremail  %s:  ' % str(e))
+            
+    except IndexError as e:
+        log.info('getuserapiratemax: IndexError in geting useremail  %s:  ', deviceapikey)
+        log.info('getuserapiratemax: IndexError in geting useremail  %s:  ' % str(e))  
+
+
+    except:
+        log.info('getuserapiratemax: Error in geting  useremail %s:  ', deviceapikey)
+        e = sys.exc_info()[0]
+        log.info('getuserapiratemax: Error in geting useremail  %s:  ' % str(e))
+
+    # cursor.close
+    db_pool.putconn(conn)                       
+
+    return ""
+  
+
 @app.route('/getalexauser')
 def getalexauser_endpoint():
   conn = db_pool.getconn()
@@ -9898,46 +9965,45 @@ def inFluxDB3_environmental():
     if serieskeys.find("*") > 0:
         serieskeys = serieskeys.replace("*", ".*")
 
-    """
+  
     if mode == "median":
-        query = ('select  median(temperature) AS temperature, median(atmospheric_pressure) AS  atmospheric_pressure, median(humidity) AS humidity , median(altitude) AS altitude from {} '
-                     'where {} AND time > {}s and time < {}s '
-                     'group by time({}s) ') \
-                .format( measurement, serieskeys,
-                        startepoch, endepoch,
-                        resolution)
+      query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, median(temperature) AS temperature, median(atmospheric_pressure) AS  atmospheric_pressure, median(humidity) AS humidity from "{}" '
+                     'where {} AND time >= now() - INTERVAL {} '
+                     'group by 1, hstime '
+                     'order by 1 DESC ') \
+                .format( resolution, measurement, serieskeys,  Interval)
 
     elif mode == "max":
-        query = ('select  max(temperature) AS temperature, max(atmospheric_pressure) AS  atmospheric_pressure, max(humidity) AS humidity, max(altitude) AS altitude from {} '
-                     'where {} AND time > {}s and time < {}s '
-                     'group by time({}s) ') \
-                .format( measurement, serieskeys,
-                        startepoch, endepoch,
-                        resolution)
+      query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, max(temperature) AS temperature, max(atmospheric_pressure) AS  atmospheric_pressure, max(humidity) AS humidity from "{}" '
+                     'where {} AND time >= now() - INTERVAL {} '
+                     'group by 1, hstime '
+                     'order by 1 DESC ') \
+                .format( resolution, measurement, serieskeys,  Interval)
 
     elif mode == "min":
-        query = ('select  min(temperature) AS temperature, min(atmospheric_pressure) AS  atmospheric_pressure, min(humidity) AS humidity, min(altitude) AS altitude from {} '
-                     'where {} AND time > {}s and time < {}s '
-                     'group by time({}s) ') \
-                .format( measurement, serieskeys,
-                        startepoch, endepoch,
-                        resolution)
+      query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, min(temperature) AS temperature, min(atmospheric_pressure) AS  atmospheric_pressure, min(humidity) AS humidity from "{}" '
+                     'where {} AND time >= now() - INTERVAL {} '
+                     'group by 1, hstime '
+                     'order by 1 DESC ') \
+                .format( resolution, measurement, serieskeys,  Interval)
 
         
     else:
+      query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, mean(temperature) AS temperature, mean(atmospheric_pressure) AS  atmospheric_pressure, mean(humidity) AS humidity from "{}" '
+                     'where {} AND time >= now() - INTERVAL {} '
+                     'group by 1, hstime '
+                     'order by 1 DESC ') \
+                .format( resolution, measurement, serieskeys,  Interval)
+
       
-      query = ('select  mean(temperature) AS temperature, mean(atmospheric_pressure) AS  atmospheric_pressure, mean(humidity) AS humidity, mean(altitude) AS altitude from {} '
-                     'where {} AND time > {}s and time < {}s '
-                     'group by time({}s) ') \
-                .format( measurement, serieskeys,
-                        startepoch, endepoch,
-                        resolution)
     """
     query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, mean(temperature) AS temperature, mean(atmospheric_pressure) AS  atmospheric_pressure, mean(humidity) AS humidity from "{}" '
                    'where {} AND time >= now() - INTERVAL {} '
                    'group by 1, hstime '
                    'order by 1 DESC ') \
               .format( resolution, measurement, serieskeys,  Interval)
+    """
+
 
     """
     if serieskeys.find("*") > 0:
@@ -10173,6 +10239,9 @@ def inFluxDB3_environmental():
       log.info('freeboard: after exosite write:')
 
        """
+
+      InfluxDBCloudMAXAPI = getuserapiratemax(deviceapikey)
+      log.info('inFluxDB3_environmental - MemCache  set deviceapikey %s InfluxDBCloudMAXAPI %s:  ', deviceapikey, InfluxDBCloudMAXAPI)
 
       myjsondatetz = mydatetime.strftime("%B %d, %Y %H:%M:%S")        
 
