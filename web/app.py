@@ -10064,7 +10064,7 @@ def inFluxDB3_environmental():
       """
       
       for point in rows_as_dicts:
-        log.info('inFluxDB3_environmental:  InfluxDB-Cloud point %s:', ts_points)
+        log.info('inFluxDB3_environmental:  InfluxDB-Cloud point %s:', point)
         
         value1 = '---'
         value2 = '---'
