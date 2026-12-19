@@ -9785,7 +9785,7 @@ def inFluxDB3_environmental():
     data = mc.get(deviceid + "_inFluxDB3_environmental_" + instance)
 
     # check if ley exists and not expired yet
-    if is not None:
+    if data is not None:
       log.info('inFluxDB3_environmental - MemCache  get deviceid %s data %s:  ', deviceid, data)
       callback = request.args.get('callback')
       return '{0}({1})'.format(callback, {'update':'False', 'status':'exceed max api rate' })
