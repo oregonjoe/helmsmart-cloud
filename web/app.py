@@ -10074,6 +10074,7 @@ def inFluxDB3_environmental():
         value5 = '---'
       
         if point is not None:
+          
           mydatetimestr = point['hstime']
           log.info('inFluxDB3_environmental:: mydatetimestr %s:  ' % mydatetimestr)
           
@@ -10102,26 +10103,25 @@ def inFluxDB3_environmental():
           log.info('inFluxDB3_environmental:: ts %s:  ' % ts)
 
           
-        #if point['temperature'] is not None:
-          log.info('inFluxDB3_environmental:  InfluxDB-Cloud temperature %s:', temperature)
+        if 'temperature' in point:    
           value1 = convertfbunits(point['temperature'],  convertunittype('temperature', units))
-          temperature.append({'epoch':ts, 'value':value1})
+        temperature.append({'epoch':ts, 'value':value1})
           
-        #if point['atmospheric_pressure'] is not None:         
+        if 'atmospheric_pressure' in point:           
           value2 = convertfbunits(point['atmospheric_pressure'], convertunittype('baro_pressure', units))
-          atmospheric_pressure.append({'epoch':ts, 'value':value2})
+        atmospheric_pressure.append({'epoch':ts, 'value':value2})
                     
-        #if point['humidity'] is not None:         
+        if 'humidity' in point:          
           value3 = convertfbunits(point['humidity'], 26)
-          humidity.append({'epoch':ts, 'value':value3})
+        humidity.append({'epoch':ts, 'value':value3})
 
                     
-          if 'altitude' in point:         
-            value4 = convertfbunits(point['altitude'], 32)
-            altitude.append({'epoch':ts, 'value':value4})
+        if 'altitude' in point:         
+          value4 = convertfbunits(point['altitude'], 32)
+        altitude.append({'epoch':ts, 'value':value4})
 
-          """
-          if point['atmospheric_pressure'] is not None and point['altitude'] is not None:
+
+        if 'atmospheric_pressure' in point and 'altitude' in point:
           #get pressure in KPa
           value2 = convertfbunits(point['atmospheric_pressure'], 9)
           #get altitde in feet
@@ -10131,9 +10131,9 @@ def inFluxDB3_environmental():
           value5 =0
           #add offset if any in KPa
           value5 = convertfbunits(value2 + value5, convertunittype('baro_pressure', units))
-          """
-        
-          atmospheric_pressure_sea.append({'epoch':ts, 'value':value5})        
+
+      
+        atmospheric_pressure_sea.append({'epoch':ts, 'value':value5})        
  
 
           
