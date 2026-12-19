@@ -10074,54 +10074,54 @@ def inFluxDB3_environmental():
         value5 = '---'
       
         if point is not None:
-            mydatetimestr = point['hstime']
-            log.info('inFluxDB3_environmental:: mydatetimestr %s:  ' % mydatetimestr)
-            
-            # convert string to datetime opject
-            #mydatetime = datetime.datetime.strptime(mydatetimestr, '%Y-%m-%dT%H:%M:%S%z')
-            #mydatetime = datetime.fromisoformat(mydatetimestr)
-            mydatetime =point['hstime']
-            log.info('inFluxDB3_environmental:: mydatetime %s:  ' % mydatetime)
+          mydatetimestr = point['hstime']
+          log.info('inFluxDB3_environmental:: mydatetimestr %s:  ' % mydatetimestr)
+          
+          # convert string to datetime opject
+          #mydatetime = datetime.datetime.strptime(mydatetimestr, '%Y-%m-%dT%H:%M:%S%z')
+          #mydatetime = datetime.fromisoformat(mydatetimestr)
+          mydatetime =point['hstime']
+          log.info('inFluxDB3_environmental:: mydatetime %s:  ' % mydatetime)
 
-            # set timezone of new datetime opbect
-            mydatetimetz = mydatetime.replace(tzinfo=ZoneInfo(mytimezone))
-            log.info('inFluxDB3_environmental:: mydatetimetz %s:  ' % mydatetimetz)    
+          # set timezone of new datetime opbect
+          mydatetimetz = mydatetime.replace(tzinfo=ZoneInfo(mytimezone))
+          log.info('inFluxDB3_environmental:: mydatetimetz %s:  ' % mydatetimetz)    
 
-            ## This dosnt work for python 3.11 anymore
-            ## throws an OverFlow error
-            ##dtt = mydatetimetz.timetuple()
-            ##ts = int(mktime(dtt)*1000)
-            ## So we need to convert datetime directly to seconds and add in timezone offesets
+          ## This dosnt work for python 3.11 anymore
+          ## throws an OverFlow error
+          ##dtt = mydatetimetz.timetuple()
+          ##ts = int(mktime(dtt)*1000)
+          ## So we need to convert datetime directly to seconds and add in timezone offesets
 
-            # get seconds offset for selected timezone
-            tzoffset = mydatetimetz.utcoffset().total_seconds()
-            log.info('inFluxDB3_environmental:: tzoffset %s:  ' % tzoffset)           
+          # get seconds offset for selected timezone
+          tzoffset = mydatetimetz.utcoffset().total_seconds()
+          log.info('inFluxDB3_environmental:: tzoffset %s:  ' % tzoffset)           
 
-            # adjust GMT time for slected timezone for display purposes
-            ts = int((mydatetime.timestamp() + tzoffset) * 1000 )
-            log.info('inFluxDB3_environmental:: ts %s:  ' % ts)
+          # adjust GMT time for slected timezone for display purposes
+          ts = int((mydatetime.timestamp() + tzoffset) * 1000 )
+          log.info('inFluxDB3_environmental:: ts %s:  ' % ts)
 
           
-        if point['temperature'] is not None:
+        #if point['temperature'] is not None:
           log.info('inFluxDB3_environmental:  InfluxDB-Cloud temperature %s:', temperature)
-         value1 = convertfbunits(point['temperature'],  convertunittype('temperature', units))
-        temperature.append({'epoch':ts, 'value':value1})
+          value1 = convertfbunits(point['temperature'],  convertunittype('temperature', units))
+          temperature.append({'epoch':ts, 'value':value1})
           
-        if point['atmospheric_pressure'] is not None:         
+        #if point['atmospheric_pressure'] is not None:         
           value2 = convertfbunits(point['atmospheric_pressure'], convertunittype('baro_pressure', units))
-        atmospheric_pressure.append({'epoch':ts, 'value':value2})
+          atmospheric_pressure.append({'epoch':ts, 'value':value2})
                     
-        if point['humidity'] is not None:         
+        #if point['humidity'] is not None:         
           value3 = convertfbunits(point['humidity'], 26)
-        humidity.append({'epoch':ts, 'value':value3})
+          humidity.append({'epoch':ts, 'value':value3})
 
                     
-        if point['altitude'] is not None:         
+        #if point['altitude'] is not None:         
           value4 = convertfbunits(point['altitude'], 32)
-        altitude.append({'epoch':ts, 'value':value4})
+          altitude.append({'epoch':ts, 'value':value4})
 
-
-        if point['atmospheric_pressure'] is not None and point['altitude'] is not None:
+          """
+          if point['atmospheric_pressure'] is not None and point['altitude'] is not None:
           #get pressure in KPa
           value2 = convertfbunits(point['atmospheric_pressure'], 9)
           #get altitde in feet
@@ -10131,9 +10131,9 @@ def inFluxDB3_environmental():
           value5 =0
           #add offset if any in KPa
           value5 = convertfbunits(value2 + value5, convertunittype('baro_pressure', units))
-
+          """
         
-        atmospheric_pressure_sea.append({'epoch':ts, 'value':value5})        
+          atmospheric_pressure_sea.append({'epoch':ts, 'value':value5})        
  
 
           
