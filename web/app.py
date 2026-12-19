@@ -10019,10 +10019,10 @@ def inFluxDB3_environmental():
       
       #points = list(response.get_points())
       points = response.select(['hstime', 'temperature', 'atmospheric_pressure', 'humidity'])
-      log.info('freeboard:  InfluxDB-Cloud points%s:', points)
+      log.info('inFluxDB3_environmental:  InfluxDB-Cloud points%s:', points)
 
       for point in points:
-        #log.info('freeboard:  InfluxDB-Cloud point%s:', point)
+        #log.info('inFluxDB3_environmental:  InfluxDB-Cloud point%s:', point)
         
         value1 = '---'
         value2 = '---'
@@ -10030,17 +10030,18 @@ def inFluxDB3_environmental():
         value4 = '---'
         value5 = '---'
       
-        if point['time'] is not None:
-            mydatetimestr = str(point['time'])
-            ##log.info('freeboard_environmental:: mydatetimestr %s:  ' % mydatetimestr)
+        if point['hstime'] is not None:
+            mydatetimestr = str(point['hstime'])
+            log.info('inFluxDB3_environmental:: mydatetimestr %s:  ' % mydatetimestr)
             
             # convert string to datetime opject
-            mydatetime = datetime.datetime.strptime(mydatetimestr, '%Y-%m-%dT%H:%M:%S%z')
-            ##log.info('freeboard_environmental:: mydatetime %s:  ' % mydatetime)
+            #mydatetime = datetime.datetime.strptime(mydatetimestr, '%Y-%m-%dT%H:%M:%S%z')
+            mydatetime = datetime.fromisoformat(mydatetimestr)
+            log.info('inFluxDB3_environmental:: mydatetime %s:  ' % mydatetime)
 
             # set timezone of new datetime opbect
             mydatetimetz = mydatetime.replace(tzinfo=ZoneInfo(mytimezone))
-            ##log.info('freeboard_environmental:: mydatetimetz %s:  ' % mydatetimetz)    
+            log.info('inFluxDB3_environmental:: mydatetimetz %s:  ' % mydatetimetz)    
 
             ## This dosnt work for python 3.11 anymore
             ## throws an OverFlow error
@@ -10050,11 +10051,11 @@ def inFluxDB3_environmental():
 
             # get seconds offset for selected timezone
             tzoffset = mydatetimetz.utcoffset().total_seconds()
-            ##log.info('freeboard_environmental:: tzoffset %s:  ' % tzoffset)           
+            log.info('inFluxDB3_environmental:: tzoffset %s:  ' % tzoffset)           
 
             # adjust GMT time for slected timezone for display purposes
             ts = int((mydatetime.timestamp() + tzoffset) * 1000 )
-            ##log.info('freeboard_environmental:: ts %s:  ' % ts)
+            log.info('inFluxDB3_environmental:: ts %s:  ' % ts)
 
           
         if point['temperature'] is not None: 
