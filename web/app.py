@@ -9999,6 +9999,8 @@ def inFluxDB3_environmental():
         return '{0}({1})'.format(callback, {'date_time':myjsondate, 'status':'missing', 'update':'False','temperature':list(reversed(temperature)), 'atmospheric_pressure':list(reversed(atmospheric_pressure)), 'humidity':list(reversed(humidity))})     
 
     log.info('inFluxDB3_environmental:  InfluxDB-Cloud response  %s:', response)
+
+    dbc.close()
     
     try:
     
@@ -10019,10 +10021,22 @@ def inFluxDB3_environmental():
       
       #points = list(response.get_points())
       points = response.select(['hstime', 'temperature', 'atmospheric_pressure', 'humidity'])
-      log.info('inFluxDB3_environmental:  InfluxDB-Cloud points%s:', points)
+      log.info('inFluxDB3_environmental:  InfluxDB-Cloud points %s:', points)
 
-      for point in points:
-        #log.info('inFluxDB3_environmental:  InfluxDB-Cloud point%s:', point)
+      ts_points = response.select(['hstime'])
+      log.info('inFluxDB3_environmental:  InfluxDB-Cloud ts_points %s:', ts_points)
+
+      temperature_points = response.select(['temperature'])
+      log.info('inFluxDB3_environmental:  InfluxDB-Cloud temperature_points %s:', temperature_points)
+
+      atmospheric_pressure_points = response.select(['atmospheric_pressure'])
+      log.info('inFluxDB3_environmental:  InfluxDB-Cloud atmospheric_pressure_points %s:', atmospheric_pressure_points)
+
+      humidity_points = response.select(['humidity'])
+      log.info('inFluxDB3_environmental:  InfluxDB-Cloud humidity_points %s:', humidity_points)
+
+      for ts_point in ts_points:
+        log.info('inFluxDB3_environmental:  InfluxDB-Cloud point %s:', ts_points)
         
         value1 = '---'
         value2 = '---'
@@ -10030,8 +10044,8 @@ def inFluxDB3_environmental():
         value4 = '---'
         value5 = '---'
       
-        if point['hstime'] is not None:
-            mydatetimestr = str(point['hstime'])
+        if ts_point is not None:
+            mydatetimestr = ts_point
             log.info('inFluxDB3_environmental:: mydatetimestr %s:  ' % mydatetimestr)
             
             # convert string to datetime opject
@@ -10058,23 +10072,24 @@ def inFluxDB3_environmental():
             log.info('inFluxDB3_environmental:: ts %s:  ' % ts)
 
           
-        if point['temperature'] is not None: 
-          value1 = convertfbunits(point['temperature'],  convertunittype('temperature', units))
+        #if point['temperature'] is not None: 
+        # value1 = convertfbunits(point['temperature'],  convertunittype('temperature', units))
         temperature.append({'epoch':ts, 'value':value1})
           
-        if point['atmospheric_pressure'] is not None:         
-          value2 = convertfbunits(point['atmospheric_pressure'], convertunittype('baro_pressure', units))
+        #if point['atmospheric_pressure'] is not None:         
+        #  value2 = convertfbunits(point['atmospheric_pressure'], convertunittype('baro_pressure', units))
         atmospheric_pressure.append({'epoch':ts, 'value':value2})
                     
-        if point['humidity'] is not None:         
-          value3 = convertfbunits(point['humidity'], 26)
+        #if point['humidity'] is not None:         
+        #  value3 = convertfbunits(point['humidity'], 26)
         humidity.append({'epoch':ts, 'value':value3})
 
                     
-        if point['altitude'] is not None:         
-          value4 = convertfbunits(point['altitude'], 32)
+        #if point['altitude'] is not None:         
+        #  value4 = convertfbunits(point['altitude'], 32)
         altitude.append({'epoch':ts, 'value':value4})
 
+        """
         if point['atmospheric_pressure'] is not None and point['altitude'] is not None:
           #get pressure in KPa
           value2 = convertfbunits(point['atmospheric_pressure'], 9)
@@ -10085,7 +10100,8 @@ def inFluxDB3_environmental():
           value5 =0
           #add offset if any in KPa
           value5 = convertfbunits(value2 + value5, convertunittype('baro_pressure', units))
-          
+        """
+        
         atmospheric_pressure_sea.append({'epoch':ts, 'value':value5})        
  
 
