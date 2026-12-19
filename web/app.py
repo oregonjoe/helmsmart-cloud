@@ -10101,24 +10101,24 @@ def inFluxDB3_environmental():
             log.info('inFluxDB3_environmental:: ts %s:  ' % ts)
 
           
-        #if point['temperature'] is not None: 
-        # value1 = convertfbunits(point['temperature'],  convertunittype('temperature', units))
+        if point['temperature'] is not None: 
+         value1 = convertfbunits(point['temperature'],  convertunittype('temperature', units))
         temperature.append({'epoch':ts, 'value':value1})
           
-        #if point['atmospheric_pressure'] is not None:         
-        #  value2 = convertfbunits(point['atmospheric_pressure'], convertunittype('baro_pressure', units))
+        if point['atmospheric_pressure'] is not None:         
+          value2 = convertfbunits(point['atmospheric_pressure'], convertunittype('baro_pressure', units))
         atmospheric_pressure.append({'epoch':ts, 'value':value2})
                     
-        #if point['humidity'] is not None:         
-        #  value3 = convertfbunits(point['humidity'], 26)
+        if point['humidity'] is not None:         
+          value3 = convertfbunits(point['humidity'], 26)
         humidity.append({'epoch':ts, 'value':value3})
 
                     
-        #if point['altitude'] is not None:         
-        #  value4 = convertfbunits(point['altitude'], 32)
+        if point['altitude'] is not None:         
+          value4 = convertfbunits(point['altitude'], 32)
         altitude.append({'epoch':ts, 'value':value4})
 
-        """
+
         if point['atmospheric_pressure'] is not None and point['altitude'] is not None:
           #get pressure in KPa
           value2 = convertfbunits(point['atmospheric_pressure'], 9)
@@ -10129,7 +10129,7 @@ def inFluxDB3_environmental():
           value5 =0
           #add offset if any in KPa
           value5 = convertfbunits(value2 + value5, convertunittype('baro_pressure', units))
-        """
+
         
         atmospheric_pressure_sea.append({'epoch':ts, 'value':value5})        
  
