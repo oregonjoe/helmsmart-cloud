@@ -9781,7 +9781,14 @@ def inFluxDB3_environmental():
     starttime = request.args.get('start','0')
 
 
+    # get cached key to see if we havenet timmed out yet from the last api call
+    data = mc.get(deviceapikey + "_inFluxDB3_environmental_" + Instance)
 
+    # check if ley exists and not expired yet
+    if data is not None:
+      log.info('inFluxDB3_environmental - MemCache  get deviceapikey %s data %s:  ', deviceapikey, data)
+      callback = request.args.get('callback')
+      return '{0}({1})'.format(callback, {'update':'False', 'status':'exceed max api rate' })
 
 
 
@@ -9836,14 +9843,7 @@ def inFluxDB3_environmental():
     #password = 'Salm0n16'
     #database = 'pushsmart-cloud'
 
-    # get cached key to see if we havenet timmed out yet from the last api call
-    data = mc.get(deviceid + "_inFluxDB3_environmental_" + instance)
 
-    # check if ley exists and not expired yet
-    if data is not None:
-      log.info('inFluxDB3_environmental - MemCache  get deviceid %s data %s:  ', deviceid, data)
-      callback = request.args.get('callback')
-      return '{0}({1})'.format(callback, {'update':'False', 'status':'exceed max api rate' })
       
 
     measurement = "HelmSmart"
@@ -10177,16 +10177,16 @@ def inFluxDB3_environmental():
       myjsondatetz = mydatetime.strftime("%B %d, %Y %H:%M:%S")        
 
       try:
-        mc.set(deviceid + "_inFluxDB3_environmental_" + instance, myjsondatetz, time=int(InfluxDBCloudMAXAPI))
-        log.info('inFluxDB3_environmental - MemCache  set deviceid %s payload %s:  ', deviceid, myjsondatetz)
+        mc.set(deviceapikey + "_inFluxDB3_environmental_" + Instance, myjsondatetz, time=int(InfluxDBCloudMAXAPI))
+        log.info('inFluxDB3_environmental - MemCache  set deviceapikey %s payload %s:  ', deviceapikey, myjsondatetz)
 
       except NameError as e:
         log.info('inFluxDB3_environmental - MemCache set NameError %s:  ' % str(e))
 
         
       except:
-        newswitchitem = ""
-        log.info('inFluxDB3_environmental - MemCache set error  deviceid %s payload %s:  ', deviceid, newpgnfilteritem)
+
+        log.info('inFluxDB3_environmental - MemCache set error  deviceapikey %s payload %s:  ', deviceapikey, myjsondatetz)
         e = sys.exc_info()[0]
         log.info('inFluxDB3_environmental - MemCache set error %s:  ' % e)
 
