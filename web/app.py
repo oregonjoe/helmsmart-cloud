@@ -10102,7 +10102,8 @@ def inFluxDB3_environmental():
             log.info('inFluxDB3_environmental:: ts %s:  ' % ts)
 
           
-        if point['temperature'] is not None: 
+        if point['temperature'] is not None:
+          log.info('inFluxDB3_environmental:  InfluxDB-Cloud temperature %s:', temperature)
          value1 = convertfbunits(point['temperature'],  convertunittype('temperature', units))
         temperature.append({'epoch':ts, 'value':value1})
           
@@ -10169,6 +10170,11 @@ def inFluxDB3_environmental():
       #e = sys.exc_info()[0]
 
       log.info('inFluxDB3_environmental: AttributeError in freeboard_environmental %s:  ' % str(e))
+
+    except KeyError as e:
+      log.info('inFluxDB3_environmental:  KeyError in freeboard_environmental point %s:  ', response)
+      #e = sys.exc_info()[0]
+      log.info('inFluxDB3_environmental: KeyError in freeboard_environmental %s:  ' % str(e))
       
     except TypeError as e:
       log.info('inFluxDB3_environmental:  TypeError in freeboard_environmental point %s:  ', response)
