@@ -10030,9 +10030,11 @@ def inFluxDB3_environmental():
       for row in rows_as_dicts:
         log.info('inFluxDB3_environmental:  InfluxDB-Cloud row %s:', row)
 
+
+
         mydatetimestr = row['hstime']
-        mydatetime = datetime.fromisoformat(mydatetimestr)
-        log.info('inFluxDB3_environmental:: mydatetime %s:  ' % mydatetime)
+        #mydatetime = datetime.fromisoformat(mydatetimestr)
+        log.info('inFluxDB3_environmental:: mydatetime %s:  ' % mydatetimestr)
         
         temperature = row['temperature']     
         log.info('inFluxDB3_environmental:  InfluxDB-Cloud temperature %s:', temperature)
@@ -10076,7 +10078,8 @@ def inFluxDB3_environmental():
             
             # convert string to datetime opject
             #mydatetime = datetime.datetime.strptime(mydatetimestr, '%Y-%m-%dT%H:%M:%S%z')
-            mydatetime = datetime.fromisoformat(mydatetimestr)
+            #mydatetime = datetime.fromisoformat(mydatetimestr)
+            mydatetime =point['hstime']
             log.info('inFluxDB3_environmental:: mydatetime %s:  ' % mydatetime)
 
             # set timezone of new datetime opbect
