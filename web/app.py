@@ -10029,7 +10029,7 @@ def inFluxDB3_environmental():
       for row in rows_as_dicts:
         log.info('inFluxDB3_environmental:  InfluxDB-Cloud row %s:', row)
 
-        mydatetimestr = = row['hstime']
+        mydatetimestr = row['hstime']
         mydatetime = datetime.datetime.fromisoformat(mydatetimestr)
         log.info('inFluxDB3_environmental:: mydatetime %s:  ' % mydatetime)
         
