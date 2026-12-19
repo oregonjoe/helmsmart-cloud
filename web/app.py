@@ -9781,12 +9781,24 @@ def inFluxDB3_environmental():
     starttime = request.args.get('start','0')
 
 
+    # get cached key to see if we havenet timmed out yet from the last api call
+    data = mc.get(deviceid + "_inFluxDB3_environmental_" + instance)
+
+    # check if ley exists and not expired yet
+    if is not None:
+      log.info('inFluxDB3_environmental - MemCache  get deviceid %s data %s:  ', deviceid, data)
+      callback = request.args.get('callback')
+      return '{0}({1})'.format(callback, {'update':'False', 'status':'exceed max api rate' })
+
+
+
+
     IFDBCToken = os.environ.get('InfluxDBCloudToken')
     IFDBCOrg = os.environ.get('InfluxDBCloudOrg')
     IFDBCBucket = os.environ.get('InfluxDBCloudBucket')
     IFDBCURL = os.environ.get('InfluxDBCloudURL')
     IFDBDatabase = os.environ.get('IFDBDatabase')
-    
+    InfluxDBCloudMAXAPI = os.environ.get('InfluxDBCloudMAXAPI')
     
     response = None
     
@@ -10158,10 +10170,29 @@ def inFluxDB3_environmental():
       o.write(cik, {"alias": dataport_alias}, val_to_write,{})
       log.info('freeboard: after exosite write:')
 
-       """     
+       """
+
+      myjsondatetz = mydatetime.strftime("%B %d, %Y %H:%M:%S")        
+
+      try:
+        mc.set(deviceid + "_inFluxDB3_environmental_" + instance, myjsondatetz, time=int(InfluxDBCloudMAXAPI))
+        log.info('inFluxDB3_environmental - MemCache  set deviceid %s payload %s:  ', deviceid, myjsondatetz)
+
+      except NameError as e:
+        log.info('inFluxDB3_environmental - MemCache set NameError %s:  ' % str(e))
+
+        
+      except:
+        newswitchitem = ""
+        log.info('inFluxDB3_environmental - MemCache set error  deviceid %s payload %s:  ', deviceid, newpgnfilteritem)
+        e = sys.exc_info()[0]
+        log.info('inFluxDB3_environmental - MemCache set error %s:  ' % e)
+
+
+      
 
       callback = request.args.get('callback')
-      myjsondatetz = mydatetime.strftime("%B %d, %Y %H:%M:%S")        
+      #myjsondatetz = mydatetime.strftime("%B %d, %Y %H:%M:%S")        
       #return '{0}({1})'.format(callback, {'date_time':myjsondate, 'update':'True','temperature':value1, 'baro':value2, 'humidity':value3})
       return '{0}({1})'.format(callback, {'date_time':myjsondate, 'update':'True','temperature':list(reversed(temperature)), 'atmospheric_pressure':list(reversed(atmospheric_pressure)), 'humidity':list(reversed(humidity)), 'altitude':list(reversed(altitude)), 'atmospheric_pressure_sea':list(reversed(atmospheric_pressure_sea))})     
 

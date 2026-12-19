@@ -198,10 +198,14 @@
 					},
 					
 					{
+						name: "Environmental InfluxDBv3",
+						value: "https://www.helmsmart-cloud.com/inFluxDB3_environmental"
+					},
+					
+					{
 						name: "Environmental Calculated",
 						value: "https://www.helmsmart-cloud.com/freeboard_environmental_calculated"
 					},
-					
 					
 					{ 
 						name: "Wind Data",
