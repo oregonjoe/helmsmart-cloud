@@ -10027,6 +10027,7 @@ def inFluxDB3_environmental():
       rows_as_dicts = response.to_pylist()
       log.info('inFluxDB3_environmental:  InfluxDB-Cloud rows_as_dicts %s:', rows_as_dicts)
 
+      """
       for row in rows_as_dicts:
         log.info('inFluxDB3_environmental:  InfluxDB-Cloud row %s:', row)
 
@@ -10041,7 +10042,7 @@ def inFluxDB3_environmental():
 
         temperature = row.get('temperature', "---")        
         log.info('inFluxDB3_environmental:  InfluxDB-Cloud temperature %s:', temperature)
-  
+      """  
       """      
       cols_as_dict = response.to_pydict()
       log.info('inFluxDB3_environmental:  InfluxDB-Cloud cols_as_dict %s:', cols_as_dict)
