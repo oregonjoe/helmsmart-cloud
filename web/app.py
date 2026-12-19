@@ -10029,7 +10029,7 @@ def inFluxDB3_environmental():
       cols_as_dict = response.to_pydict()
       log.info('inFluxDB3_environmental:  InfluxDB-Cloud cols_as_dict %s:', cols_as_dict)
 
-      temperature = table['temperature'][0].as_py()
+      temperature = response['temperature'][0].as_py()
       log.info('inFluxDB3_environmental:  InfluxDB-Cloud temperature[0] %s:', temperature)
 
       
