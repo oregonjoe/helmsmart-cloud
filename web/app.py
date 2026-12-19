@@ -40,7 +40,7 @@ import datetime
 from datetime import timezone
 from dateutil.relativedelta import relativedelta
 from datetime import date
-from datetime import datetime
+
 
 import time
 from time import mktime
@@ -10076,7 +10076,7 @@ def inFluxDB3_environmental():
             
             # convert string to datetime opject
             #mydatetime = datetime.datetime.strptime(mydatetimestr, '%Y-%m-%dT%H:%M:%S%z')
-            mydatetime = datetime.datetime.fromisoformat(mydatetimestr)
+            mydatetime = datetime.fromisoformat(mydatetimestr)
             log.info('inFluxDB3_environmental:: mydatetime %s:  ' % mydatetime)
 
             # set timezone of new datetime opbect
