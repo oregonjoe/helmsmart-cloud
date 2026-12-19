@@ -10029,7 +10029,7 @@ def inFluxDB3_environmental():
       for row in rows_as_dicts:
         log.info('inFluxDB3_environmental:  InfluxDB-Cloud row %s:', row)
         
-        temperature = row.temperature        
+        temperature = row['temperature']     
         log.info('inFluxDB3_environmental:  InfluxDB-Cloud temperature %s:', temperature)
 
         temperature = row.get('temperature', "---")        
