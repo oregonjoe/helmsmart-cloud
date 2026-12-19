@@ -10050,7 +10050,7 @@ def inFluxDB3_environmental():
             
             # convert string to datetime opject
             #mydatetime = datetime.datetime.strptime(mydatetimestr, '%Y-%m-%dT%H:%M:%S%z')
-            mydatetime = datetime.fromisoformat(mydatetimestr)
+            mydatetime = datetime.datetime.fromisoformat(mydatetimestr)
             log.info('inFluxDB3_environmental:: mydatetime %s:  ' % mydatetime)
 
             # set timezone of new datetime opbect
