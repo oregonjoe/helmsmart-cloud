@@ -40,6 +40,7 @@ import datetime
 from datetime import timezone
 from dateutil.relativedelta import relativedelta
 from datetime import date
+from datetime import datetime
 
 import time
 from time import mktime
@@ -10030,7 +10031,7 @@ def inFluxDB3_environmental():
         log.info('inFluxDB3_environmental:  InfluxDB-Cloud row %s:', row)
 
         mydatetimestr = row['hstime']
-        mydatetime = datetime.datetime.fromisoformat(mydatetimestr)
+        mydatetime = datetime.fromisoformat(mydatetimestr)
         log.info('inFluxDB3_environmental:: mydatetime %s:  ' % mydatetime)
         
         temperature = row['temperature']     
@@ -10060,7 +10061,7 @@ def inFluxDB3_environmental():
       log.info('inFluxDB3_environmental:  InfluxDB-Cloud humidity_points %s:', humidity_points)
       """
       
-      for row in rows_as_dicts:
+      for point in rows_as_dicts:
         log.info('inFluxDB3_environmental:  InfluxDB-Cloud point %s:', ts_points)
         
         value1 = '---'
@@ -10070,7 +10071,7 @@ def inFluxDB3_environmental():
         value5 = '---'
       
         if row is not None:
-            mydatetimestr = row['hstime']
+            mydatetimestr = point['hstime']
             log.info('inFluxDB3_environmental:: mydatetimestr %s:  ' % mydatetimestr)
             
             # convert string to datetime opject
