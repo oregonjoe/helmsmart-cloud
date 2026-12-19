@@ -10116,9 +10116,9 @@ def inFluxDB3_environmental():
           humidity.append({'epoch':ts, 'value':value3})
 
                     
-        #if point['altitude'] is not None:         
-          #value4 = convertfbunits(point['altitude'], 32)
-          #altitude.append({'epoch':ts, 'value':value4})
+          if point['altitude'] is not None:         
+            value4 = convertfbunits(point['altitude'], 32)
+            altitude.append({'epoch':ts, 'value':value4})
 
           """
           if point['atmospheric_pressure'] is not None and point['altitude'] is not None:
