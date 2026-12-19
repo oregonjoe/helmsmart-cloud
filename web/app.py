@@ -10073,7 +10073,7 @@ def inFluxDB3_environmental():
         value4 = '---'
         value5 = '---'
       
-        if row is not None:
+        if point is not None:
             mydatetimestr = point['hstime']
             log.info('inFluxDB3_environmental:: mydatetimestr %s:  ' % mydatetimestr)
             
