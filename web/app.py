@@ -9781,14 +9781,6 @@ def inFluxDB3_environmental():
     starttime = request.args.get('start','0')
 
 
-    # get cached key to see if we havenet timmed out yet from the last api call
-    data = mc.get(deviceid + "_inFluxDB3_environmental_" + instance)
-
-    # check if ley exists and not expired yet
-    if data is not None:
-      log.info('inFluxDB3_environmental - MemCache  get deviceid %s data %s:  ', deviceid, data)
-      callback = request.args.get('callback')
-      return '{0}({1})'.format(callback, {'update':'False', 'status':'exceed max api rate' })
 
 
 
@@ -9843,6 +9835,16 @@ def inFluxDB3_environmental():
     #username = 'helmsmart'
     #password = 'Salm0n16'
     #database = 'pushsmart-cloud'
+
+    # get cached key to see if we havenet timmed out yet from the last api call
+    data = mc.get(deviceid + "_inFluxDB3_environmental_" + instance)
+
+    # check if ley exists and not expired yet
+    if data is not None:
+      log.info('inFluxDB3_environmental - MemCache  get deviceid %s data %s:  ', deviceid, data)
+      callback = request.args.get('callback')
+      return '{0}({1})'.format(callback, {'update':'False', 'status':'exceed max api rate' })
+      
 
     measurement = "HelmSmart"
     measurement = 'HS_' + str(deviceid)
