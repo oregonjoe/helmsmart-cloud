@@ -740,14 +740,14 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
 
   try:
 
-    IFDBhost = os.environ.get('IFDBhost')
-    IFDBport = os.environ.get('IFDBport')
-    IFDBusername = os.environ.get('IFDBusername')
-    AWSIFDBpassword = os.environ.get('IFDBpassword')
-    AWSIFDBdatabase = os.environ.get('IFDBdatabase')
+    IFDBhost = os.environ.get('AWSIFDBhost')
+    IFDBport = os.environ.get('AWSIFDBport')
+    IFDBusername = os.environ.get('AWSIFDBusername')
+    AWSIFDBpassword = os.environ.get('AWSIFDBpassword')
+    AWSIFDBdatabase = os.environ.get('AWSIFDBdatabase')
     
 
-    dbc = InfluxDBCloud(IFDBhost, IFDBport, IFDBusername, IFDBpassword, IFDBdatabase,  ssl=True)
+    dbc = InfluxDBCloud(IFDBhost, IFDBport, IFDBusername, AWSIFDBpassword, AWSIFDBdatabase,  ssl=True)
     if debug_all: log.info('insert_aws_influxdb2:  InfluxDB write device=%s  points = %s', deviceid, len(mydataIDBC))
     #db.write_points_with_precision(mydata, time_precision='ms')
 
