@@ -42,9 +42,9 @@ from influxdb import InfluxDBClient as InfluxDBCloud
 from influxdb.client import InfluxDBClientError
 from influxdb.client import InfluxDBServerError
 
-import influxdb_client, os, time
-from influxdb_client import InfluxDBClient, Point, WritePrecision
-from influxdb_client.client.write_api import SYNCHRONOUS
+#import influxdb_client, os, time
+#from influxdb_client import InfluxDBClient, Point, WritePrecision
+#from influxdb_client.client.write_api import SYNCHRONOUS
 
 
 from influxdb_client_3 import InfluxDBClient3, Point, WriteOptions
@@ -784,7 +784,7 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
     """
     bucket="pushsmart"
 
-    write_api = client.write_api(write_options=SYNCHRONOUS)
+    #write_api = client.write_api(write_options=SYNCHRONOUS)
        
     for value in range(5):
       point = (
@@ -792,7 +792,7 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
         .tag("tagname1", "tagvalue1")
         .field("field1", value)
       )
-      write_api.write(bucket=bucket, org="ChetcoDigital", record=point)
+      #write_api.write(bucket=bucket, org="ChetcoDigital", record=point)
       time.sleep(1) # separate points by 1 second
 
 
