@@ -787,7 +787,8 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
     bucket="pushsmart"
 
     #write_api = client.write_api(write_options=SYNCHRONOUS)
-       
+    write_api = client.write_api(write_options=SYNCHRONOUS)
+    
     for value in range(5):
       point = (
         Point("measurement1")
@@ -803,8 +804,8 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
 
     
     if debug_all: log.info('insert_aws_influxdb2: convert_influxdbcloud_json tagpairs length %s:  ', len(mydataIDBC))
-
-    write_client.write(database=database, record=points) 
+    write_api.write(bucket=bucket, org="ChetcoDigital", record=point)
+    #write_client.write(database=database, record=points) 
     #dbc.write_points(mydataIDBC, time_precision='ms')
 
     if debug_all: log.info("insert_aws_influxdb2: write_points influxDB! %s", deviceid)
