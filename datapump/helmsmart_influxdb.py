@@ -783,6 +783,7 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
     mydataI
     DBC.append(ifluxjson)
     """
+    points=[]
     bucket="pushsmart"
 
     #write_api = client.write_api(write_options=SYNCHRONOUS)
