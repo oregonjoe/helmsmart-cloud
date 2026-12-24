@@ -753,12 +753,12 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
     url = os.environ.get('AWSIFDBhost')
     token = os.environ.get('AWSInfluxDBCloudToken')
     org = os.environ.get('AWSInfluxDBCloudOrg')
-    
-    
+    database = os.environ.get('AWSIFDBdatabase')
+    bucket = os.environ.get('AWSIFDBBucket')
 
     #dbc = InfluxDBCloud(IFDBhost, IFDBport, IFDBusername, AWSIFDBpassword, AWSIFDBdatabase,  ssl=True)
     #write_client = influxdb_client.InfluxDBCloud(url=url, token=token, org=org)
-    client = InfluxDBCloud(host=IFDBCURL, token=IFDBCToken, database=IFDBCBucket, org=IFDBCOrg)
+    client = InfluxDBCloud(host=url, token=token, database=bucket, org=org)
     if debug_all: log.info('insert_aws_influxdb2:  InfluxDB write device=%s  points = %s', deviceid, len(mydataIDBC))
     #db.write_points_with_precision(mydata, time_precision='ms')
 
@@ -793,6 +793,8 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
         .tag("tagname1", "tagvalue1")
         .field("field1", value)
       )
+      
+      points.append(point)
       #write_api.write(bucket=bucket, org="ChetcoDigital", record=point)
       time.sleep(1) # separate points by 1 second
 
@@ -801,7 +803,7 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
     
     if debug_all: log.info('insert_aws_influxdb2: convert_influxdbcloud_json tagpairs length %s:  ', len(mydataIDBC))
 
-    
+    client.write(database=database, record=points) 
     #dbc.write_points(mydataIDBC, time_precision='ms')
 
     if debug_all: log.info("insert_aws_influxdb2: write_points influxDB! %s", deviceid)
