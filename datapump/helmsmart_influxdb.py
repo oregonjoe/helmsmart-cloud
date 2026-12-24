@@ -42,6 +42,10 @@ from influxdb import InfluxDBClient as InfluxDBCloud
 from influxdb.client import InfluxDBClientError
 from influxdb.client import InfluxDBServerError
 
+import influxdb_client, os, time
+from influxdb_client import InfluxDBClient, Point, WritePrecision
+from influxdb_client.client.write_api import SYNCHRONOUS
+
 
 from influxdb_client_3 import InfluxDBClient3, Point, WriteOptions
 from influxdb_client_3.exceptions import InfluxDBWriteException, InfluxDBPartialWriteException
@@ -745,9 +749,15 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
     IFDBusername = os.environ.get('AWSIFDBusername')
     AWSIFDBpassword = os.environ.get('AWSIFDBpassword')
     AWSIFDBdatabase = os.environ.get('AWSIFDBdatabase')
+
+    url = os.environ.get('AWSIFDBhost')
+    token = os.environ.get('AWSInfluxDBCloudToken')
+    org = os.environ.get('AWSInfluxDBCloudOrg')
+    
     
 
-    dbc = InfluxDBCloud(IFDBhost, IFDBport, IFDBusername, AWSIFDBpassword, AWSIFDBdatabase,  ssl=True)
+    #dbc = InfluxDBCloud(IFDBhost, IFDBport, IFDBusername, AWSIFDBpassword, AWSIFDBdatabase,  ssl=True)
+    write_client = influxdb_client.InfluxDBCloud(url=url, token=token, org=org)
     if debug_all: log.info('insert_aws_influxdb2:  InfluxDB write device=%s  points = %s', deviceid, len(mydataIDBC))
     #db.write_points_with_precision(mydata, time_precision='ms')
 
@@ -769,14 +779,29 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
     #if debug_all: log.info('insert_influxdb_cloud: convert_influxdbcloud_json values %s:  ', values)
     
     ifluxjson ={"measurement":measurement, "time": ts, "tags":myjsonkeys, "fields": values}
-    mydataIDBC.append(ifluxjson)
+    mydataI
+    DBC.append(ifluxjson)
     """
+    bucket="pushsmart"
+
+    write_api = client.write_api(write_options=SYNCHRONOUS)
+       
+    for value in range(5):
+      point = (
+        Point("measurement1")
+        .tag("tagname1", "tagvalue1")
+        .field("field1", value)
+      )
+      write_api.write(bucket=bucket, org="ChetcoDigital", record=point)
+      time.sleep(1) # separate points by 1 second
+
+
 
     
     if debug_all: log.info('insert_aws_influxdb2: convert_influxdbcloud_json tagpairs length %s:  ', len(mydataIDBC))
 
     
-    dbc.write_points(mydataIDBC, time_precision='ms')
+    #dbc.write_points(mydataIDBC, time_precision='ms')
 
     if debug_all: log.info("insert_aws_influxdb2: write_points influxDB! %s", deviceid)
 
