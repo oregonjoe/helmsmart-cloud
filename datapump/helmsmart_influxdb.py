@@ -43,7 +43,7 @@ from influxdb.client import InfluxDBClientError
 from influxdb.client import InfluxDBServerError
 
 import influxdb_client, os, time
-from influxdb_client import InfluxDBClient as InfluxDBClientv2, Point, WritePrecision
+from influxdb_client import InfluxDBClient, Point, WritePrecision
 from influxdb_client.client.write_api import SYNCHRONOUS
 
 
@@ -757,7 +757,7 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
     bucket = os.environ.get('AWSIFDBBucket')
 
     #dbc = InfluxDBCloud(IFDBhost, IFDBport, IFDBusername, AWSIFDBpassword, AWSIFDBdatabase,  ssl=True)
-    write_client = influxdb_client.InfluxDBCloudv2(url=url, token=token, org=org)
+    write_client = influxdb_client.InfluxDBCloud(url=url, token=token, org=org)
     #client = InfluxDBCloud(host=url, token=token, database=bucket, org=org)
     if debug_all: log.info('insert_aws_influxdb2:  InfluxDB write device=%s  points = %s', deviceid, len(mydataIDBC))
     #db.write_points_with_precision(mydata, time_precision='ms')
