@@ -16,7 +16,7 @@ import logging
 # Comment to enable/disable
 # ********************************************************************
 debug_all = True
-debug_all = False
+#debug_all = False
 
 
 
@@ -32,8 +32,9 @@ debug_all = False
 #NOTSET
 #If you set the root logger level when configuring as logging.DEBUG, it will write all the logs with the levels above that.
 
-#logging.basicConfig(level=logging.DEBUG)
-logging.basicConfig(level=logging.ERROR)
+logging.basicConfig(level=logging.DEBUG)
+#logging.basicConfig(level=logging.ERROR)
+#logging.basicConfig(level=logging.CRITICAL)
 log = logging
 
 
@@ -732,6 +733,95 @@ def insert_influxdb3_cloud(deviceid, mydataIDBC):
     if debug_all: log.error("Error: %s" % e)
     
   if debug_all: log.info("inserted into influxDB3-Cloud! %s", deviceid)            
+
+
+#AWS influxdb2 long term insert
+def insert_aws_influxdb2(deviceid, mydataIDBC):
+
+  try:
+
+    IFDBhost = os.environ.get('IFDBhost')
+    IFDBport = os.environ.get('IFDBport')
+    IFDBusername = os.environ.get('IFDBusername')
+    AWSIFDBpassword = os.environ.get('IFDBpassword')
+    AWSIFDBdatabase = os.environ.get('IFDBdatabase')
+    
+
+    dbc = InfluxDBCloud(IFDBhost, IFDBport, IFDBusername, IFDBpassword, IFDBdatabase,  ssl=True)
+    if debug_all: log.info('insert_aws_influxdb2:  InfluxDB write device=%s  points = %s', deviceid, len(mydataIDBC))
+    #db.write_points_with_precision(mydata, time_precision='ms')
+
+
+    #Add count of number of records written to local status
+    #mydataIDBC.append(convert_influxdbcloud_json(record[TIMESTAMP], int(len(mydataIDBC)),   'deviceid:' + deviceid + '.sensor:helmsmartstat.source:FF.instance:0.type:NULL.parameter:write_records.HelmSmart'   ) )         
+
+    """
+    #Add count of number of records written to global status
+    ts = int(time.time()) * 1000
+    #if debug_all: log.info('insert_influxdb_cloud: convert_influxdbcloud_json ts %s:  ', ts)
+  
+    myjsonkeys = { 'deviceid': device}
+    #if debug_all: log.info('freeboard: convert_influxdbcloud_json myjsonkeys %s:  ', myjsonkeys)
+    
+      
+    values = {'records':len(mydataIDBC)}
+    measurement = 'HelmSmartDB'
+    #if debug_all: log.info('insert_influxdb_cloud: convert_influxdbcloud_json values %s:  ', values)
+    
+    ifluxjson ={"measurement":measurement, "time": ts, "tags":myjsonkeys, "fields": values}
+    mydataIDBC.append(ifluxjson)
+    """
+
+    
+    if debug_all: log.info('insert_aws_influxdb2: convert_influxdbcloud_json tagpairs length %s:  ', len(mydataIDBC))
+
+    
+    dbc.write_points(mydataIDBC, time_precision='ms')
+
+    if debug_all: log.info("insert_aws_influxdb2: write_points influxDB! %s", deviceid)
+
+    
+  #except influxdb.InfluxDBClientError as e:   
+  except InfluxDBClientError as e:
+
+    if debug_all: log.error('insert_aws_influxdb2: InfluxDBServerError error in InfluxDB-Cloud write %s:  ' % str(e))
+
+  except InfluxDBServerError as e:
+    if debug_all: log.info('insert_aws_influxdb2:  InfluxDB write device=%s  points = %s', deviceid, len(mydataIDBC))
+    if debug_all: log.info('insert_aws_influxdb2: inFlux error in InfluxDBServer write %s:  ' % str(e))    
+    if debug_all: log.error('insert_aws_influxdb2: inFlux error in InfluxDBServer write %s:  ' % str(e))
+    pass
+    
+  except TypeError as e:
+    if debug_all: log.error('insert_aws_influxdb2: TypeError in InfluxDB write %s:  ', deviceid)
+    #e = sys.exc_info()[0]
+
+    if debug_all: log.error('insert_aws_influxdb2: TypeError in InfluxDB write %s:  ' % str(e))
+    
+  except KeyError as e:
+    if debug_all: log.error('insert_aws_influxdb2: KeyError in InfluxDB write %s:  ', deviceid)
+    #e = sys.exc_info()[0]
+
+    if debug_all: log.error('insert_aws_influxdb2: KeyError in InfluxDB write %s:  ' % str(e))
+
+  except NameError as e:
+    if debug_all: log.error('insert_aws_influxdb2: NameError in InfluxDB write %s:  ', deviceid)
+    #e = sys.exc_info()[0]
+
+    if debug_all: log.error('insert_aws_influxdb2: NameError in InfluxDB write %s:  ' % str(e))   
+    
+  except AttributeError as e:
+    if debug_all: log.error('insert_aws_influxdb2: AttributeError in InfluxDB write %s:  ', deviceid)
+    #e = sys.exc_info()[0]
+
+    if debug_all: log.error('insert_aws_influxdb2: AttributeError in InfluxDB write %s:  ' % str(e))
+    
+  except:
+    if debug_all: log.error('insert_aws_influxdb2: Error in InfluxDB write %s:  ', deviceid)
+    e = sys.exc_info()[0]
+    if debug_all: log.error("Error: %s" % e)
+    
+  if debug_all: log.info("inserted into insert_aws_influxdb2! %s", deviceid)            
 
 
     
