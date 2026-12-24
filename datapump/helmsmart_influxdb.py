@@ -757,7 +757,7 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
     bucket = os.environ.get('AWSIFDBBucket')
 
     #dbc = InfluxDBCloud(IFDBhost, IFDBport, IFDBusername, AWSIFDBpassword, AWSIFDBdatabase,  ssl=True)
-    write_client = influxdb_client.InfluxInfluxDBClient(url=url, token=token, org=org)
+    write_client = influxdb_client.InfluxDBClient(url=url, token=token, org=org)
     #client = InfluxDBCloud(host=url, token=token, database=bucket, org=org)
     if debug_all: log.info('insert_aws_influxdb2:  InfluxDB write device=%s  points = %s', deviceid, len(mydataIDBC))
     #db.write_points_with_precision(mydata, time_precision='ms')
