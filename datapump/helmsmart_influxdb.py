@@ -710,9 +710,9 @@ def insert_influxdb3_cloud(deviceid, mydataIDBC):
     if debug_all: log.info("insert_influxdb3_cloud: write_points influxDB3-Cloud! %s", deviceid)
 
 
-    query = "SELECT * FROM 'HS_001EC010AD69' WHERE time >= now() - interval '1 hour' "   
-    response= client.query(query=query, language="sql")
-    log.info('insert_influxdb3_cloud:  InfluxDB-Cloud response  %s:', response)
+    #query = "SELECT * FROM 'HS_001EC010AD69' WHERE time >= now() - interval '1 hour' "   
+    #response= client.query(query=query, language="sql")
+    #log.info('insert_influxdb3_cloud:  InfluxDB-Cloud response  %s:', response)
     
   #except influxdb.InfluxDBClientError as e:   
   except InfluxDBWriteException as e:
@@ -953,7 +953,7 @@ def insert_influxdbv1v2(deviceid, mydataIDBC):
     IFDBdatabase = os.environ.get('AWSIFDBdatabase')
 
     IFDBhost = "https://0v17xvut1z-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws"
-
+    IFDBdatabase = 'pushsmart'
 
     dbc = InfluxDBCloud(IFDBhost, IFDBport, IFDBusername, IFDBpassword, IFDBdatabase,  ssl=True)
     if debug_all: log.info('insert_influxdbv1v2:  InfluxDB write device=%s  points = %s', deviceid, len(mydataIDBC))

@@ -2732,8 +2732,8 @@ def insert_influxdb_cloud(fact_info, device, records):
     if debug_all: log.info('Sync:  insert_influxdb write device=%s  points = %s', record[DEVICE], len(mydataIDBC))
 
     #insert into InfluxDB2 short term storage
-    insert_aws_influxdb2(record[DEVICE], mydataIDBC)
-    #insert_influxdbv1v2(record[DEVICE], mydataIDBC)
+    #insert_aws_influxdb2(record[DEVICE], mydataIDBC)
+    insert_influxdbv1v2(record[DEVICE], mydataIDBC)
 
     
 
@@ -2741,7 +2741,7 @@ def insert_influxdb_cloud(fact_info, device, records):
 
     
     #insert into InfluxDB3 short term storage
-    insert_influxdb3_cloud(record[DEVICE], mydataIDBC)
+    #insert_influxdb3_cloud(record[DEVICE], mydataIDBC)
 
     #if debug_all: log.info('Sync:  insert_influxdb3_cloud write device=%s  points = %s', record[DEVICE], len(mydataIDBC))
 
