@@ -9870,6 +9870,535 @@ def inFluxDB3_environmental():
     IFDBCOrg = "ChetcoDigital"
     IFDBCBucket = "pushsmart"
     IFDBCURL = "https://lhdeox5bfz-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8181"
+
+    url = os.environ.get('AWSIFDBhost')
+    token = os.environ.get('AWSInfluxDBCloudToken')
+    org = os.environ.get('AWSInfluxDBCloudOrg')
+    database = os.environ.get('AWSIFDBdatabase')
+    bucket = os.environ.get('AWSIFDBBucket')
+    
+    response = None
+    
+
+    if int(starttime) != 0:
+      epochtimes = getendepochtimes(int(starttime), Interval)
+      
+    else:
+      epochtimes = getepochtimes(Interval)
+
+    
+    startepoch = epochtimes[0]
+    endepoch = epochtimes[1]
+    if resolution == "":
+      resolution = epochtimes[2]
+
+
+    strvalue = ""
+    value1 = '---'
+    value2 = '---'
+    value3 = '---'
+    value4 = '---'
+
+    temperature=[]
+    atmospheric_pressure=[]
+    humidity=[]
+    
+    mydatetime = datetime.datetime.now()
+    myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")        
+
+    deviceid = getedeviceid(deviceapikey)
+    
+    log.info("freeboard deviceid %s", deviceid)
+
+    if deviceid == "":
+        callback = request.args.get('callback')
+        return '{0}({1})'.format(callback, {'update':'False', 'status':'deviceid error' })
+
+
+    #host = 'hilldale-670d9ee3.influxcloud.net' 
+    #port = 8086
+    #username = 'helmsmart'
+    #password = 'Salm0n16'
+    #database = 'pushsmart-cloud'
+
+
+      
+
+    measurement = "HelmSmart"
+    measurement = 'HS_' + str(deviceid)
+    
+    #serieskeys={'deviceid'=deviceid, 'sensor'='environmental_data', 'instance'='0', 'type'='Outside_Temperature'}
+
+    serieskeys=" deviceid='"
+    serieskeys= serieskeys + deviceid + "' AND "
+    if env_type == "inside":
+      serieskeys= serieskeys +  " sensor='environmental_data' AND instance='0' AND (type='Inside Temperature' OR type='Inside Humidity')"
+
+    elif env_type == "inside mesh":
+      serieskeys= serieskeys +  " sensor='environmental_data' AND instance='" + Instance + "' "
+
+      
+    elif env_type == "sea":
+      serieskeys= serieskeys +  " sensor='environmental_data' AND instance='0' AND (type='Sea Temperature' OR type='Inside Humidity')"
+
+      
+    else:
+      serieskeys= serieskeys +  " sensor='environmental_data' AND instance='0' AND (type='Outside Temperature' OR type='Outside Humidity')"
+
+
+
+
+
+      
+    #serieskeys= serieskeys +  " sensor='environmental_data'  AND type='Outside_Temperature'"
+    #serieskeys= serieskeys +  " sensor='environmental_data'  "
+    
+    Key2="deviceid:001EC010AD69.sensor:environmental_data.source:0.instance:0.type:Outside_Temperature.parameter:humidity.HelmSmart"
+    Key3="deviceid:001EC010AD69.sensor:environmental_data.source:0.instance:0.type:Outside_Temperature.parameter:atmospheric_pressure.HelmSmart"
+
+
+
+    log.info("inFluxDB3_environmental Query InfluxDB-Cloud:%s", serieskeys)
+    log.info("inFluxDB3_environmental Create InfluxDB %s", IFDBCBucket)
+
+    
+
+
+
+	
+    #dbc = InfluxDBCloud(host, port, username, password, database,  ssl=True)	
+    #dbc = InfluxDBClient3(host=IFDBCURL, token=IFDBCToken, database=IFDBDatabase, org=IFDBCOrg)
+    dbc = InfluxDBClient3(host=IFDBCURL, token=IFDBCToken, database=IFDBDatabase, org=IFDBCOrg)
+
+    
+    if debug_all: log.info('insert_influxdb3_cloud: dbc initilized %s:  ', deviceid)
+
+
+
+    if serieskeys.find("*") > 0:
+        serieskeys = serieskeys.replace("*", ".*")
+
+  
+    if mode == "median":
+      query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, median(temperature) AS temperature, median(atmospheric_pressure) AS  atmospheric_pressure, median(humidity) AS humidity from "{}" '
+                     'where {} AND time >= now() - INTERVAL {} '
+                     'group by 1, hstime '
+                     'order by 1 DESC ') \
+                .format( resolution, measurement, serieskeys,  Interval)
+
+    elif mode == "max":
+      query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, max(temperature) AS temperature, max(atmospheric_pressure) AS  atmospheric_pressure, max(humidity) AS humidity from "{}" '
+                     'where {} AND time >= now() - INTERVAL {} '
+                     'group by 1, hstime '
+                     'order by 1 DESC ') \
+                .format( resolution, measurement, serieskeys,  Interval)
+
+    elif mode == "min":
+      query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, min(temperature) AS temperature, min(atmospheric_pressure) AS  atmospheric_pressure, min(humidity) AS humidity from "{}" '
+                     'where {} AND time >= now() - INTERVAL {} '
+                     'group by 1, hstime '
+                     'order by 1 DESC ') \
+                .format( resolution, measurement, serieskeys,  Interval)
+
+        
+    else:
+      query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, mean(temperature) AS temperature, mean(atmospheric_pressure) AS  atmospheric_pressure, mean(humidity) AS humidity from "{}" '
+                     'where {} AND time >= now() - INTERVAL {} '
+                     'group by 1, hstime '
+                     'order by 1 DESC ') \
+                .format( resolution, measurement, serieskeys,  Interval)
+
+      
+    """
+    query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, mean(temperature) AS temperature, mean(atmospheric_pressure) AS  atmospheric_pressure, mean(humidity) AS humidity from "{}" '
+                   'where {} AND time >= now() - INTERVAL {} '
+                   'group by 1, hstime '
+                   'order by 1 DESC ') \
+              .format( resolution, measurement, serieskeys,  Interval)
+    """
+
+
+    """
+    if serieskeys.find("*") > 0:
+        serieskeys = serieskeys.replace("*", ".*")
+
+        query = ('select  median(temperature) AS temperature, median(atmospheric_pressure) AS  atmospheric_pressure, median(humidity) AS humidity from {} '
+                     'where {} AND time > {}s and time < {}s '
+                     'group by time({}s) ') \
+                .format( measurement, serieskeys,
+                        startepoch, endepoch,
+                        resolution)
+    else:
+      
+      query = ('select  median(temperature) AS temperature, median(atmospheric_pressure) AS  atmospheric_pressure, median(humidity) AS humidity from {} '
+                     'where {} AND time > {}s and time < {}s '
+                     'group by time({}s) ') \
+                .format( measurement, serieskeys,
+                        startepoch, endepoch,
+                        resolution)
+ 
+    """
+
+    """
+        from(bucket: "pushsmart")
+        |> range(start: -1h)
+        |> filter(fn: (r) => r["_measurement"] == "HS_001EC010AD69")
+        |> filter(fn: (r) => r["sensor"] == "temperature_data")
+        |> filter(fn: (r) => r["_field"] == "air_temperature")
+        |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)
+        |> yield(name: "mean_temp")
+    """    
+    query_api = client.query_api()
+    query = f'from(bucket: "pushsmart") |> range(start: -1h)  |> filter(fn: (r) => r["_measurement"] == "HS_001EC010AD69") |> filter(fn: (r) => r["sensor"] == "temperature_data") |> filter(fn: (r) => r["_field"] == "air_temperature") |> aggregateWindow(every: 5m, fn: mean, createEmpty: false) |> yield(name: "mean_temp")'
+
+    log.info("inFluxDB3_environmental data Query %s", query)
+
+
+    try:
+      tables = query_api.query(query, org=org)
+
+      if debug_all: log.info("inFluxDB3_environmental: query_points tables! %s", tables)
+      for table in tables:
+        if debug_all: log.info("inFluxDB3_environmental: query_points table! %s", table)
+      
+        #response= dbc.query(query=query, language="sql")
+        
+    except TypeError as e:
+        log.info('inFluxDB3_environmental: Type Error in InfluxDB mydata append %s:  ', deviceid)
+        log.info('inFluxDB3_environmental: Type Error in InfluxDB mydata append %s:  ' % str(e))
+            
+    except KeyError as e:
+        log.info('inFluxDB3_environmental: Key Error in InfluxDB mydata append %s:  ', deviceid)
+        log.info('inFluxDB3_environmental: Key Error in InfluxDB mydata append %s:  ' % str(e))
+
+    except NameError as e:
+        log.info('inFluxDB3_environmental: Name Error in InfluxDB mydata append %s:  ', deviceid)
+        log.info('inFluxDB3_environmental: Name Error in InfluxDB mydata append %s:  ' % str(e))
+            
+    except IndexError as e:
+        log.info('freeboard: Index error in InfluxDB mydata append %s:  ', deviceid)
+        log.info('freeboard: Index Error in InfluxDB mydata append %s:  ' % str(e))  
+
+    except ValueError as e:
+      #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
+      log.info('inFluxDB3_environmental: Value Error in InfluxDB  %s:  ' % str(e))
+
+    except AttributeError as e:
+      #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
+      log.info('inFluxDB3_environmental: AttributeError in InfluxDB  %s:  ' % str(e))     
+
+    except InfluxDB3ClientQueryException  as e:
+      log.info('inFluxDB3_environmental: InfluxDB3ClientQueryException  Error in InfluxDB  %s:  ' % str(e))
+
+
+            
+    except:
+        log.info('inFluxDB3_environmental: Error in InfluxDB mydata append %s:', deviceid)
+        e = sys.exc_info()[0]
+        log.info("freeboard: Error: %s" % e)
+        pass
+
+    if response is None:
+        log.info('inFluxDB3_environmental: InfluxDB Query has no data ')
+        callback = request.args.get('callback')
+        #return '{0}({1})'.format(callback, {'update':'False', 'status':'missing' })
+        return '{0}({1})'.format(callback, {'date_time':myjsondate, 'status':'missing', 'update':'False','temperature':list(reversed(temperature)), 'atmospheric_pressure':list(reversed(atmospheric_pressure)), 'humidity':list(reversed(humidity))})     
+      
+
+    if not response:
+        log.info('inFluxDB3_environmental: InfluxDB Query has no data ')
+        callback = request.args.get('callback')
+        #return '{0}({1})'.format(callback, {'update':'False', 'status':'missing' })
+        return '{0}({1})'.format(callback, {'date_time':myjsondate, 'status':'missing', 'update':'False','temperature':list(reversed(temperature)), 'atmospheric_pressure':list(reversed(atmospheric_pressure)), 'humidity':list(reversed(humidity))})     
+
+    #log.info('inFluxDB3_environmental:  InfluxDB-Cloud response  %s:', response)
+
+    dbc.close()
+    
+    try:
+    
+      strvalue = ""
+      value1 = '---'
+      value2 = '---'
+      value3 = '---'
+      value4 = '---'
+
+      temperature=[]
+      atmospheric_pressure=[]
+      atmospheric_pressure_sea=[]
+      humidity=[]
+      altitude=[]
+      ts =startepoch*1000
+
+
+      
+      #points = list(response.get_points())
+      #points = response.select(['hstime', 'temperature', 'atmospheric_pressure', 'humidity'])
+      #log.info('inFluxDB3_environmental:  InfluxDB-Cloud points %s:', points)
+
+      rows_as_dicts = response.to_pylist()
+      #log.info('inFluxDB3_environmental:  InfluxDB-Cloud rows_as_dicts %s:', rows_as_dicts)
+
+      """
+      for row in rows_as_dicts:
+        log.info('inFluxDB3_environmental:  InfluxDB-Cloud row %s:', row)
+
+
+
+        mydatetimestr = row['hstime']
+        #mydatetime = datetime.fromisoformat(mydatetimestr)
+        log.info('inFluxDB3_environmental:: mydatetime %s:  ' % mydatetimestr)
+        
+        temperature = row['temperature']     
+        log.info('inFluxDB3_environmental:  InfluxDB-Cloud temperature %s:', temperature)
+
+        temperature = row.get('temperature', "---")        
+        log.info('inFluxDB3_environmental:  InfluxDB-Cloud temperature %s:', temperature)
+      """  
+      """      
+      cols_as_dict = response.to_pydict()
+      log.info('inFluxDB3_environmental:  InfluxDB-Cloud cols_as_dict %s:', cols_as_dict)
+
+      temperature = response['temperature'][0].as_py()
+      log.info('inFluxDB3_environmental:  InfluxDB-Cloud temperature[0] %s:', temperature)
+
+      
+      ts_points = response.select(['hstime'])
+      log.info('inFluxDB3_environmental:  InfluxDB-Cloud ts_points %s:', ts_points)
+
+      temperature_points = response.select(['temperature'])
+      log.info('inFluxDB3_environmental:  InfluxDB-Cloud temperature_points %s:', temperature_points)
+
+      atmospheric_pressure_points = response.select(['atmospheric_pressure'])
+      log.info('inFluxDB3_environmental:  InfluxDB-Cloud atmospheric_pressure_points %s:', atmospheric_pressure_points)
+
+      humidity_points = response.select(['humidity'])
+      log.info('inFluxDB3_environmental:  InfluxDB-Cloud humidity_points %s:', humidity_points)
+      """
+      
+      for point in rows_as_dicts:
+        log.info('inFluxDB3_environmental:  InfluxDB-Cloud point %s:', point)
+        
+        value1 = '---'
+        value2 = '---'
+        value3 = '---'
+        value4 = '---'
+        value5 = '---'
+      
+        if point is not None:
+          
+          mydatetimestr = point['hstime']
+          #log.info('inFluxDB3_environmental:: mydatetimestr %s:  ' % mydatetimestr)
+          
+          # convert string to datetime opject
+          #mydatetime = datetime.datetime.strptime(mydatetimestr, '%Y-%m-%dT%H:%M:%S%z')
+          #mydatetime = datetime.fromisoformat(mydatetimestr)
+          mydatetime =point['hstime']
+          #log.info('inFluxDB3_environmental:: mydatetime %s:  ' % mydatetime)
+
+          # set timezone of new datetime opbect
+          mydatetimetz = mydatetime.replace(tzinfo=ZoneInfo(mytimezone))
+          #log.info('inFluxDB3_environmental:: mydatetimetz %s:  ' % mydatetimetz)    
+
+          ## This dosnt work for python 3.11 anymore
+          ## throws an OverFlow error
+          ##dtt = mydatetimetz.timetuple()
+          ##ts = int(mktime(dtt)*1000)
+          ## So we need to convert datetime directly to seconds and add in timezone offesets
+
+          # get seconds offset for selected timezone
+          tzoffset = mydatetimetz.utcoffset().total_seconds()
+          #log.info('inFluxDB3_environmental:: tzoffset %s:  ' % tzoffset)           
+
+          # adjust GMT time for slected timezone for display purposes
+          ts = int((mydatetime.timestamp() + tzoffset) * 1000 )
+          #log.info('inFluxDB3_environmental:: ts %s:  ' % ts)
+
+          
+        if 'temperature' in point:    
+          value1 = convertfbunits(point['temperature'],  convertunittype('temperature', units))
+        temperature.append({'epoch':ts, 'value':value1})
+          
+        if 'atmospheric_pressure' in point:           
+          value2 = convertfbunits(point['atmospheric_pressure'], convertunittype('baro_pressure', units))
+        atmospheric_pressure.append({'epoch':ts, 'value':value2})
+                    
+        if 'humidity' in point:          
+          value3 = convertfbunits(point['humidity'], 26)
+        humidity.append({'epoch':ts, 'value':value3})
+
+                    
+        if 'altitude' in point:         
+          value4 = convertfbunits(point['altitude'], 32)
+        altitude.append({'epoch':ts, 'value':value4})
+
+
+        if 'atmospheric_pressure' in point and 'altitude' in point:
+          #get pressure in KPa
+          value2 = convertfbunits(point['atmospheric_pressure'], 9)
+          #get altitde in feet
+          value4 = convertfbunits(point['altitude'], 32)
+          # get adjustment for altitude in KPa
+          #value5 = getAtmosphericCompensation(value4)
+          value5 =0
+          #add offset if any in KPa
+          value5 = convertfbunits(value2 + value5, convertunittype('baro_pressure', units))
+
+      
+        atmospheric_pressure_sea.append({'epoch':ts, 'value':value5})        
+ 
+
+          
+        #mydatetimestr = str(point['time'])
+
+        #mydatetime = datetime.datetime.strptime(mydatetimestr, '%Y-%m-%dT%H:%M:%SZ')
+
+      #log.info('freeboard: freeboard returning data values temperature:%s, baro:%s, humidity:%s  ', value1,value2,value3)
+
+      """
+      log.info('freeboard: before exosite write:')
+      o = onep.OnepV1()
+
+      cik = '5b38da024d8a1f252e575202afb431ef22d3eb66'
+      #dataport_alias = 'Device'
+      #val_to_write = 'Data'
+      dataport_alias = 'air_temperature'
+      val_to_write =float(value1)
+
+      #testvar = o.write(cik, {"alias": dataport_alias}, val_to_write,{})
+      #log.info('freeboard: fter exosite write:%s', testvar)
+      o.write(cik, {"alias": dataport_alias}, val_to_write,{})
+      log.info('freeboard: after exosite write:')
+
+       """
+
+      InfluxDBCloudMAXAPI = getuserapiratemax(deviceapikey)
+      log.info('inFluxDB3_environmental - MemCache  set deviceapikey %s InfluxDBCloudMAXAPI %s:  ', deviceapikey, InfluxDBCloudMAXAPI)
+
+      myjsondatetz = mydatetime.strftime("%B %d, %Y %H:%M:%S")        
+
+      try:
+        mc.set(deviceapikey + "_inFluxDB3_environmental_" + Instance, myjsondatetz, time=int(InfluxDBCloudMAXAPI))
+        log.info('inFluxDB3_environmental - MemCache  set deviceapikey %s payload %s:  ', deviceapikey, myjsondatetz)
+
+      except NameError as e:
+        log.info('inFluxDB3_environmental - MemCache set NameError %s:  ' % str(e))
+
+        
+      except:
+
+        log.info('inFluxDB3_environmental - MemCache set error  deviceapikey %s payload %s:  ', deviceapikey, myjsondatetz)
+        e = sys.exc_info()[0]
+        log.info('inFluxDB3_environmental - MemCache set error %s:  ' % e)
+
+
+      
+
+      callback = request.args.get('callback')
+      #myjsondatetz = mydatetime.strftime("%B %d, %Y %H:%M:%S")        
+      #return '{0}({1})'.format(callback, {'date_time':myjsondate, 'update':'True','temperature':value1, 'baro':value2, 'humidity':value3})
+      return '{0}({1})'.format(callback, {'date_time':myjsondate, 'update':'True','temperature':list(reversed(temperature)), 'atmospheric_pressure':list(reversed(atmospheric_pressure)), 'humidity':list(reversed(humidity)), 'altitude':list(reversed(altitude)), 'atmospheric_pressure_sea':list(reversed(atmospheric_pressure_sea))})     
+
+    except AttributeError as e:
+      #log.info('inFluxDB_GPS: AttributeError in freeboard_environmental %s:  ', SERIES_KEY1)
+      #e = sys.exc_info()[0]
+
+      log.info('inFluxDB3_environmental: AttributeError in freeboard_environmental %s:  ' % str(e))
+
+    except KeyError as e:
+      log.info('inFluxDB3_environmental:  KeyError in freeboard_environmental point %s:  ', response)
+      #e = sys.exc_info()[0]
+      log.info('inFluxDB3_environmental: KeyError in freeboard_environmental %s:  ' % str(e))
+      
+    except TypeError as e:
+      log.info('inFluxDB3_environmental:  TypeError in freeboard_environmental point %s:  ', response)
+      #e = sys.exc_info()[0]
+      log.info('inFluxDB3_environmental: TypeError in freeboard_environmental %s:  ' % str(e))
+      
+    except ValueError as e:
+      log.info('inFluxDB3_environmental: ValueError in freeboard_environmental point %s:  ', response)
+      #e = sys.exc_info()[0]
+
+      log.info('inFluxDB3_environmental: ValueError in freeboard_environmental point%s:  ' % str(e))            
+      
+    except NameError as e:
+      #log.info('inFluxDB_GPS: NameError in convert_influxdb_gpsjson %s:  ', SERIES_KEY1)
+      #e = sys.exc_info()[0]
+      log.info('inFluxDB3_environmental: NameError in freeboard_environmental %s:  ' % str(e))           
+
+    except IndexError as e:
+      log.info('inFluxDB3_environmental: IndexError in freeboard_environmental point %s:  ', response)
+      #e = sys.exc_info()[0]
+      log.info('inFluxDB3_environmental: IndexError in freeboard_environmental %s:  ' % str(e))
+
+    except OverflowError as e:
+      log.info('inFluxDB3_environmental: OverflowError in freeboard_environmental point %s:  ', response)
+      #e = sys.exc_info()[0]
+      log.info('inFluxDB3_environmental: OverflowError in freeboard_environmental %s:  ' % str(e))
+
+      
+    #except pyonep.exceptions.JsonRPCRequestException as ex:
+    #    print('JsonRPCRequestException: {0}'.format(ex))
+        
+    #except pyonep.exceptions.JsonRPCResponseException as ex:
+    #    print('JsonRPCResponseException: {0}'.format(ex))
+        
+    #except pyonep.exceptions.OnePlatformException as ex:
+    #    print('OnePlatformException: {0}'.format(ex))
+       
+    except:
+        log.info('inFluxDB3_environmental: Error in geting freeboard_environmental response %s:  ', response)
+        e = sys.exc_info()[0]
+        log.info('inFluxDB3_environmental: Error in geting freeboard_environmental ststs %s:  ' % e)
+        #return jsonify(update=False, status='missing' )
+        callback = request.args.get('callback')
+        return '{0}({1})'.format(callback, {'update':'False', 'status':'error' })
+
+  
+    #return jsonify(status='error',  update=False )
+    callback = request.args.get('callback')
+    return '{0}({1})'.format(callback, {'update':'False', 'status':'error' })
+
+
+@app.route('/inFluxDBv3_environmental')
+@cross_origin()
+def inFluxDBv3_environmental():
+
+    deviceapikey = request.args.get('apikey','')
+    serieskey = request.args.get('datakey','')
+    Interval = request.args.get('interval',"1 hours")
+    Instance = request.args.get('instance','0')
+    resolution = request.args.get('resolution',"5 minutes")
+    env_type = request.args.get('type',"outside")
+    mytimezone = request.args.get('timezone',"UTC")
+    units= request.args.get('units',"US")
+    mode  = request.args.get('mode',"median")
+    
+    starttime = request.args.get('start','0')
+
+
+    # get cached key to see if we havenet timmed out yet from the last api call
+    data = mc.get(deviceapikey + "_inFluxDB3_environmental_" + Instance)
+
+    # check if ley exists and not expired yet
+    if data is not None:
+      log.info('inFluxDB3_environmental - MemCache  get deviceapikey %s data %s:  ', deviceapikey, data)
+      callback = request.args.get('callback')
+      return '{0}({1})'.format(callback, {'update':'False', 'status':'exceed max api rate' })
+
+
+
+    IFDBCToken = os.environ.get('InfluxDBCloudToken')
+    IFDBCOrg = os.environ.get('InfluxDBCloudOrg')
+    IFDBCBucket = os.environ.get('InfluxDBCloudBucket')
+    IFDBCURL = os.environ.get('InfluxDBCloudURL')
+    IFDBDatabase = os.environ.get('IFDBDatabase')
+    InfluxDBCloudMAXAPI = os.environ.get('InfluxDBCloudMAXAPI')
+
+    IFDBCToken = "apiv3_NJVGXkT11VAFQovFqFfH-XvXeQzkxnCWAdaiPbYjlLsLPXeINBaAlRv-yPjCMlkimQimqQGSmUpRrcGbbZ76Lw"
+    IFDBCOrg = "ChetcoDigital"
+    IFDBCBucket = "pushsmart"
+    IFDBCURL = "https://lhdeox5bfz-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8181"
     
     response = None
     
@@ -10333,7 +10862,6 @@ def inFluxDB3_environmental():
     #return jsonify(status='error',  update=False )
     callback = request.args.get('callback')
     return '{0}({1})'.format(callback, {'update':'False', 'status':'error' })
-
 
 
 
