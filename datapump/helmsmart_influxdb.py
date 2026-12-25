@@ -622,6 +622,16 @@ def insert_influxdb3_cloud(deviceid, mydataIDBC):
     IFDBCURL = os.environ.get('InfluxDBCloudURL')
 
     database=os.environ.get('IFDBDatabase')	
+
+    IFDBCToken = os.environ.get('InfluxDBCloudToken')
+    IFDBCOrg = os.environ.get('InfluxDBCloudOrg')
+    IFDBCBucket = os.environ.get('InfluxDBCloudBucket')
+    IFDBCURL = os.environ.get('InfluxDBCloudURL')
+
+    IFDBCToken = "apiv3_NJVGXkT11VAFQovFqFfH-XvXeQzkxnCWAdaiPbYjlLsLPXeINBaAlRv-yPjCMlkimQimqQGSmUpRrcGbbZ76Lw"
+    IFDBCOrg = "ChetcoDigital"
+    IFDBCBucket = "pushsmart"
+    IFDBCURL = "https://lhdeox5bfz-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8181"
 	
 	
     client = InfluxDBClient3(host=IFDBCURL, token=IFDBCToken, database=IFDBCBucket, org=IFDBCOrg)
