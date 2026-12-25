@@ -823,7 +823,8 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
       )
         
       if debug_all: log.info('insert_aws_influxdb2: convert_influxdbcloud_json tagpairs length %s:  ', len(mydataIDBC))
-      write_api.write(bucket=bucket, record=point)
+      #write_api.write(bucket=bucket, record=point)
+      write_api.write(bucket='asadda', record=[])
       #write_api.write(bucket=bucket, org="ChetcoDigital", record=point)
       #write_client.write(database=database, record=points) 
       #dbc.write_points(mydataIDBC, time_precision='ms')
