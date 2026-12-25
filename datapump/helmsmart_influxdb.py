@@ -922,6 +922,96 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
     
   if debug_all: log.info("inserted into insert_aws_influxdb2! %s", deviceid)            
 
+#legacy influxdb long term insert
+def insert_influxdbv1v2(deviceid, mydataIDBC):
 
+  try:
+
+
+    
+    IFDBhost = os.environ.get('AWSIFDBhost')
+    IFDBport = os.environ.get('AWSIFDBport')
+    IFDBusername = os.environ.get('AWSIFDBusername')
+    IFDBpassword = os.environ.get('AWSInfluxDBCloudToken')
+    IFDBdatabase = os.environ.get('AWSIFDBdatabase')
+
+
+
+
+    dbc = InfluxDBCloud(IFDBhost, IFDBport, IFDBusername, IFDBpassword, IFDBdatabase,  ssl=True)
+    if debug_all: log.info('insert_influxdbv1v2:  InfluxDB write device=%s  points = %s', deviceid, len(mydataIDBC))
+    #db.write_points_with_precision(mydata, time_precision='ms')
+
+
+    #Add count of number of records written to local status
+    #mydataIDBC.append(convert_influxdbcloud_json(record[TIMESTAMP], int(len(mydataIDBC)),   'deviceid:' + deviceid + '.sensor:helmsmartstat.source:FF.instance:0.type:NULL.parameter:write_records.HelmSmart'   ) )         
+
+    """
+    #Add count of number of records written to global status
+    ts = int(time.time()) * 1000
+    #if debug_all: log.info('insert_influxdb_cloud: convert_influxdbcloud_json ts %s:  ', ts)
+  
+    myjsonkeys = { 'deviceid': device}
+    #if debug_all: log.info('freeboard: convert_influxdbcloud_json myjsonkeys %s:  ', myjsonkeys)
+    
+      
+    values = {'records':len(mydataIDBC)}
+    measurement = 'HelmSmartDB'
+    #if debug_all: log.info('insert_influxdb_cloud: convert_influxdbcloud_json values %s:  ', values)
+    
+    ifluxjson ={"measurement":measurement, "time": ts, "tags":myjsonkeys, "fields": values}
+    mydataIDBC.append(ifluxjson)
+    """
+
+    
+    if debug_all: log.info('insert_influxdbv1v2: convert_influxdbcloud_json tagpairs length %s:  ', len(mydataIDBC))
+
+    
+    dbc.write_points(mydataIDBC, time_precision='ms')
+
+    if debug_all: log.info("insert_influxdbv1v2: write_points influxDB! %s", deviceid)
+
+    
+  #except influxdb.InfluxDBClientError as e:   
+  except InfluxDBClientError as e:
+
+    if debug_all: log.error('insert_influxdbv1v2: InfluxDBServerError error in InfluxDB-Cloud write %s:  ' % str(e))
+
+  except InfluxDBServerError as e:
+    if debug_all: log.info('insert_influxdbv1v2:  InfluxDB write device=%s  points = %s', deviceid, len(mydataIDBC))
+    if debug_all: log.info('insert_influxdbv1v2: inFlux error in InfluxDBServer write %s:  ' % str(e))    
+    if debug_all: log.error('insert_influxdbv1v2: inFlux error in InfluxDBServer write %s:  ' % str(e))
+    pass
+    
+  except TypeError as e:
+    if debug_all: log.error('insert_influxdbv1v2: TypeError in InfluxDB write %s:  ', deviceid)
+    #e = sys.exc_info()[0]
+
+    if debug_all: log.error('insert_influxdbv1v2: TypeError in InfluxDB write %s:  ' % str(e))
+    
+  except KeyError as e:
+    if debug_all: log.error('insert_influxdbv1v2: KeyError in InfluxDB write %s:  ', deviceid)
+    #e = sys.exc_info()[0]
+
+    if debug_all: log.error('insert_influxdbv1v2: KeyError in InfluxDB write %s:  ' % str(e))
+
+  except NameError as e:
+    if debug_all: log.error('insert_influxdbv1v2: NameError in InfluxDB write %s:  ', deviceid)
+    #e = sys.exc_info()[0]
+
+    if debug_all: log.error('insert_influxdbv1v2: NameError in InfluxDB write %s:  ' % str(e))   
+    
+  except AttributeError as e:
+    if debug_all: log.error('insert_influxdbv1v2: AttributeError in InfluxDB write %s:  ', deviceid)
+    #e = sys.exc_info()[0]
+
+    if debug_all: log.error('insert_influxdbv1v2: AttributeError in InfluxDB write %s:  ' % str(e))
+    
+  except:
+    if debug_all: log.error('insert_influxdbv1v2: Error in InfluxDB write %s:  ', deviceid)
+    e = sys.exc_info()[0]
+    if debug_all: log.error("Error: %s" % e)
+    
+  if debug_all: log.info("inserted into influxDBv2! %s", deviceid)   
     
 	
