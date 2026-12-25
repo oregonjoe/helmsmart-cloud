@@ -824,8 +824,9 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
       query = f'from(bucket: "{bucket}") |> range(start: -1h)'
       tables = query_api.query(query, org=org)
 
+      if debug_all: log.info("insert_aws_influxdb2: query_points tables! %s", tables)
       for table in tables:
-        if debug_all: log.info("insert_aws_influxdb2: query_points influxDB! %s", table)
+        if debug_all: log.info("insert_aws_influxdb2: query_points table! %s", table)
 
     
   #except influxdb.InfluxDBClientError as e:   
