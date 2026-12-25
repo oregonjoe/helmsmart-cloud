@@ -7,7 +7,7 @@ from datetime import datetime, timedelta
 import time
 from time import mktime
 from signalk import createSIGKpath, parseSIGK
-from helmsmart_influxdb import insert_influxdb3_cloud, insert_influxdb, insert_aws_influxdb2, convert_influxdbcloud_json
+from helmsmart_influxdb import insert_influxdb3_cloud, insert_influxdb, insert_aws_influxdb2, insert_influxdbv1v2, convert_influxdbcloud_json
 
 
 import logging
