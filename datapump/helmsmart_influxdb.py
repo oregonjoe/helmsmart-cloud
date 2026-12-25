@@ -860,19 +860,19 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
 
       if debug_all: log.info("insert_aws_influxdb2: write_points influxDB! %s", deviceid)
 
-      write_api.flush()
-      write_api.close()
-      
+      #write_api.flush()
+      #write_api.close()
+      """        
       # 2. Query Data (using Flux)
       query_api = client.query_api()
       #query = f'from(bucket: "{bucket}") |> range(start: -1h)'
       query = f'from(bucket: "{bucket}") |> range(start: 0)'
-      #tables = query_api.query(query, org=org)
+      tables = query_api.query(query, org=org)
 
       if debug_all: log.info("insert_aws_influxdb2: query_points tables! %s", tables)
       for table in tables:
         if debug_all: log.info("insert_aws_influxdb2: query_points table! %s", table)
-
+      """
     
   #except influxdb.InfluxDBClientError as e:   
   except InfluxDBClientError as e:
