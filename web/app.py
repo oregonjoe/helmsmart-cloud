@@ -9968,7 +9968,7 @@ def inFluxDB3_environmental():
 	
     #dbc = InfluxDBCloud(host, port, username, password, database,  ssl=True)	
     #dbc = InfluxDBClient3(host=IFDBCURL, token=IFDBCToken, database=IFDBDatabase, org=IFDBCOrg)
-    dbc = InfluxDBClient3(host=IFDBCURL, token=IFDBCToken, database=IFDBDatabase, org=IFDBCOrg)
+    #dbc = InfluxDBClient3(host=IFDBCURL, token=IFDBCToken, database=IFDBDatabase, org=IFDBCOrg)
 
     
     if debug_all: log.info('insert_influxdb3_cloud: dbc initilized %s:  ', deviceid)
@@ -10047,48 +10047,53 @@ def inFluxDB3_environmental():
         |> filter(fn: (r) => r["_field"] == "air_temperature")
         |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)
         |> yield(name: "mean_temp")
-    """    
-    query_api = client.query_api()
-    query = f'from(bucket: "pushsmart") |> range(start: -1h)  |> filter(fn: (r) => r["_measurement"] == "HS_001EC010AD69") |> filter(fn: (r) => r["sensor"] == "temperature_data") |> filter(fn: (r) => r["_field"] == "air_temperature") |> aggregateWindow(every: 5m, fn: mean, createEmpty: false) |> yield(name: "mean_temp")'
+    """
+    bucket="pushsmart"
+    #bucket="pushsmart2"
 
-    log.info("inFluxDB3_environmental data Query %s", query)
+    with  influxdb_client.InfluxDBClient(url=url, token=token, org=org, debug=True) as client:
+
+      query_api = client.query_api()
+      query = f'from(bucket: "pushsmart") |> range(start: -1h)  |> filter(fn: (r) => r["_measurement"] == "HS_001EC010AD69") |> filter(fn: (r) => r["sensor"] == "temperature_data") |> filter(fn: (r) => r["_field"] == "air_temperature") |> aggregateWindow(every: 5m, fn: mean, createEmpty: false) |> yield(name: "mean_temp")'
+
+      log.info("inFluxDB3_environmental data Query %s", query)
 
 
-    try:
-      tables = query_api.query(query, org=org)
+      try:
+        tables = query_api.query(query, org=org)
 
-      if debug_all: log.info("inFluxDB3_environmental: query_points tables! %s", tables)
-      for table in tables:
-        if debug_all: log.info("inFluxDB3_environmental: query_points table! %s", table)
-      
-        #response= dbc.query(query=query, language="sql")
+        if debug_all: log.info("inFluxDB3_environmental: query_points tables! %s", tables)
+        for table in tables:
+          if debug_all: log.info("inFluxDB3_environmental: query_points table! %s", table)
         
-    except TypeError as e:
-        log.info('inFluxDB3_environmental: Type Error in InfluxDB mydata append %s:  ', deviceid)
-        log.info('inFluxDB3_environmental: Type Error in InfluxDB mydata append %s:  ' % str(e))
-            
-    except KeyError as e:
-        log.info('inFluxDB3_environmental: Key Error in InfluxDB mydata append %s:  ', deviceid)
-        log.info('inFluxDB3_environmental: Key Error in InfluxDB mydata append %s:  ' % str(e))
+          #response= dbc.query(query=query, language="sql")
+          
+      except TypeError as e:
+          log.info('inFluxDB3_environmental: Type Error in InfluxDB mydata append %s:  ', deviceid)
+          log.info('inFluxDB3_environmental: Type Error in InfluxDB mydata append %s:  ' % str(e))
+              
+      except KeyError as e:
+          log.info('inFluxDB3_environmental: Key Error in InfluxDB mydata append %s:  ', deviceid)
+          log.info('inFluxDB3_environmental: Key Error in InfluxDB mydata append %s:  ' % str(e))
 
-    except NameError as e:
-        log.info('inFluxDB3_environmental: Name Error in InfluxDB mydata append %s:  ', deviceid)
-        log.info('inFluxDB3_environmental: Name Error in InfluxDB mydata append %s:  ' % str(e))
-            
-    except IndexError as e:
-        log.info('freeboard: Index error in InfluxDB mydata append %s:  ', deviceid)
-        log.info('freeboard: Index Error in InfluxDB mydata append %s:  ' % str(e))  
+      except NameError as e:
+          log.info('inFluxDB3_environmental: Name Error in InfluxDB mydata append %s:  ', deviceid)
+          log.info('inFluxDB3_environmental: Name Error in InfluxDB mydata append %s:  ' % str(e))
+              
+      except IndexError as e:
+          log.info('freeboard: Index error in InfluxDB mydata append %s:  ', deviceid)
+          log.info('freeboard: Index Error in InfluxDB mydata append %s:  ' % str(e))  
 
-    except ValueError as e:
-      #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
-      log.info('inFluxDB3_environmental: Value Error in InfluxDB  %s:  ' % str(e))
+      except ValueError as e:
+        #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
+        log.info('inFluxDB3_environmental: Value Error in InfluxDB  %s:  ' % str(e))
 
-    except AttributeError as e:
-      #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
-      log.info('inFluxDB3_environmental: AttributeError in InfluxDB  %s:  ' % str(e))     
+      except AttributeError as e:
+        #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
+        log.info('inFluxDB3_environmental: AttributeError in InfluxDB  %s:  ' % str(e))     
 
-    except InfluxDB3ClientQueryException  as e:
-      log.info('inFluxDB3_environmental: InfluxDB3ClientQueryException  Error in InfluxDB  %s:  ' % str(e))
+      except InfluxDB3ClientQueryException  as e:
+        log.info('inFluxDB3_environmental: InfluxDB3ClientQueryException  Error in InfluxDB  %s:  ' % str(e))
 
 
             
