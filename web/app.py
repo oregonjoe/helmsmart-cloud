@@ -58,6 +58,13 @@ from influxdb.influxdb08 import InfluxDBClient
 from influxdb import InfluxDBClient as InfluxDBCloud
 from influxdb.client import InfluxDBClientError
 
+
+import influxdb_client, os, time
+from influxdb_client import InfluxDBClient, Point, WritePrecision
+from influxdb_client.client.write_api import SYNCHRONOUS
+from influxdb_client.rest import ApiException
+
+
 from influxdb_client_3 import InfluxDBClient3, Point, WriteOptions
 from influxdb_client_3.exceptions import InfluxDBWriteException, InfluxDBPartialWriteException
 from influxdb_client_3.exceptions import InfluxDB3ClientQueryException
