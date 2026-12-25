@@ -45,6 +45,7 @@ from influxdb.client import InfluxDBServerError
 import influxdb_client, os, time
 from influxdb_client import InfluxDBClient, Point, WritePrecision
 from influxdb_client.client.write_api import SYNCHRONOUS
+from influxdb_client.rest import ApiException
 
 
 from influxdb_client_3 import InfluxDBClient3, Point, WriteOptions
@@ -849,6 +850,12 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
     if debug_all: log.info('insert_aws_influxdb2: inFlux error in InfluxDBServer write %s:  ' % str(e))    
     if debug_all: log.error('insert_aws_influxdb2: inFlux error in InfluxDBServer write %s:  ' % str(e))
     pass
+
+
+  except ApiException as e:
+      print(f"HTTP Status: {e.status}")
+      print(f"Reason: {e.reason}")
+      print(f"Body: {e.body}")
     
   except TypeError as e:
     if debug_all: log.error('insert_aws_influxdb2: TypeError in InfluxDB write %s:  ', deviceid)
