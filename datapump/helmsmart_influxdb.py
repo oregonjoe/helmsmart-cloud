@@ -797,7 +797,7 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
     bucket="pushsmart"
     #bucket="pushsmart2"
 
-    with  influxdb_client.InfluxDBClient(url=url, token=token, org=org) as client:
+    with  influxdb_client.InfluxDBClient(url=url, token=token, org=org, debug=True) as client:
     
       #write_api = client.write_api(write_options=SYNCHRONOUS)
       write_api = client.write_api(write_options=SYNCHRONOUS)
