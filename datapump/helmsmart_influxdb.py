@@ -709,6 +709,10 @@ def insert_influxdb3_cloud(deviceid, mydataIDBC):
     #shim.write_multi(mydata)
     if debug_all: log.info("insert_influxdb3_cloud: write_points influxDB3-Cloud! %s", deviceid)
 
+
+    query = "SELECT * FROM 'HS_001EC010AD69' WHERE time >= now() - interval '1 hour' "   
+    response= client.query(query=query, language="sql")
+    log.info('insert_influxdb3_cloud:  InfluxDB-Cloud response  %s:', response)
     
   #except influxdb.InfluxDBClientError as e:   
   except InfluxDBWriteException as e:
