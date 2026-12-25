@@ -829,7 +829,9 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
 
       if debug_all: log.info("insert_aws_influxdb2: write_points influxDB! %s", deviceid)
 
-
+      write_api.flush()
+      write_api.close()
+      
       # 2. Query Data (using Flux)
       query_api = client.query_api()
       query = f'from(bucket: "{bucket}") |> range(start: -1h)'
