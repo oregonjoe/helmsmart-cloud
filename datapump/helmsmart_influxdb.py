@@ -6,7 +6,7 @@ from itertools import groupby, islice
 from datetime import datetime, timedelta
 import time
 from time import mktime
-
+import boto3
 
 import logging
 
@@ -742,6 +742,15 @@ def insert_influxdb3_cloud(deviceid, mydataIDBC):
 #AWS influxdb2 long term insert
 def insert_aws_influxdb2(deviceid, mydataIDBC):
 
+
+  aws_client = boto3.client("timestream-influxdb", region_name="us-west-2")
+  
+  response = aws_client.list_db_instances()
+  for db in response.get("items", []):
+      print(f"Name: {db['name']} | Status: {db['status']} | Endpoint: {db.get('endpoint')}")
+
+
+
   try:
 
     IFDBhost = os.environ.get('AWSIFDBhost')
@@ -785,6 +794,7 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
     """
     points=[]
     bucket="pushsmart"
+    bucket="pushsmart2"
 
     with  influxdb_client.InfluxDBClient(url=url, token=token, org=org) as client:
     
