@@ -853,7 +853,7 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
         
       if debug_all: log.info('insert_aws_influxdb2: convert_influxdbcloud_json tagpairs length %s:  ', len(mydataIDBC))
       #write_api.write(bucket=bucket, record=point)
-      write_api.write(bucket=bucket, org="ChetcoDigital", record=mydataIDBC)
+      write_api.write(bucket=bucket, org="ChetcoDigital", record=mydataIDBC, write_precision=WritePrecision.MS)
       #write_api.write(bucket=bucket, org="ChetcoDigital", record=point)
       #write_client.write(database=database, record=points) 
       #dbc.write_points(mydataIDBC, time_precision='ms')
@@ -867,7 +867,7 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
       query_api = client.query_api()
       #query = f'from(bucket: "{bucket}") |> range(start: -1h)'
       query = f'from(bucket: "{bucket}") |> range(start: 0)'
-      tables = query_api.query(query, org=org)
+      #tables = query_api.query(query, org=org)
 
       if debug_all: log.info("insert_aws_influxdb2: query_points tables! %s", tables)
       for table in tables:
