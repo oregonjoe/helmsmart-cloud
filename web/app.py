@@ -10097,11 +10097,11 @@ def inFluxDB3_environmental():
 
 
             
-    except:
-        log.info('inFluxDB3_environmental: Error in InfluxDB mydata append %s:', deviceid)
-        e = sys.exc_info()[0]
-        log.info("freeboard: Error: %s" % e)
-        pass
+      except:
+          log.info('inFluxDB3_environmental: Error in InfluxDB mydata append %s:', deviceid)
+          e = sys.exc_info()[0]
+          log.info("freeboard: Error: %s" % e)
+          pass
 
     if response is None:
         log.info('inFluxDB3_environmental: InfluxDB Query has no data ')
