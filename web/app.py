@@ -9962,7 +9962,7 @@ def inFluxDB3_environmental():
 	
     #dbc = InfluxDBCloud(host, port, username, password, database,  ssl=True)	
     #dbc = InfluxDBClient3(host=IFDBCURL, token=IFDBCToken, database=IFDBDatabase, org=IFDBCOrg)
-    dbc = InfluxDBClient3(host=IFDBCURL, token=IFDBCToken, database=IFDBCBucket, org=IFDBCOrg)
+    dbc = InfluxDBClient3(host=IFDBCURL, token=IFDBCToken, database=IFDBDatabase, org=IFDBCOrg)
 
     
     if debug_all: log.info('insert_influxdb3_cloud: dbc initilized %s:  ', deviceid)

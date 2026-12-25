@@ -49,7 +49,7 @@ from influxdb_client.rest import ApiException
 
 
 from influxdb_client_3 import InfluxDBClient3, Point, WriteOptions
-from influxdb_client_3.exceptions import InfluxDBWriteException, InfluxDBPartialWriteException
+from influxdb_client_3.exceptions import InfluxDBWriteException, InfluxDBPartialWriteException, InfluxDB3ClientQueryException
 
 def convert_influxdbcloud_json(mytime, value, key):
 
@@ -717,6 +717,9 @@ def insert_influxdb3_cloud(deviceid, mydataIDBC):
   #except influxdb.InfluxDBClientError as e:   
   except InfluxDBWriteException as e:
     if debug_all: log.error('insert_influxdb3_cloud: InfluxDBServerError error in InfluxDB3-Cloud write %s:  ' % str(e))
+
+  except InfluxDB3ClientQueryException as e:
+    if debug_all: log.error('insert_influxdb3_cloud: InfluxDB3ClientQueryException error in InfluxDB3-Cloud write %s:  ' % str(e))
 
   except TypeError as e:
     if debug_all: log.error('insert_influxdb3_cloud: TypeError in InfluxDB3-Cloud write %s:  ', deviceid)
