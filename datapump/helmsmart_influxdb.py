@@ -795,7 +795,7 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
     """
     points=[]
     bucket="pushsmart"
-    bucket="pushsmart2"
+    #bucket="pushsmart2"
 
     with  influxdb_client.InfluxDBClient(url=url, token=token, org=org) as client:
     
