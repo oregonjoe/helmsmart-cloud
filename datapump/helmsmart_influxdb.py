@@ -935,7 +935,7 @@ def insert_influxdbv1v2(deviceid, mydataIDBC):
     IFDBpassword = os.environ.get('AWSInfluxDBCloudToken')
     IFDBdatabase = os.environ.get('AWSIFDBdatabase')
 
-
+    IFDBhost = "https://0v17xvut1z-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws"
 
 
     dbc = InfluxDBCloud(IFDBhost, IFDBport, IFDBusername, IFDBpassword, IFDBdatabase,  ssl=True)
