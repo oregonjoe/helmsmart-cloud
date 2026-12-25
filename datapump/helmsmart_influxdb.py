@@ -790,7 +790,9 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
     
       #write_api = client.write_api(write_options=SYNCHRONOUS)
       write_api = client.write_api(write_options=SYNCHRONOUS)
-      
+
+
+      """      
       for value in range(5):
         point = (
           Point("measurement1")
@@ -801,16 +803,29 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
         points.append(point)
         #write_api.write(bucket=bucket, org="ChetcoDigital", record=point)
         time.sleep(1) # separate points by 1 second
+      """
 
-
-
-      
+      point = (
+          Point("sensor_metrics")
+          .tag("region", "us-west-2")
+          .field("cpu_utilization", 64.5)
+      )
+        
       if debug_all: log.info('insert_aws_influxdb2: convert_influxdbcloud_json tagpairs length %s:  ', len(mydataIDBC))
-      write_api.write(bucket=bucket, org="ChetcoDigital", record=points)
+      write_api.write(bucket=bucket, org="ChetcoDigital", record=point)
       #write_client.write(database=database, record=points) 
       #dbc.write_points(mydataIDBC, time_precision='ms')
 
       if debug_all: log.info("insert_aws_influxdb2: write_points influxDB! %s", deviceid)
+
+
+      # 2. Query Data (using Flux)
+      query_api = client.query_api()
+      query = f'from(bucket: "{bucket}") |> range(start: -1h)'
+      tables = query_api.query(query, org=org)
+
+      for table in tables:
+        if debug_all: log.info("insert_aws_influxdb2: query_points influxDB! %s", table)
 
     
   #except influxdb.InfluxDBClientError as e:   
