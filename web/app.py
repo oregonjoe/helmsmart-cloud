@@ -9865,6 +9865,14 @@ def inFluxDB3_environmental():
     IFDBCURL = os.environ.get('InfluxDBCloudURL')
     IFDBDatabase = os.environ.get('IFDBDatabase')
     InfluxDBCloudMAXAPI = os.environ.get('InfluxDBCloudMAXAPI')
+
+    IFDBCToken = "apiv3_NJVGXkT11VAFQovFqFfH-XvXeQzkxnCWAdaiPbYjlLsLPXeINBaAlRv-yPjCMlkimQimqQGSmUpRrcGbbZ76Lw"
+    IFDBCOrg = "ChetcoDigital"
+    IFDBCBucket = "pushsmart"
+    IFDBCURL = "https://lhdeox5bfz-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8181"
+
+
+
     
     response = None
     
@@ -9956,7 +9964,8 @@ def inFluxDB3_environmental():
 
 	
     #dbc = InfluxDBCloud(host, port, username, password, database,  ssl=True)	
-    dbc = InfluxDBClient3(host=IFDBCURL, token=IFDBCToken, database=IFDBDatabase, org=IFDBCOrg)
+    #dbc = InfluxDBClient3(host=IFDBCURL, token=IFDBCToken, database=IFDBDatabase, org=IFDBCOrg)
+    dbc = InfluxDBClient3(host=IFDBCURL, token=IFDBCToken, database=IFDBCBucket, org=IFDBCOrg)
 
     if debug_all: log.info('insert_influxdb3_cloud: dbc initilized %s:  ', deviceid)
 
