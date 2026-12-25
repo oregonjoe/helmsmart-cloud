@@ -836,7 +836,8 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
       
       # 2. Query Data (using Flux)
       query_api = client.query_api()
-      query = f'from(bucket: "{bucket}") |> range(start: -1h)'
+      #query = f'from(bucket: "{bucket}") |> range(start: -1h)'
+      query = f'from(bucket: "{bucket}") |> range(start: 0)'
       tables = query_api.query(query, org=org)
 
       if debug_all: log.info("insert_aws_influxdb2: query_points tables! %s", tables)
