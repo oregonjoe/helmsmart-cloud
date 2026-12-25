@@ -804,6 +804,15 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
       write_api = client.write_api(write_options=SYNCHRONOUS)
 
 
+      """
+      # You can still pass a dictionary structure similar to v1 write_points()
+      point_dict = {
+          "measurement": "cpu_load_short",
+          "tags": {"host": "server01"},
+          "fields": {"value": 0.64},
+          "time": "2026-12-25T17:00:00Z"
+      }
+      """
       """      
       for value in range(5):
         point = (
@@ -816,16 +825,35 @@ def insert_aws_influxdb2(deviceid, mydataIDBC):
         #write_api.write(bucket=bucket, org="ChetcoDigital", record=point)
         time.sleep(1) # separate points by 1 second
       """
-
+      """
       point = (
           Point("sensor_metrics")
           .tag("region", "us-west-2")
           .field("cpu_utilization", 64.5)
       )
+      """
+
+      """
+      records = [
+          {
+              "measurement": "HS_552376721143",
+              "tags": {'deviceid': '552376721143', 'sensor': 'sytem_time', 'instance': '0', 'type': 'SeaSmart RTC', 'parameter': 'days'},
+              "fields":{'days': 20812.0, 'source': '82',
+              "time": datetime.now(timezone.utc)
+          },
+          {
+              "measurement": "HS_552376721143",
+              "tags": {'deviceid': '552376721143', 'sensor': 'sytem_time', 'instance': '0', 'type': 'SeaSmart RTC', 'parameter': 'ms'},
+              "fields": {"value": 24.1},
+              "time": datetime.now(timezone.utc)
+          }
+      ]
+      """
+      
         
       if debug_all: log.info('insert_aws_influxdb2: convert_influxdbcloud_json tagpairs length %s:  ', len(mydataIDBC))
       #write_api.write(bucket=bucket, record=point)
-      write_api.write(bucket='asadda', record=[])
+      write_api.write(bucket=bucket, org="ChetcoDigital", record=mydataIDBC)
       #write_api.write(bucket=bucket, org="ChetcoDigital", record=point)
       #write_client.write(database=database, record=points) 
       #dbc.write_points(mydataIDBC, time_precision='ms')
