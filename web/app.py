@@ -10071,7 +10071,7 @@ def inFluxDB3_environmental():
     
     log.info("inFluxDB3_environmental data V1 Query %s", query)
 
-
+    """
     query =('import "influxdata/influxdb/schema" '
       'from(bucket: "pushsmart") '
       '|> range(start: -1h) '
@@ -10089,7 +10089,25 @@ def inFluxDB3_environmental():
       '|> aggregateWindow(every: 10m, fn: median, createEmpty: false) '
       '|> schema.fieldsAsCols() '
       '|> yield(name: "median_readings") ')
-            
+    """
+
+     query = ('from(bucket: "your-bucket-name") '
+      '|> range(start: -1h) '
+      '|> filter(fn: (r) => r._measurement == "HS_001EC010AD69") '
+      '|> filter(fn: (r) => r.deviceid == "001EC010AD69") '
+      '|> filter(fn: (r) => r.sensor == "environmental_data") '
+      '|> filter(fn: (r) => r.instance == "0") '
+      '|> filter(fn: (r) => r.type == "Outside Temperature" or r.type == "Outside Humidity") '
+      '|> filter(fn: (r) =>  '
+      '    r._field == "temperature" or  '
+      '    r._field == "atmospheric_pressure" or  '
+      '    r._field == "humidity" or  '
+      '    r._field == "altitude" '
+      ') '
+      '|> aggregateWindow(every: 10m, fn: median, createEmpty: false) '
+      '|> pivot(rowKey: ["_time"], columnKey: ["_field"], valueColumn: "_value") '
+      '|> yield(name: "median") ')
+  
     log.info("inFluxDB3_environmental data V1 to V2 Query %s", query)
 
     """
