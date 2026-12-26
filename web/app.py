@@ -10055,15 +10055,95 @@ def inFluxDB3_environmental():
         |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)
         |> yield(name: "mean_temp")
     """
+
+    #influxdb V1 query
+    query = "select  median(temperature) AS temperature, median(atmospheric_pressure) AS  atmospheric_pressure, median(humidity) AS humidity , median(altitude) AS altitude from HS_001EC010AD69 where  deviceid='001EC010AD69' AND  sensor='environmental_data' AND instance='0' AND (type='Outside Temperature' OR type='Outside Humidity') AND time > 1797625794s and time < 1797629394s group by time(60s)"
+    query = ("select  median(temperature) AS temperature, "
+                   "median(atmospheric_pressure) AS  atmospheric_pressure, "
+                   "median(humidity) AS humidity , median(altitude) AS altitude "
+                   "from HS_001EC010AD69 "
+                   "where  deviceid='001EC010AD69' AND "
+                   "sensor='environmental_data' AND "
+                   "instance='0' AND "
+                   "(type='Outside Temperature' OR type='Outside Humidity') AND "
+                   "time > 1797625794s and time < 1797629394s group by time(60s)")
+    
+    log.info("inFluxDB3_environmental data V1 Query %s", query)
+
+
+    query =('from(bucket: "YOUR_BUCKET_NAME") '
+      '|> range(start: 1797625794, stop: 1797629394) '
+      '|> filter(fn: (r) => r["_measurement"] == "HS_001EC010AD69") '
+      '|> filter(fn: (r) => r["deviceid"] == "001EC010AD69") '
+      '|> filter(fn: (r) => r["sensor"] == "environmental_data") '
+      '|> filter(fn: (r) => r["instance"] == "0") '
+      '|> filter(fn: (r) => r["type"] == "Outside Temperature" or r["type"] == "Outside Humidity") '
+      '|> filter(fn: (r) => '
+       '   r["_field"] == "temperature" or '
+       '   r["_field"] == "atmospheric_pressure" or '
+       '   r["_field"] == "humidity" or '
+       '   r["_field"] == "altitude" '
+      ') '
+      '|> aggregateWindow(every: 60s, fn: median, createEmpty: false) '
+      '|> schema.fieldsAsCols() '
+      '|> yield(name: "median_readings") '
+            
+    log.info("inFluxDB3_environmental data V1 to V2 Query %s", query)
+
+    #influxdb V3 query    
+    query = ('select  DATE_BIN(INTERVAL 60, time) AS hstime,
+             'median(temperature) AS temperature, '
+             'median(atmospheric_pressure) AS  atmospheric_pressure, '
+             'median(humidity) AS humidity '
+             'from "HS_001EC010AD69" '
+             'where  deviceid="001EC010AD69" AND  '
+             'sensor="environmental_data" AND '
+             'instance="0" AND '
+             '(type="Outside Temperature" OR type="Outside Humidity") AND '
+             'time >= now() - INTERVAL 6hour group by 1, hstime order by 1 DESC')
+            
+    log.info("inFluxDB3_environmental data V3 to V2 Query %s", query)
+            
+    #influxdb V2 query
+    query = ('from(bucket: "pushsmart")'
+      '|> range(start: -6h)'
+      '|> filter(fn: (r) => r["_measurement"] == "HS_001EC010AD69")'
+      '|> filter(fn: (r) => r["deviceid"] == "001EC010AD69")'
+      '|> filter(fn: (r) => r["sensor"] == "environmental_data")'
+      '|> filter(fn: (r) => r["instance"] == "0")'
+      '|> filter(fn: (r) => r["type"] == "Outside Temperature" or r["type"] == "Outside Humidity")'
+      '|> filter(fn: (r) => r["_field"] == "temperature" or r["_field"] == "atmospheric_pressure" or r["_field"] == "humidity")'
+      '|> aggregateWindow(every: 60s, fn: median, createEmpty: false)'
+      '|> pivot(rowKey: ["_time"], columnKey: ["_field"], valueColumn: "_value")'
+      '|> rename(columns: {_time: "hstime"})'
+      '|> sort(columns: ["hstime"], desc: true)'
+      '|> keep(columns: ["hstime", "temperature", "atmospheric_pressure", "humidity"])')
+
+    log.info("inFluxDB3_environmental data  V2 Query %s", query)
+            
+    query = f'from(bucket: "pushsmart") |> range(start: -1h)  |> filter(fn: (r) => r["_measurement"] == "HS_001EC010AD69") |> filter(fn: (r) => r["sensor"] == "temperature_data") |> filter(fn: (r) => r["_field"] == "air_temperature") |> aggregateWindow(every: 5m, fn: mean, createEmpty: false) |> yield(name: "mean_temp")'
+
+    """
+    query = ('from(bucket: "pushsmart") '
+               '|> range(start: -1h) '
+               '|> filter(fn: (r) => r["_measurement"] == "HS_001EC010AD69") '
+               '|> filter(fn: (r) => r["sensor"] == "temperature_data") '
+               '|> filter(fn: (r) => r["_field"] == "air_temperature") '
+               '|> aggregateWindow(every: 5m, fn: mean, createEmpty: false) '
+               '|> yield(name: "mean_temp")')
+    """
+            
+    log.info("inFluxDB3_environmental data Query %s", query)
+            
     bucket="pushsmart"
     #bucket="pushsmart2"
 
     with  influxdb_client.InfluxDBClient(url=url, token=token, org=org, debug=True) as client:
 
       query_api = client.query_api()
-      query = f'from(bucket: "pushsmart") |> range(start: -1h)  |> filter(fn: (r) => r["_measurement"] == "HS_001EC010AD69") |> filter(fn: (r) => r["sensor"] == "temperature_data") |> filter(fn: (r) => r["_field"] == "air_temperature") |> aggregateWindow(every: 5m, fn: mean, createEmpty: false) |> yield(name: "mean_temp")'
+      #query = f'from(bucket: "pushsmart") |> range(start: -1h)  |> filter(fn: (r) => r["_measurement"] == "HS_001EC010AD69") |> filter(fn: (r) => r["sensor"] == "temperature_data") |> filter(fn: (r) => r["_field"] == "air_temperature") |> aggregateWindow(every: 5m, fn: mean, createEmpty: false) |> yield(name: "mean_temp")'
 
-      log.info("inFluxDB3_environmental data Query %s", query)
+      log.info("inFluxDB3_environmental query_api Query %s", query)
 
 
       try:
