@@ -10303,18 +10303,19 @@ def inFluxDB3_environmental():
       
         if point is not None:
           
-          mydatetimestr = point['hstime']
+          #mydatetimestr = point['hstime']
           #log.info('inFluxDB3_environmental:: mydatetimestr %s:  ' % mydatetimestr)
           
           # convert string to datetime opject
           #mydatetime = datetime.datetime.strptime(mydatetimestr, '%Y-%m-%dT%H:%M:%S%z')
           #mydatetime = datetime.fromisoformat(mydatetimestr)
-          mydatetime =point['hstime']
-          #log.info('inFluxDB3_environmental:: mydatetime %s:  ' % mydatetime)
+          #mydatetime =point['hstime']
+          mydatetime =point['_time']
+          log.info('inFluxDB3_environmental:: mydatetime %s:  ' % mydatetime)
 
           # set timezone of new datetime opbect
           mydatetimetz = mydatetime.replace(tzinfo=ZoneInfo(mytimezone))
-          #log.info('inFluxDB3_environmental:: mydatetimetz %s:  ' % mydatetimetz)    
+          log.info('inFluxDB3_environmental:: mydatetimetz %s:  ' % mydatetimetz)    
 
           ## This dosnt work for python 3.11 anymore
           ## throws an OverFlow error
@@ -10324,11 +10325,11 @@ def inFluxDB3_environmental():
 
           # get seconds offset for selected timezone
           tzoffset = mydatetimetz.utcoffset().total_seconds()
-          #log.info('inFluxDB3_environmental:: tzoffset %s:  ' % tzoffset)           
+          log.info('inFluxDB3_environmental:: tzoffset %s:  ' % tzoffset)           
 
           # adjust GMT time for slected timezone for display purposes
           ts = int((mydatetime.timestamp() + tzoffset) * 1000 )
-          #log.info('inFluxDB3_environmental:: ts %s:  ' % ts)
+          log.info('inFluxDB3_environmental:: ts %s:  ' % ts)
 
           
         if 'temperature' in point:    
