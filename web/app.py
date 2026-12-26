@@ -10110,7 +10110,7 @@ def inFluxDB3_environmental():
       '|> yield(name: "median") ')
     """
 
-    Interval = '1h"
+    Interval = "1h"
     query = ('from(bucket: "pushsmart") '
       '|> range(start: -{}) '
       '|> filter(fn: (r) => r._measurement == "{}") '
