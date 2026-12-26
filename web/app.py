@@ -10109,6 +10109,8 @@ def inFluxDB3_environmental():
       '|> pivot(rowKey: ["_time"], columnKey: ["_field"], valueColumn: "_value") '
       '|> yield(name: "median") ')
     """
+
+    Interval = '1h"
     query = ('from(bucket: "pushsmart") '
       '|> range(start: -{}) '
       '|> filter(fn: (r) => r._measurement == "{}") '
