@@ -10105,7 +10105,7 @@ def inFluxDB3_environmental():
       '    r._field == "altitude" '
       ') '
       '|> group(columns: ["_field"]) '
-      '|> aggregateWindow(every: 10m, fn: median, createEmpty: true) '
+      '|> aggregateWindow(every: 1m, fn: median, createEmpty: true) '
       '|> pivot(rowKey: ["_time"], columnKey: ["_field"], valueColumn: "_value") '
       '|> yield(name: "median") ')
   
