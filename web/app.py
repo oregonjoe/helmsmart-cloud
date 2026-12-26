@@ -10084,7 +10084,7 @@ def inFluxDB3_environmental():
        '   r["_field"] == "humidity" or '
        '   r["_field"] == "altitude" '
       ') '
-      '|> aggregateWindow(every: 60s, fn: median, createEmpty: false) '
+      '|> aggregateWindow(every: 10m, fn: median, createEmpty: false) '
       '|> schema.fieldsAsCols() '
       '|> yield(name: "median_readings") ')
             
