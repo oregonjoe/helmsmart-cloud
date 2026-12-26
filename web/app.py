@@ -10183,7 +10183,7 @@ def inFluxDB3_environmental():
     bucket="pushsmart"
     #bucket="pushsmart2"
 
-    with  influxdb_client.InfluxDBClient(url=url, token=token, org=org, debug=True) as client:
+    with  influxdb_client.InfluxDBClient(url=url, token=token, org=org, debug=False) as client:
 
       query_api = client.query_api()
       #query = f'from(bucket: "pushsmart") |> range(start: -1h)  |> filter(fn: (r) => r["_measurement"] == "HS_001EC010AD69") |> filter(fn: (r) => r["sensor"] == "temperature_data") |> filter(fn: (r) => r["_field"] == "air_temperature") |> aggregateWindow(every: 5m, fn: mean, createEmpty: false) |> yield(name: "mean_temp")'
