@@ -10073,7 +10073,7 @@ def inFluxDB3_environmental():
 
 
     query =('import "influxdata/influxdb/schema" '
-      'from(bucket: "YOUR_BUCKET_NAME") '
+      'from(bucket: "pushsmart") '
       '|> range(start: 1797625794, stop: 1797629394) '
       '|> filter(fn: (r) => r["_measurement"] == "HS_001EC010AD69") '
       '|> filter(fn: (r) => r["deviceid"] == "001EC010AD69") '
