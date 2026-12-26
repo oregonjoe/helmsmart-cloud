@@ -10090,7 +10090,7 @@ def inFluxDB3_environmental():
       '|> schema.fieldsAsCols() '
       '|> yield(name: "median_readings") ')
     """
-
+    """
     query = ('from(bucket: "pushsmart") '
       '|> range(start: -1h) '
       '|> filter(fn: (r) => r._measurement == "HS_001EC010AD69") '
@@ -10108,6 +10108,26 @@ def inFluxDB3_environmental():
       '|> aggregateWindow(every: 1m, fn: median, createEmpty: true) '
       '|> pivot(rowKey: ["_time"], columnKey: ["_field"], valueColumn: "_value") '
       '|> yield(name: "median") ')
+    """
+    query = ('from(bucket: "pushsmart") '
+      '|> range(start: -{}) '
+      '|> filter(fn: (r) => r._measurement == {}) '
+      '|> filter(fn: (r) => r.deviceid == "{}") '
+      '|> filter(fn: (r) => r.sensor == "environmental_data") '
+      '|> filter(fn: (r) => r.instance == "{}") '
+      '|> filter(fn: (r) => r.type == "Outside Temperature" or r.type == "Outside Humidity") '
+      '|> filter(fn: (r) =>  '
+      '    r._field == "temperature" or  '
+      '    r._field == "atmospheric_pressure" or  '
+      '    r._field == "humidity" or  '
+      '    r._field == "altitude" '
+      ') '
+      '|> group(columns: ["_field"]) '
+      '|> aggregateWindow(every: {}s, fn: {}, createEmpty: true) '
+      '|> pivot(rowKey: ["_time"], columnKey: ["_field"], valueColumn: "_value") '
+      '|> yield(name: "median") ') \
+        .format( Interval, measurement, deviceid, Instance, resolution, mode )
+
   
     log.info("inFluxDB3_environmental data V1 to V2 Query %s", query)
 
@@ -10251,7 +10271,9 @@ def inFluxDB3_environmental():
       #log.info('inFluxDB3_environmental:  InfluxDB-Cloud points %s:', points)
 
       #rows_as_dicts = response.to_pylist()
-
+      
+      # Flatten all tables and records into a list of dicts
+      # should only be a single table
       rows_as_dicts = [record.values for table in tables for record in table.records]
       log.info('inFluxDB3_environmental:  InfluxDB-Cloud rows_as_dicts %s:', rows_as_dicts)
 
@@ -10291,7 +10313,7 @@ def inFluxDB3_environmental():
       humidity_points = response.select(['humidity'])
       log.info('inFluxDB3_environmental:  InfluxDB-Cloud humidity_points %s:', humidity_points)
       """
-      
+      # should only be a single table
       for point in rows_as_dicts:
         log.info('inFluxDB3_environmental:  InfluxDB-Cloud point %s:', point)
         
@@ -10311,11 +10333,11 @@ def inFluxDB3_environmental():
           #mydatetime = datetime.fromisoformat(mydatetimestr)
           #mydatetime =point['hstime']
           mydatetime =point['_time']
-          log.info('inFluxDB3_environmental:: mydatetime %s:  ' % mydatetime)
+          #log.info('inFluxDB3_environmental:: mydatetime %s:  ' % mydatetime)
 
           # set timezone of new datetime opbect
           mydatetimetz = mydatetime.replace(tzinfo=ZoneInfo(mytimezone))
-          log.info('inFluxDB3_environmental:: mydatetimetz %s:  ' % mydatetimetz)    
+          #log.info('inFluxDB3_environmental:: mydatetimetz %s:  ' % mydatetimetz)    
 
           ## This dosnt work for python 3.11 anymore
           ## throws an OverFlow error
@@ -10325,7 +10347,7 @@ def inFluxDB3_environmental():
 
           # get seconds offset for selected timezone
           tzoffset = mydatetimetz.utcoffset().total_seconds()
-          log.info('inFluxDB3_environmental:: tzoffset %s:  ' % tzoffset)           
+          #log.info('inFluxDB3_environmental:: tzoffset %s:  ' % tzoffset)           
 
           # adjust GMT time for slected timezone for display purposes
           ts = int((mydatetime.timestamp() + tzoffset) * 1000 )
