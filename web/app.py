@@ -10212,14 +10212,14 @@ def inFluxDB3_environmental():
           log.info("freeboard: Error: %s" % e)
           pass
 
-    if response is None:
+    if tables is None:
         log.info('inFluxDB3_environmental: InfluxDB Query has no data ')
         callback = request.args.get('callback')
         #return '{0}({1})'.format(callback, {'update':'False', 'status':'missing' })
         return '{0}({1})'.format(callback, {'date_time':myjsondate, 'status':'missing', 'update':'False','temperature':list(reversed(temperature)), 'atmospheric_pressure':list(reversed(atmospheric_pressure)), 'humidity':list(reversed(humidity))})     
       
 
-    if not response:
+    if not tables:
         log.info('inFluxDB3_environmental: InfluxDB Query has no data ')
         callback = request.args.get('callback')
         #return '{0}({1})'.format(callback, {'update':'False', 'status':'missing' })
@@ -10227,7 +10227,7 @@ def inFluxDB3_environmental():
 
     #log.info('inFluxDB3_environmental:  InfluxDB-Cloud response  %s:', response)
 
-    dbc.close()
+    #dbc.close()
     
     try:
     
@@ -10250,8 +10250,10 @@ def inFluxDB3_environmental():
       #points = response.select(['hstime', 'temperature', 'atmospheric_pressure', 'humidity'])
       #log.info('inFluxDB3_environmental:  InfluxDB-Cloud points %s:', points)
 
-      rows_as_dicts = response.to_pylist()
-      #log.info('inFluxDB3_environmental:  InfluxDB-Cloud rows_as_dicts %s:', rows_as_dicts)
+      #rows_as_dicts = response.to_pylist()
+
+      rows_as_dicts = [record.values for table in tables for record in table.records]
+      log.info('inFluxDB3_environmental:  InfluxDB-Cloud rows_as_dicts %s:', rows_as_dicts)
 
       """
       for row in rows_as_dicts:
