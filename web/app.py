@@ -10109,10 +10109,11 @@ def inFluxDB3_environmental():
       '|> pivot(rowKey: ["_time"], columnKey: ["_field"], valueColumn: "_value") '
       '|> yield(name: "median") ')
     """
-
+    #startepoch = epochtimes[0]
+    #endepoch = epochtimes[1]
     Interval = "1h"
     query = ('from(bucket: "pushsmart") '
-      '|> range(start: -{}) '
+      '|> range(start: {}, stop: {}) '
       '|> filter(fn: (r) => r._measurement == "{}") '
       '|> filter(fn: (r) => r.deviceid == "{}") '
       '|> filter(fn: (r) => r.sensor == "environmental_data") '
@@ -10128,7 +10129,7 @@ def inFluxDB3_environmental():
       '|> aggregateWindow(every: {}s, fn: {}, createEmpty: true) '
       '|> pivot(rowKey: ["_time"], columnKey: ["_field"], valueColumn: "_value") '
       '|> yield(name: "{}") ') \
-        .format( Interval, measurement, deviceid, Instance, resolution, mode , mode)
+        .format( startepoch, endepoch, measurement, deviceid, Instance, resolution, mode , mode)
 
   
     log.info("inFluxDB3_environmental data V1 to V2 Query %s", query)
