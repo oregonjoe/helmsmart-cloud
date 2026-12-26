@@ -10091,7 +10091,7 @@ def inFluxDB3_environmental():
     log.info("inFluxDB3_environmental data V1 to V2 Query %s", query)
 
     #influxdb V3 query    
-    query = ('select  DATE_BIN(INTERVAL 60, time) AS hstime,
+    query = ('select  DATE_BIN(INTERVAL 60, time) AS hstime, '
              'median(temperature) AS temperature, '
              'median(atmospheric_pressure) AS  atmospheric_pressure, '
              'median(humidity) AS humidity '
