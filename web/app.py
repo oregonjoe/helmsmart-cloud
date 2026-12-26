@@ -10091,7 +10091,7 @@ def inFluxDB3_environmental():
       '|> yield(name: "median_readings") ')
     """
 
-     query = ('from(bucket: "your-bucket-name") '
+    query = ('from(bucket: "your-bucket-name") '
       '|> range(start: -1h) '
       '|> filter(fn: (r) => r._measurement == "HS_001EC010AD69") '
       '|> filter(fn: (r) => r.deviceid == "001EC010AD69") '
