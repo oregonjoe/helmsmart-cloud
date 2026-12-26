@@ -10086,7 +10086,7 @@ def inFluxDB3_environmental():
       ') '
       '|> aggregateWindow(every: 60s, fn: median, createEmpty: false) '
       '|> schema.fieldsAsCols() '
-      '|> yield(name: "median_readings") '
+      '|> yield(name: "median_readings") ')
             
     log.info("inFluxDB3_environmental data V1 to V2 Query %s", query)
 
