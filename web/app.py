@@ -10194,9 +10194,9 @@ def inFluxDB3_environmental():
       try:
         tables = query_api.query(query, org=org)
 
-        if debug_all: log.info("inFluxDB3_environmental: query_points tables! %s", tables)
-        for table in tables:
-          if debug_all: log.info("inFluxDB3_environmental: query_points table! %s", table)
+        #if debug_all: log.info("inFluxDB3_environmental: query_points tables! %s", tables)
+        #for table in tables:
+        #  if debug_all: log.info("inFluxDB3_environmental: query_points table! %s", table)
         
           #response= dbc.query(query=query, language="sql")
           
@@ -10278,7 +10278,7 @@ def inFluxDB3_environmental():
       # Flatten all tables and records into a list of dicts
       # should only be a single table
       rows_as_dicts = [record.values for table in tables for record in table.records]
-      log.info('inFluxDB3_environmental:  InfluxDB-Cloud rows_as_dicts %s:', rows_as_dicts)
+      #log.info('inFluxDB3_environmental:  InfluxDB-Cloud rows_as_dicts %s:', rows_as_dicts)
 
       """
       for row in rows_as_dicts:
@@ -10354,7 +10354,7 @@ def inFluxDB3_environmental():
 
           # adjust GMT time for slected timezone for display purposes
           ts = int((mydatetime.timestamp() + tzoffset) * 1000 )
-          log.info('inFluxDB3_environmental:: ts %s:  ' % ts)
+          #log.info('inFluxDB3_environmental:: ts %s:  ' % ts)
 
           
         if 'temperature' in point:    
