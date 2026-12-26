@@ -58,6 +58,7 @@ from influxdb.influxdb08 import InfluxDBClient
 from influxdb import InfluxDBClient as InfluxDBCloud
 from influxdb.client import InfluxDBClientError
 
+#import "influxdata/influxdb/schema"
 
 import influxdb_client, os, time
 from influxdb_client import InfluxDBClient, Point, WritePrecision
@@ -10071,7 +10072,8 @@ def inFluxDB3_environmental():
     log.info("inFluxDB3_environmental data V1 Query %s", query)
 
 
-    query =('from(bucket: "YOUR_BUCKET_NAME") '
+    query =('import "influxdata/influxdb/schema" '
+      'from(bucket: "YOUR_BUCKET_NAME") '
       '|> range(start: 1797625794, stop: 1797629394) '
       '|> filter(fn: (r) => r["_measurement"] == "HS_001EC010AD69") '
       '|> filter(fn: (r) => r["deviceid"] == "001EC010AD69") '
@@ -10090,6 +10092,7 @@ def inFluxDB3_environmental():
             
     log.info("inFluxDB3_environmental data V1 to V2 Query %s", query)
 
+    """
     #influxdb V3 query    
     query = ('select  DATE_BIN(INTERVAL 60, time) AS hstime, '
              'median(temperature) AS temperature, '
@@ -10122,7 +10125,7 @@ def inFluxDB3_environmental():
     log.info("inFluxDB3_environmental data  V2 Query %s", query)
             
     #query = f'from(bucket: "pushsmart") |> range(start: -1h)  |> filter(fn: (r) => r["_measurement"] == "HS_001EC010AD69") |> filter(fn: (r) => r["sensor"] == "temperature_data") |> filter(fn: (r) => r["_field"] == "air_temperature") |> aggregateWindow(every: 5m, fn: mean, createEmpty: false) |> yield(name: "mean_temp")'
-
+    """
     """
     query = ('from(bucket: "pushsmart") '
                '|> range(start: -1h) '
