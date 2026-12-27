@@ -198,6 +198,11 @@
 					},
 					
 					{
+						name: "Environmental InfluxDBv2",
+						value: "https://www.helmsmart-cloud.com/inFluxDBv2_environmental"
+					},
+					
+					{
 						name: "Environmental InfluxDBv3",
 						value: "https://www.helmsmart-cloud.com/inFluxDBv3_environmental"
 					},
