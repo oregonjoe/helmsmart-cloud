@@ -10624,7 +10624,7 @@ def inFluxDB3_environmental():
 
 
     log.info("inFluxDB3_environmental Query InfluxDB-Cloud:%s", serieskeys)
-    log.info("inFluxDB3_environmental Create InfluxDB %s", IFDBCBucket)
+    #log.info("inFluxDB3_environmental Create InfluxDB %s", IFDBCBucket)
 
     
 
@@ -10632,11 +10632,11 @@ def inFluxDB3_environmental():
     IFDBhost = os.environ.get('IFDBv3_00_URL')
     IFDBCOrg = os.environ.get('IFDBv3_00_Org')
     IFDBCToken = os.environ.get('IFDBv3_00_Token')
-    IFDBdatabase = os.environ.get('IFDBv3_00_Bucket')
+    IFDBCBucket = os.environ.get('IFDBv3_00_Bucket')
 	
     #dbc = InfluxDBCloud(host, port, username, password, database,  ssl=True)	
     #dbc = InfluxDBClient3(host=IFDBCURL, token=IFDBCToken, database=IFDBDatabase, org=IFDBCOrg)
-    dbc = InfluxDBClient3(host=IFDBhost, token=IFDBCToken, database=IFDBDatabase, org=IFDBCOrg)
+    dbc = InfluxDBClient3(host=IFDBhost, token=IFDBCToken, database=IFDBCBucket, org=IFDBCOrg)
 
     
     if debug_all: log.info('insert_influxdb3_cloud: dbc initilized %s:  ', deviceid)
