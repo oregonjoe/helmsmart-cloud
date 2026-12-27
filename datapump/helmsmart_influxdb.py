@@ -718,7 +718,7 @@ def insert_influxdb3_cloud(deviceid, mydataIDBC):
     if debug_all: log.info('insert_influxdb3_cloud: convert_influxdbcloud_json points %s:  ', len(points))
     
     #client.write_points(mydataIDBC, time_precision='ms')
-    client.write(database=database, record=points) 
+    client.write(database=IFDBCBucket, record=points) 
     #shim.write_multi(mydata)
     if debug_all: log.info("insert_influxdb3_cloud: write_points influxDB3-Cloud! %s", deviceid)
 
