@@ -9838,10 +9838,9 @@ def get_unit_label(units):
 
 
 ### INFLUX API CALLS #####
-
-@app.route('/inFluxDB3_environmental')
+@app.route('/inFluxDBv2_environmental')
 @cross_origin()
-def inFluxDB3_environmental():
+def inFluxDBv2_environmental():
 
     deviceapikey = request.args.get('apikey','')
     serieskey = request.args.get('datakey','')
@@ -10504,7 +10503,7 @@ def inFluxDB3_environmental():
 
 @app.route('/inFluxDBv3_environmental')
 @cross_origin()
-def inFluxDBv3_environmental():
+def inFluxDB3_environmental():
 
     deviceapikey = request.args.get('apikey','')
     serieskey = request.args.get('datakey','')
@@ -10529,7 +10528,7 @@ def inFluxDBv3_environmental():
       return '{0}({1})'.format(callback, {'update':'False', 'status':'exceed max api rate' })
 
 
-
+    """
     IFDBCToken = os.environ.get('InfluxDBCloudToken')
     IFDBCOrg = os.environ.get('InfluxDBCloudOrg')
     IFDBCBucket = os.environ.get('InfluxDBCloudBucket')
@@ -10541,6 +10540,7 @@ def inFluxDBv3_environmental():
     IFDBCOrg = "ChetcoDigital"
     IFDBCBucket = "pushsmart"
     IFDBCURL = "https://lhdeox5bfz-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8181"
+    """
     
     response = None
     
@@ -10629,11 +10629,14 @@ def inFluxDBv3_environmental():
     
 
 
-
+    IFDBhost = os.environ.get('IFDBv3_00_URL')
+    IFDBCOrg = os.environ.get('IFDBv3_00_Org')
+    IFDBCToken = os.environ.get('IFDBv3_00_Token')
+    IFDBdatabase = os.environ.get('IFDBv3_00_Bucket')
 	
     #dbc = InfluxDBCloud(host, port, username, password, database,  ssl=True)	
     #dbc = InfluxDBClient3(host=IFDBCURL, token=IFDBCToken, database=IFDBDatabase, org=IFDBCOrg)
-    dbc = InfluxDBClient3(host=IFDBCURL, token=IFDBCToken, database=IFDBDatabase, org=IFDBCOrg)
+    dbc = InfluxDBClient3(host=IFDBhost, token=IFDBCToken, database=IFDBDatabase, org=IFDBCOrg)
 
     
     if debug_all: log.info('insert_influxdb3_cloud: dbc initilized %s:  ', deviceid)
@@ -11105,9 +11108,14 @@ def freeboard_environmental():
     log.info("freeboard Query InfluxDB-Cloud:%s", serieskeys)
     log.info("freeboard Create InfluxDB %s", database)
 
-
-    dbc = InfluxDBCloud(host, port, username, password, database,  ssl=True)
-
+    IFDBhost = os.environ.get('IFDBv1_00_URL')
+    IFDBport = os.environ.get('IFDBv1_00_Port')
+    IFDBusername = os.environ.get('IFDBv1_00_Org')
+    IFDBpassword = os.environ.get('IFDBv1_00_Token')
+    IFDBdatabase = os.environ.get('IFDBv1_00_Bucket')
+    
+    #dbc = InfluxDBCloud(host, port, username, password, database,  ssl=True)
+    dbc = InfluxDBCloud(IFDBhost, IFDBport, IFDBusername, IFDBpassword, IFDBdatabase,  ssl=True)
 
 
     if serieskeys.find("*") > 0:

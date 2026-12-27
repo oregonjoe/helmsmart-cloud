@@ -199,7 +199,7 @@
 					
 					{
 						name: "Environmental InfluxDBv3",
-						value: "https://www.helmsmart-cloud.com/inFluxDB3_environmental"
+						value: "https://www.helmsmart-cloud.com/inFluxDBv3_environmental"
 					},
 					
 					{
