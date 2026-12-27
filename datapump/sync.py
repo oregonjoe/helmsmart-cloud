@@ -2741,9 +2741,9 @@ def insert_influxdb_cloud(fact_info, device, records):
 
     
     #insert into InfluxDB3 short term storage
-    #insert_influxdb3_cloud(record[DEVICE], mydataIDBC)
+    insert_influxdb3_cloud(record[DEVICE], mydataIDBC)
 
-    #if debug_all: log.info('Sync:  insert_influxdb3_cloud write device=%s  points = %s', record[DEVICE], len(mydataIDBC))
+    if debug_all: log.info('Sync:  insert_influxdb3_cloud write device=%s  points = %s', record[DEVICE], len(mydataIDBC))
 
   except TypeError as e:
     #if debug_all: log.info('Sync: TypeError in InfluxDBC mydata append %s:  ',  mydataIDBC)
