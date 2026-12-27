@@ -642,7 +642,7 @@ def insert_influxdb3_cloud(deviceid, mydataIDBC):
     IFDBhost = os.environ.get('IFDBv3_00_URL')
     IFDBCOrg = os.environ.get('IFDBv3_00_Org')
     IFDBCToken = os.environ.get('IFDBv3_00_Token')
-    IFDBdatabase = os.environ.get('IFDBv3_00_Bucket')
+    IFDBDatabase = os.environ.get('IFDBv3_00_Bucket')
 	
     #dbc = InfluxDBCloud(host, port, username, password, database,  ssl=True)	
     #dbc = InfluxDBClient3(host=IFDBCURL, token=IFDBCToken, database=IFDBDatabase, org=IFDBCOrg)
