@@ -168,9 +168,9 @@ def getedeviceid(deviceid):
             databaseprefex = str(i[0])
             apiratemax = str(i[1])
             
-            cursor.execute("update user_devices set api_queries = api_queries + 1 where deviceapikey = %s" , (deviceapikey,))
-            conn.commit()
-            log.info("sqs_post_poller getedeviceid  response deviceid %s databaseprefex %s", deviceid, databaseprefex) 
+            #cursor.execute("update user_devices set api_queries = api_queries + 1 where deviceapikey = %s" , (deviceapikey,))
+            #conn.commit()
+            #log.info("sqs_post_poller getedeviceid  response deviceid %s databaseprefex %s", deviceid, databaseprefex) 
 
             db_pool.putconn(conn)
             
