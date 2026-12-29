@@ -6261,7 +6261,7 @@ def getedeviceid(deviceapikey):
 
             db_pool.putconn(conn)
             
-            return deviceid 
+            return deviceid, databaseprefex
 
 
     except TypeError as e:
