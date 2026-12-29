@@ -6220,6 +6220,9 @@ def help():
 def getedeviceid(deviceapikey):
 
     deviceid = ""
+    databaseprefex = ""
+    apiratemax = ""
+
 
     conn = db_pool.getconn()
 
@@ -6240,7 +6243,7 @@ def getedeviceid(deviceapikey):
         #cursor.execute(query, (deviceapikey,))
         #cursor.execute("select deviceid from user_devices where deviceapikey = '%s'" % deviceapikey)
         #key=('bfeba0c3c5244269b4c8d276872519a6',)
-        cursor.execute("select deviceid, databaseprefex from user_devices where deviceapikey = %s" , (deviceapikey,))
+        cursor.execute("select deviceid, databaseprefex, apiratemax from user_devices where deviceapikey = %s" , (deviceapikey,))
         #response= cursor.query(query)
         i = cursor.fetchone()
         log.info("freeboard getedeviceid response %s", i)            
@@ -6254,14 +6257,15 @@ def getedeviceid(deviceapikey):
         else:
             deviceid = str(i[0])
             databaseprefex = str(i[1])
+            apiratemax = str(i[2])
             
             cursor.execute("update user_devices set api_queries = api_queries + 1 where deviceapikey = %s" , (deviceapikey,))
             conn.commit()
-            log.info("freeboard getedeviceid updare apiquery response ") 
+            log.info("freeboard getedeviceid  response deviceid %s databaseprefex %s apiratemax, %s", deviceid, databaseprefex, apiratemax) 
 
             db_pool.putconn(conn)
             
-            return deviceid, databaseprefex
+            return deviceid, databaseprefex, apiratemax
 
 
     except TypeError as e:
@@ -6289,7 +6293,7 @@ def getedeviceid(deviceapikey):
     # cursor.close
     db_pool.putconn(conn)                       
 
-    return deviceid, databaseprefex
+    return deviceid, databaseprefex, apiratemax
 
 
 
@@ -11060,13 +11064,13 @@ def freeboard_environmental():
     deviceid = getedeviceid(deviceapikey)[0]
     dabaseprefix = getedeviceid(deviceapikey)[1]
     
-    log.info("freeboard freeboard_environmental deviceid %s dabaseprefix%s", deviceid, dabaseprefix)
+    log.info("freeboard freeboard_environmental deviceid %s dabaseprefix %s", deviceid, dabaseprefix)
 
     if deviceid == "":
         callback = request.args.get('callback')
         return '{0}({1})'.format(callback, {'update':'False', 'status':'deviceid error' })
 
-
+    #if dabaseprefix == 'IFDBv1_00':
     host = 'hilldale-670d9ee3.influxcloud.net' 
     port = 8086
     username = 'helmsmart'

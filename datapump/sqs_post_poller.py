@@ -125,6 +125,87 @@ from helmsmart_influxdb import insert_influxdbCloud_TCPseries
 
 env = xlocal()
 
+### user functions #####
+
+def getedeviceid(deviceid):
+
+    deviceid = ""
+    databaseprefex = ""
+    apiratemax = ""
+
+    conn = db_pool.getconn()
+
+    log.info("sqs_post_poller getedeviceid data Query %s", deviceid)
+    #query = "select deviceid from user_devices where deviceapikey = %s"
+
+    #query = ("select deviceid from user_devices where deviceapikey = '{}' ") \
+    #            .format(deviceapikey )
+
+
+    #log.info("freeboard getedeviceid Query %s", query)
+
+
+    try:
+    # first check db to see if deviceapikey is matched to device id
+
+        cursor = conn.cursor()
+        #cursor.execute(query, (deviceapikey,))
+        #cursor.execute("select deviceid from user_devices where deviceapikey = '%s'" % deviceapikey)
+        #key=('bfeba0c3c5244269b4c8d276872519a6',)
+        cursor.execute("select  databaseprefex, apiratemax from user_devices where deviceid = %s" , (deviceid,))
+        #response= cursor.query(query)
+        i = cursor.fetchone()
+        log.info("sqs_post_poller getedeviceid response %s", i)            
+        # see we got any matches
+        if cursor.rowcount == 0:
+        #if not response:
+            # cursor.close
+            db_pool.putconn(conn) 
+            return ""
+        
+        else:
+ 
+            databaseprefex = str(i[0])
+            apiratemax = str(i[1])
+            
+            cursor.execute("update user_devices set api_queries = api_queries + 1 where deviceapikey = %s" , (deviceapikey,))
+            conn.commit()
+            log.info("sqs_post_poller getedeviceid  response deviceid %s databaseprefex %s", deviceid, databaseprefex) 
+
+            db_pool.putconn(conn)
+            
+            return databaseprefex, apiratemax
+
+
+    except TypeError as e:
+        log.info('sqs_post_poller: TypeError in geting deviceid  %s:  ', deviceapikey)
+        log.info('sqs_post_poller: TypeError in geting deviceid  %s:  ' % str(e))
+            
+    except KeyError as e:
+        log.info('sqs_post_poller: KeyError in geting deviceid  %s:  ', deviceapikey)
+        log.info('sqs_post_poller: KeyError in geting deviceid  %s:  ' % str(e))
+
+    except NameError as e:
+        log.info('sqs_post_poller: NameError in geting deviceid  %s:  ', deviceapikey)
+        log.info('sqs_post_poller: NameError in geting deviceid  %s:  ' % str(e))
+            
+    except IndexError as e:
+        log.info('sqs_post_poller: IndexError in geting deviceid  %s:  ', deviceapikey)
+        log.info('sqs_post_poller: IndexError in geting deviceid  %s:  ' % str(e))  
+
+
+    except:
+        log.info('sqs_post_poller: Error in geting  deviceid %s:  ', deviceapikey)
+        e = sys.exc_info()[0]
+        log.info('sqs_post_poller: Error in geting deviceid  %s:  ' % str(e))
+
+    # cursor.close
+    db_pool.putconn(conn)                       
+
+    return databaseprefex, apiratemax
+
+
+
 
 # JLB 022025  - added seperate influxdb record insert
 #@instrument
@@ -137,6 +218,11 @@ def dump_TCPserver(message):
 #@instrument
 def dump_influxdb_cloud(device, partition, records):
 
+
+  databaseprefex = getedeviceid(deviceid)[0]
+  if debug_all: log.info('sqs_post_poller: dump_influxdb_cloud  databaseprefex  %s:  ', databaseprefex)
+
+  
   try:
     
     #if debug_all: log.info('sqs_post_poller: fact_info in dump_influxdb_cloud  %s:  ', fact_info)
@@ -144,6 +230,7 @@ def dump_influxdb_cloud(device, partition, records):
     insert_influxdb_cloud(
           #env.fact_info,
           fact_info,
+          databaseprefex,
           device,
           [
             [device, partition, "url"] + record

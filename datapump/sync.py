@@ -684,7 +684,7 @@ def convert_influxdbcloud_gpsjson(mytime, valuelat, valuelng, key):
 
  
 #081316 JLB added influxdb_cloud insert 
-def insert_influxdb_cloud(fact_info, device, records):
+def insert_influxdb_cloud(fact_info, device, databaseprefex, records):
   if debug_all: log.info("start of influxdb_cloud insert %s...%s records", device, len(records))
   #if debug_all: log.info("start of influxdb_cloud insert %s...%s records", device, len(records))
   #if debug_all: log.info("start of influxdb_cloud insert %s...%s records", partition, records)
@@ -2721,15 +2721,16 @@ def insert_influxdb_cloud(fact_info, device, records):
     if debug_all: log.info('Sync:  InfluxDB-Cloud write device=%s  points = %s', record[DEVICE], len(mydataIDBC))
     #db.write_points_with_precision(mydata, time_precision='ms')
 
-
     #Add count of number of records written to local status
     mydataIDBC.append(convert_influxdbcloud_json(record[TIMESTAMP], int(len(mydataIDBC)),   'deviceid:' + record[DEVICE] + '.sensor:helmsmartstat.source:FF.instance:0.type:NULL.parameter:write_records.HelmSmart'   ) )         
+
+    if debug_all: log.info('Sync:  insert_influxdb write device=%s  databaseprefex=%s points = %s', device, databaseprefex, len(mydataIDBC))
 
 
     #insert into legacy influxdb - long term storage
     insert_influxdb(record[DEVICE], mydataIDBC)
     
-    if debug_all: log.info('Sync:  insert_influxdb write device=%s  points = %s', record[DEVICE], len(mydataIDBC))
+    if debug_all: log.info('Sync:  inserted to InfluxDB device=%s  points = %s', record[DEVICE], len(mydataIDBC))
 
     #insert into InfluxDB2 short term storage
     #insert_aws_influxdb2(record[DEVICE], mydataIDBC)
@@ -2741,9 +2742,9 @@ def insert_influxdb_cloud(fact_info, device, records):
 
     
     #insert into InfluxDB3 short term storage
-    insert_influxdb3_cloud(record[DEVICE], mydataIDBC)
+    #insert_influxdb3_cloud(record[DEVICE], mydataIDBC)
 
-    if debug_all: log.info('Sync:  insert_influxdb3_cloud write device=%s  points = %s', record[DEVICE], len(mydataIDBC))
+    #if debug_all: log.info('Sync:  insert_influxdb3_cloud write device=%s  points = %s', record[DEVICE], len(mydataIDBC))
 
   except TypeError as e:
     #if debug_all: log.info('Sync: TypeError in InfluxDBC mydata append %s:  ',  mydataIDBC)
