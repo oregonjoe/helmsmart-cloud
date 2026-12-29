@@ -129,7 +129,7 @@ env = xlocal()
 
 def getedeviceid(deviceid):
 
-    deviceid = ""
+    #deviceid = ""
     databaseprefex = ""
     apiratemax = ""
 
