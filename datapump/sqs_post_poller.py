@@ -219,7 +219,7 @@ def dump_TCPserver(message):
 def dump_influxdb_cloud(device, partition, records):
 
 
-  databaseprefex = getedeviceid(deviceid)[0]
+  databaseprefex = getedeviceid(device)[0]
   if debug_all: log.info('sqs_post_poller: dump_influxdb_cloud  databaseprefex  %s:  ', databaseprefex)
 
   
