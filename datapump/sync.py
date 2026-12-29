@@ -2728,7 +2728,7 @@ def insert_influxdb_cloud(fact_info, device, databaseprefex, records):
 
 
     #insert into legacy influxdb - long term storage
-    insert_influxdb(record[DEVICE], mydataIDBC)
+    insert_influxdb(device, databaseprefex, mydataIDBC)
     
     if debug_all: log.info('Sync:  inserted to InfluxDB device=%s  points = %s', record[DEVICE], len(mydataIDBC))
 
