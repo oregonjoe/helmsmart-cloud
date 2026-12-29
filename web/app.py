@@ -6240,7 +6240,7 @@ def getedeviceid(deviceapikey):
         #cursor.execute(query, (deviceapikey,))
         #cursor.execute("select deviceid from user_devices where deviceapikey = '%s'" % deviceapikey)
         #key=('bfeba0c3c5244269b4c8d276872519a6',)
-        cursor.execute("select deviceid from user_devices where deviceapikey = %s" , (deviceapikey,))
+        cursor.execute("select deviceid, databaseprefex from user_devices where deviceapikey = %s" , (deviceapikey,))
         #response= cursor.query(query)
         i = cursor.fetchone()
         log.info("freeboard getedeviceid response %s", i)            
@@ -6253,7 +6253,8 @@ def getedeviceid(deviceapikey):
         
         else:
             deviceid = str(i[0])
-
+            databaseprefex = = str(i[1])
+            
             cursor.execute("update user_devices set api_queries = api_queries + 1 where deviceapikey = %s" , (deviceapikey,))
             conn.commit()
             log.info("freeboard getedeviceid updare apiquery response ") 
@@ -6288,7 +6289,7 @@ def getedeviceid(deviceapikey):
     # cursor.close
     db_pool.putconn(conn)                       
 
-    return deviceid
+    return deviceid, databaseprefex
 
 
 
@@ -9913,7 +9914,7 @@ def inFluxDBv2_environmental():
     mydatetime = datetime.datetime.now()
     myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")        
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -10571,7 +10572,7 @@ def inFluxDB3_environmental():
     mydatetime = datetime.datetime.now()
     myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")        
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -11056,7 +11057,7 @@ def freeboard_environmental():
     mydatetime = datetime.datetime.now()
     myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")        
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -11452,7 +11453,7 @@ def freeboard_environmental_calculated():
     mydatetime = datetime.datetime.now()
     myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")        
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -11918,7 +11919,7 @@ def freeboard_environmental_metar():
     mydatetime = datetime.datetime.now()
     myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")        
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -12438,7 +12439,7 @@ def helmsmart_environmental_baroncsv():
     mydatetime = datetime.datetime.now()
     myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")        
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -12963,7 +12964,7 @@ def helmsmart_environmental_nmea0183():
     mydatetime = datetime.datetime.now()
     myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")        
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -13498,7 +13499,7 @@ def helmsmart_environmental_baroncsv_text():
     mydatetime = datetime.datetime.now()
     myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")        
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -14018,7 +14019,7 @@ def freeboard_weather():
     mydatetime = datetime.datetime.now()
     myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")      
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -14335,7 +14336,7 @@ def freeboard_rain_gauge():
     mydatetime = datetime.datetime.now()
     myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")      
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -14640,7 +14641,7 @@ def freeboard_rain_wung():
     mydatetime = datetime.datetime.now()
     myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")      
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -14937,7 +14938,7 @@ def freeboard_weather_wung():
     mydatetime = datetime.datetime.now()
     myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")      
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -15326,7 +15327,7 @@ def freeboard_winddata():
     mydatetime = datetime.datetime.now()
     myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")      
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -15639,7 +15640,7 @@ def freeboard_winddata_apparent():
     if resolution == "":
       resolution = epochtimes[2]
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -15807,7 +15808,7 @@ def freeboard_environmental2():
 
 
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -15994,7 +15995,7 @@ def freeboard_winddataTrue():
 
 
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -16203,7 +16204,7 @@ def freeboard_location():
 
 
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -16510,7 +16511,7 @@ def freeboard_location_wind():
 
 
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -16840,7 +16841,7 @@ def freeboard_nav():
     myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")
 
     
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -17134,7 +17135,7 @@ def freeboard_water_depth():
     myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")
 
     
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -17448,7 +17449,7 @@ def freeboard_attitude():
     myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")
 
     
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -17724,7 +17725,7 @@ def freeboard_battery():
     myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")
 
     
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -18027,7 +18028,7 @@ def freeboard_engine_aux():
       myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")      
 
 
-      deviceid = getedeviceid(deviceapikey)
+      deviceid = getedeviceid(deviceapikey)[0]
       
       log.info("freeboard deviceid %s", deviceid)
 
@@ -18406,7 +18407,7 @@ def freeboard_engine_aux2():
       myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")      
 
 
-      deviceid = getedeviceid(deviceapikey)
+      deviceid = getedeviceid(deviceapikey)[0]
       
       log.info("freeboard_engine_aux2 deviceid %s", deviceid)
 
@@ -18784,7 +18785,7 @@ def freeboard_engine():
     myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")      
 
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -19141,7 +19142,7 @@ def freeboard_fluidlevels():
     myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")      
 
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -19528,7 +19529,7 @@ def freeboard_ac_status():
 
 
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -19866,7 +19867,7 @@ def freeboard_status():
 
 
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -20257,7 +20258,7 @@ def freeboard_indicator_status():
     
 
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard freeboard_indicator_status deviceid %s", deviceid)
 
@@ -20540,7 +20541,7 @@ def freeboard_indicator_runtime():
     myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")      
 
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -20874,7 +20875,7 @@ def freeboard_dimmer_status():
 
 
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard_dimmer_status deviceid %s", deviceid)
 
@@ -21179,7 +21180,7 @@ def freeboard_get_engine_values():
 
 
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard freeboard_get_engine_values deviceid %s", deviceid)
 
@@ -21453,7 +21454,7 @@ def freeboard_get_rain_gauge():
 
 
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard freeboard_get_rain_gauge deviceid %s", deviceid)
 
@@ -21723,7 +21724,7 @@ def freeboard_get_weather_values():
 
 
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard freeboard_get_weather_values deviceid %s", deviceid)
 
@@ -21995,7 +21996,7 @@ def freeboard_get_weather_minmax_value():
 
 
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard freeboard_get_weather_minmax_value deviceid %s", deviceid)
 
@@ -22321,7 +22322,7 @@ def freeboard_get_dimmer_values():
 
 
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard_get_dimmer_values deviceid %s", deviceid)
 
@@ -22556,7 +22557,7 @@ def freeboard_dimmer_values():
 
 
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard freeboard_dimmer_values deviceid %s", deviceid)
 
@@ -22899,7 +22900,7 @@ def freeboard_switch_bank_status():
 
 
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard freeboard_bank_status deviceid %s", deviceid)
 
@@ -23422,7 +23423,7 @@ def get_dbstat():
 
 
 
-  deviceid = getedeviceid(deviceapikey)
+  deviceid = getedeviceid(deviceapikey)[0]
   
   log.info("freeboard get_dbstat deviceid %s", deviceid)
 
@@ -27243,7 +27244,7 @@ def freeboard_tcp(apikey):
     resolution = epochtimes[2]
 
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -27693,7 +27694,7 @@ def nmearemote_watch():
 
   jsonresults=[]
   
-  deviceid = getedeviceid(devicekey)
+  deviceid = getedeviceid(devicekey)[0]
 
   log.info("freeboard_raw deviceid %s", deviceid)
 
@@ -27817,7 +27818,7 @@ def freeboard_raw():
 
 
 
-    deviceid = getedeviceid(devicekey)
+    deviceid = getedeviceid(devicekey)[0]
     
     log.info("freeboard_raw deviceid %s", deviceid)
 
@@ -28135,7 +28136,7 @@ def freeboard_ac_status_array():
     resolution = epochtimes[2]
     resolution = 60
 
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
     
     log.info("freeboard deviceid %s", deviceid)
 
@@ -28403,7 +28404,7 @@ def set_pgnFilters():
   pgn_filters_source_xml = request.args.get('pgn_filters_source_xml', '')
 
   if deviceapikey != "":
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
 
   elif deviceid == "":
     return jsonify(result="Error", pgnfilter=pgnfilter_id)
@@ -28561,7 +28562,7 @@ def setpgnfilterapi():
   pgnfilter_unused5 = request.args.get('unused5', "255")
 
   if deviceapikey != "":
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
 
   elif deviceid == "":
     return jsonify(result="Error", pgnfilter=pgnfilter_id)
@@ -28666,7 +28667,7 @@ def setswitchapi():
   instance = request.args.get('instance', "0")
 
   if deviceapikey != "":
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
 
   elif deviceid == "":
     return jsonify(result="Error", switch=switchid)
@@ -28772,7 +28773,7 @@ def alexa_setdimmerapi():
 
 
   if deviceapikey != "":
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
 
   elif deviceid == "":
     return jsonify(result="Error", switch=dimmerid)
@@ -29227,7 +29228,7 @@ def setdimmerapi():
 
 
   if deviceapikey != "":
-    deviceid = getedeviceid(deviceapikey)
+    deviceid = getedeviceid(deviceapikey)[0]
 
   elif deviceid == "":
     return jsonify(result="Error", switch=dimmerid)
