@@ -230,8 +230,8 @@ def dump_influxdb_cloud(device, partition, records):
     insert_influxdb_cloud(
           #env.fact_info,
           fact_info,
-          databaseprefex,
           device,
+          databaseprefex,          
           [
             [device, partition, "url"] + record
             for record in records
