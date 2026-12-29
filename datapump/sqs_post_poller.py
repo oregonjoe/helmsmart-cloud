@@ -161,7 +161,7 @@ def getedeviceid(deviceid):
         #if not response:
             # cursor.close
             db_pool.putconn(conn) 
-            return ""
+            return databaseprefex, apiratemax
         
         else:
  
