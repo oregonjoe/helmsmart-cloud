@@ -519,13 +519,13 @@ def insert_influxdb(deviceid, databaseprefex, mydataIDBC):
   if debug_all: log.info('helmsmart_influxdb:  insert_influxdb device=%s databaseprefex %s points = %s', deviceid, databaseprefex, len(mydataIDBC))
 
 
-  if "IFDBv1_" in databaseprefex":
+  if "IFDBv1_" in databaseprefex:
     insert_influxdbv1(deviceid, databaseprefex, mydataIDBC)
 
-  elif "IFDBv2_" in databaseprefex":
+  elif "IFDBv2_" in databaseprefex:
      insert_aws_influxdb2(deviceid, databaseprefex, mydataIDBC):
 
-  elif "IFDBv3_" in databaseprefex":
+  elif "IFDBv3_" in databaseprefex:
      insert_influxdb3_cloud(deviceid, databaseprefex, mydataIDBC):       
 
 #legacy influxdb long term insert
