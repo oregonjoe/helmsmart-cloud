@@ -11058,8 +11058,9 @@ def freeboard_environmental():
     myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")        
 
     deviceid = getedeviceid(deviceapikey)[0]
+    dabaseprefix = getedeviceid(deviceapikey)[1]
     
-    log.info("freeboard deviceid %s", deviceid)
+    log.info("freeboard freeboard_environmental deviceid %s dabaseprefix%s", deviceid, dabaseprefix)
 
     if deviceid == "":
         callback = request.args.get('callback')
