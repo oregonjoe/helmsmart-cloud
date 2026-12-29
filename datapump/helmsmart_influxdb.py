@@ -523,10 +523,10 @@ def insert_influxdb(deviceid, databaseprefex, mydataIDBC):
     insert_influxdbv1(deviceid, databaseprefex, mydataIDBC)
 
   elif "IFDBv2_" in databaseprefex:
-     insert_aws_influxdb2(deviceid, databaseprefex, mydataIDBC):
+     insert_aws_influxdb2(deviceid, databaseprefex, mydataIDBC)
 
   elif "IFDBv3_" in databaseprefex:
-     insert_influxdb3_cloud(deviceid, databaseprefex, mydataIDBC):       
+     insert_influxdb3_cloud(deviceid, databaseprefex, mydataIDBC)       
 
 #legacy influxdb long term insert
 def insert_influxdbv1(deviceid, databaseprefex, mydataIDBC):
