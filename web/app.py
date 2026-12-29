@@ -6253,7 +6253,7 @@ def getedeviceid(deviceapikey):
         
         else:
             deviceid = str(i[0])
-            databaseprefex = = str(i[1])
+            databaseprefex = str(i[1])
             
             cursor.execute("update user_devices set api_queries = api_queries + 1 where deviceapikey = %s" , (deviceapikey,))
             conn.commit()
