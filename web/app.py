@@ -11063,9 +11063,9 @@ def freeboard_environmental():
     myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")        
 
     deviceid = getedeviceid(deviceapikey)[0]
-    databaseprefex = getedeviceid(deviceapikey)[1]
+    databaseprefix = getedeviceid(deviceapikey)[1]
     
-    log.info("freeboard freeboard_environmental deviceid %s dabaseprefix %s", deviceid, databaseprefex)
+    log.info("freeboard freeboard_environmental deviceid %s dabaseprefix %s", deviceid, databaseprefix)
 
     if deviceid == "":
         callback = request.args.get('callback')
@@ -11099,19 +11099,19 @@ def freeboard_environmental():
         serieskeys = serieskeys.replace("*", ".*")
 
     log.info("freeboard Query InfluxDB-Cloud:%s", serieskeys)
-    log.info("freeboard Create InfluxDB %s", database)
+    log.info("freeboard Create InfluxDB %s", databaseprefix)
 
 
    
 
 
-    if "IFDBv1_" in databaseprefex:
+    if "IFDBv1_" in databaseprefix:
        points = helmsmart_influxdb.query_influxdbv1_environmental(databaseprefex, deviceid, mode, serieskeys,  startepoch, endepoch, resolution)
 
-    elif "IFDBv2_" in databaseprefex:
+    elif "IFDBv2_" in databaseprefix:
        points = helmsmart_influxdb.query_influxdbv1_environmental(databaseprefex, deviceid, mode, serieskeys,  startepoch, endepoch, resolution)
 
-    elif "IFDBv3_" in databaseprefex:
+    elif "IFDBv3_" in databaseprefix:
        points = helmsmart_influxdb.query_influxdbv3_environmental(databaseprefex, deviceid, mode, serieskeys,  Interval, resolution)
 
 
