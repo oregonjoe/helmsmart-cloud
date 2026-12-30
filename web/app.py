@@ -11109,134 +11109,28 @@ def freeboard_environmental():
     Key2="deviceid:001EC010AD69.sensor:environmental_data.source:0.instance:0.type:Outside_Temperature.parameter:humidity.HelmSmart"
     Key3="deviceid:001EC010AD69.sensor:environmental_data.source:0.instance:0.type:Outside_Temperature.parameter:atmospheric_pressure.HelmSmart"
 
-
+    if serieskeys.find("*") > 0:
+        serieskeys = serieskeys.replace("*", ".*")
 
     log.info("freeboard Query InfluxDB-Cloud:%s", serieskeys)
     log.info("freeboard Create InfluxDB %s", database)
 
-    IFDBhost = os.environ.get('IFDBv1_00_URL')
-    IFDBport = os.environ.get('IFDBv1_00_Port')
-    IFDBusername = os.environ.get('IFDBv1_00_Org')
-    IFDBpassword = os.environ.get('IFDBv1_00_Token')
-    IFDBdatabase = os.environ.get('IFDBv1_00_Bucket')
     
-    #dbc = InfluxDBCloud(host, port, username, password, database,  ssl=True)
-    dbc = InfluxDBCloud(IFDBhost, IFDBport, IFDBusername, IFDBpassword, IFDBdatabase,  ssl=True)
+    points = helmsmart_influxdb.query_influxdbv1_environmental(dabaseprefix, deviceid, serieskeys,  startepoch, endepoch, resolution):
 
-
-    if serieskeys.find("*") > 0:
-        serieskeys = serieskeys.replace("*", ".*")
-
-    if mode == "median":
-        query = ('select  median(temperature) AS temperature, median(atmospheric_pressure) AS  atmospheric_pressure, median(humidity) AS humidity , median(altitude) AS altitude from {} '
-                     'where {} AND time > {}s and time < {}s '
-                     'group by time({}s) ') \
-                .format( measurement, serieskeys,
-                        startepoch, endepoch,
-                        resolution)
-
-    elif mode == "max":
-        query = ('select  max(temperature) AS temperature, max(atmospheric_pressure) AS  atmospheric_pressure, max(humidity) AS humidity, max(altitude) AS altitude from {} '
-                     'where {} AND time > {}s and time < {}s '
-                     'group by time({}s) ') \
-                .format( measurement, serieskeys,
-                        startepoch, endepoch,
-                        resolution)
-
-    elif mode == "min":
-        query = ('select  min(temperature) AS temperature, min(atmospheric_pressure) AS  atmospheric_pressure, min(humidity) AS humidity, min(altitude) AS altitude from {} '
-                     'where {} AND time > {}s and time < {}s '
-                     'group by time({}s) ') \
-                .format( measurement, serieskeys,
-                        startepoch, endepoch,
-                        resolution)
-
-        
-    else:
-      
-      query = ('select  mean(temperature) AS temperature, mean(atmospheric_pressure) AS  atmospheric_pressure, mean(humidity) AS humidity, mean(altitude) AS altitude from {} '
-                     'where {} AND time > {}s and time < {}s '
-                     'group by time({}s) ') \
-                .format( measurement, serieskeys,
-                        startepoch, endepoch,
-                        resolution)
- 
-
-    """
-    if serieskeys.find("*") > 0:
-        serieskeys = serieskeys.replace("*", ".*")
-
-        query = ('select  median(temperature) AS temperature, median(atmospheric_pressure) AS  atmospheric_pressure, median(humidity) AS humidity from {} '
-                     'where {} AND time > {}s and time < {}s '
-                     'group by time({}s) ') \
-                .format( measurement, serieskeys,
-                        startepoch, endepoch,
-                        resolution)
-    else:
-      
-      query = ('select  median(temperature) AS temperature, median(atmospheric_pressure) AS  atmospheric_pressure, median(humidity) AS humidity from {} '
-                     'where {} AND time > {}s and time < {}s '
-                     'group by time({}s) ') \
-                .format( measurement, serieskeys,
-                        startepoch, endepoch,
-                        resolution)
- 
-    """    
-
-    log.info("freeboard data Query %s", query)
-
-    try:
-        response= dbc.query(query)
-        
-    except TypeError as e:
-        log.info('freeboard: Type Error in InfluxDB mydata append %s:  ', response)
-        log.info('freeboard: Type Error in InfluxDB mydata append %s:  ' % str(e))
-            
-    except KeyError as e:
-        log.info('freeboard: Key Error in InfluxDB mydata append %s:  ', response)
-        log.info('freeboard: Key Error in InfluxDB mydata append %s:  ' % str(e))
-
-    except NameError as e:
-        log.info('freeboard: Name Error in InfluxDB mydata append %s:  ', response)
-        log.info('freeboard: Name Error in InfluxDB mydata append %s:  ' % str(e))
-            
-    except IndexError as e:
-        log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
-        log.info('freeboard: Index Error in InfluxDB mydata append %s:  ' % str(e))  
-
-    except ValueError as e:
-      #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
-      log.info('freeboard_createInfluxDB: Value Error in InfluxDB  %s:  ' % str(e))
-
-    except AttributeError as e:
-      #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
-      log.info('freeboard_createInfluxDB: AttributeError in InfluxDB  %s:  ' % str(e))     
-
-    except InfluxDBClientError as e:
-      log.info('freeboard_createInfluxDB: Exception Error in InfluxDB  %s:  ' % str(e))
-
-
-            
-    except:
-        log.info('freeboard: Error in InfluxDB mydata append %s:', response)
-        e = sys.exc_info()[0]
-        log.info("freeboard: Error: %s" % e)
-        pass
-
-    if response is None:
+    if points is None:
         log.info('freeboard: InfluxDB Query has no data ')
         callback = request.args.get('callback')
         #return '{0}({1})'.format(callback, {'update':'False', 'status':'missing' })
         return '{0}({1})'.format(callback, {'date_time':myjsondate, 'status':'missing', 'update':'False','temperature':list(reversed(temperature)), 'atmospheric_pressure':list(reversed(atmospheric_pressure)), 'humidity':list(reversed(humidity))})     
       
 
-    if not response:
+    if not points:
         log.info('freeboard: InfluxDB Query has no data ')
         callback = request.args.get('callback')
         #return '{0}({1})'.format(callback, {'update':'False', 'status':'missing' })
         return '{0}({1})'.format(callback, {'date_time':myjsondate, 'status':'missing', 'update':'False','temperature':list(reversed(temperature)), 'atmospheric_pressure':list(reversed(atmospheric_pressure)), 'humidity':list(reversed(humidity))})     
 
-    #log.info('freeboard:  InfluxDB-Cloud response  %s:', response)
     
     try:
     
@@ -11255,7 +11149,7 @@ def freeboard_environmental():
 
 
       
-      points = list(response.get_points())
+      #points = list(response.get_points())
 
       #log.info('freeboard:  InfluxDB-Cloud points%s:', points)
 

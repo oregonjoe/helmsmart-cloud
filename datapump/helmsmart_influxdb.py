@@ -1052,4 +1052,111 @@ def insert_influxdbv1v2(deviceid, mydataIDBC):
     
   if debug_all: log.info("inserted into influxDBv2! %s", deviceid)   
     
+def query_influxdbv1_environmental(dabaseprefix, deviceid, serieskeys,  startepoch, endepoch, resolution):
+
+    log.info('query_influxdbv1_environmental: deviceid %s:  ', deviceid)
+
+    measurement = "HelmSmart"
+    measurement = 'HS_' + str(deviceid)
+    
+
+    IFDBhost = os.environ.get(databaseprefex + '_URL')
+    IFDBport = os.environ.get(databaseprefex + '_Port')
+    IFDBusername = os.environ.get(databaseprefex + '_Org')
+    IFDBpassword = os.environ.get(databaseprefex + '_Token')
+    IFDBdatabase = os.environ.get(databaseprefex + '_Bucket')
+    
+    dbc = InfluxDBCloud(IFDBhost, IFDBport, IFDBusername, IFDBpassword, IFDBdatabase,  ssl=True)
+
+    if serieskeys.find("*") > 0:
+        serieskeys = serieskeys.replace("*", ".*")
+
+    if mode == "median":
+        query = ('select  median(temperature) AS temperature, median(atmospheric_pressure) AS  atmospheric_pressure, median(humidity) AS humidity , median(altitude) AS altitude from {} '
+                     'where {} AND time > {}s and time < {}s '
+                     'group by time({}s) ') \
+                .format( measurement, serieskeys,
+                        startepoch, endepoch,
+                        resolution)
+
+    elif mode == "max":
+        query = ('select  max(temperature) AS temperature, max(atmospheric_pressure) AS  atmospheric_pressure, max(humidity) AS humidity, max(altitude) AS altitude from {} '
+                     'where {} AND time > {}s and time < {}s '
+                     'group by time({}s) ') \
+                .format( measurement, serieskeys,
+                        startepoch, endepoch,
+                        resolution)
+
+    elif mode == "min":
+        query = ('select  min(temperature) AS temperature, min(atmospheric_pressure) AS  atmospheric_pressure, min(humidity) AS humidity, min(altitude) AS altitude from {} '
+                     'where {} AND time > {}s and time < {}s '
+                     'group by time({}s) ') \
+                .format( measurement, serieskeys,
+                        startepoch, endepoch,
+                        resolution)
+
+        
+    else:
+      
+      query = ('select  mean(temperature) AS temperature, mean(atmospheric_pressure) AS  atmospheric_pressure, mean(humidity) AS humidity, mean(altitude) AS altitude from {} '
+                     'where {} AND time > {}s and time < {}s '
+                     'group by time({}s) ') \
+                .format( measurement, serieskeys,
+                        startepoch, endepoch,
+                        resolution)
+ 
+
+    log.info("query_influxdbv1_environmental data Query %s", query)
+
+    try:
+        response= dbc.query(query)
+        
+    except TypeError as e:
+        log.info('query_influxdbv1_environmental: Type Error in InfluxDB mydata append %s:  ', response)
+        log.info('query_influxdbv1_environmental: Type Error in InfluxDB mydata append %s:  ' % str(e))
+            
+    except KeyError as e:
+        log.info('query_influxdbv1_environmental: Key Error in InfluxDB mydata append %s:  ', response)
+        log.info('query_influxdbv1_environmental: Key Error in InfluxDB mydata append %s:  ' % str(e))
+
+    except NameError as e:
+        log.info('query_influxdbv1_environmental: Name Error in InfluxDB mydata append %s:  ', response)
+        log.info('query_influxdbv1_environmental: Name Error in InfluxDB mydata append %s:  ' % str(e))
+            
+    except IndexError as e:
+        log.info('query_influxdbv1_environmental: Index error in InfluxDB mydata append %s:  ', response)
+        log.info('query_influxdbv1_environmental: Index Error in InfluxDB mydata append %s:  ' % str(e))  
+
+    except ValueError as e:
+      #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
+      log.info('query_influxdbv1_environmental: Value Error in InfluxDB  %s:  ' % str(e))
+
+    except AttributeError as e:
+      #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
+      log.info('query_influxdbv1_environmental: AttributeError in InfluxDB  %s:  ' % str(e))     
+
+    except InfluxDBClientError as e:
+      log.info('query_influxdbv1_environmental: Exception Error in InfluxDB  %s:  ' % str(e))
+            
+    except:
+        log.info('query_influxdbv1_environmental: Error in InfluxDB mydata append %s:', response)
+        e = sys.exc_info()[0]
+        log.info("query_influxdbv1_environmental: Error: %s" % e)
+        pass
+
+    if response is None:
+        log.info('query_influxdbv1_environmental: InfluxDB Query has no data ')
+        return []
+      
+
+    if not response:
+        log.info('query_influxdbv1_environmental: InfluxDB Query has no data ')
+        return []
+
+    #log.info('query_influxdbv1_environmental:  InfluxDB-Cloud response  %s:', response)
+    
+      
+      points = list(response.get_points())
+
+      return points
 	
