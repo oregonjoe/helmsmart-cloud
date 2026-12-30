@@ -1175,7 +1175,7 @@ def query_influxdbv3_environmental(databaseprefix, deviceid, mode,  serieskeys, 
     log.info('query_influxdbv3_environmental: IFDBCBucket %s:  ', IFDBCBucket)
     log.info('query_influxdbv3_environmental: IFDBhost %s:  ', IFDBhost)
     log.info('query_influxdbv3_environmental: IFDBCToken %s:  ', IFDBCToken)
-    log.info('query_influxdbv3_environmental: (databaseprefix +" _Token") %s:  ', os.environ.get(IFDBv3_00_Token))	
+    log.info('query_influxdbv3_environmental: (databaseprefix +" _Token") %s:  ', os.environ.get('IFDBv3_00_Token'))	
     #dbc = InfluxDBCloud(host, port, username, password, database,  ssl=True)	
     #dbc = InfluxDBClient3(host=IFDBCURL, token=IFDBCToken, database=IFDBDatabase, org=IFDBCOrg)
     dbc = InfluxDBClient3(host=IFDBhost, token=IFDBCToken, database=IFDBCBucket, org=IFDBCOrg)
