@@ -1371,3 +1371,315 @@ def query_influxdbv3_environmental(databaseprefix, deviceid, mode,  serieskeys, 
 
     return points
 	
+def query_influxdbv1_winddata(databaseprefix, deviceid, mode,  serieskeys, startepoch, endepoch, resolution):
+
+    log.info('query_influxdbv1_winddata: deviceid %s:  ', deviceid)
+
+    measurement = "HelmSmart"
+    measurement = 'HS_' + str(deviceid)
+    
+
+    IFDBhost = os.environ.get(databaseprefix + '_URL')
+    IFDBport = os.environ.get(databaseprefix + '_Port')
+    IFDBusername = os.environ.get(databaseprefix + '_Org')
+    IFDBpassword = os.environ.get(databaseprefix + '_Token')
+    IFDBdatabase = os.environ.get(databaseprefix + '_Bucket')
+    
+    dbc = InfluxDBCloud(IFDBhost, IFDBport, IFDBusername, IFDBpassword, IFDBdatabase,  ssl=True)
+
+
+
+    if mode == "median":
+      
+      query = ('select  median(wind_direction) AS wind_direction, median(wind_speed) AS  wind_speed , median(wind_gusts) AS  wind_gusts from {} '
+                     'where {} AND time > {}s and time < {}s '
+                     'group by time({}s)  ') \
+                .format( measurement, serieskeys,
+                        startepoch, endepoch,
+                        resolution)
+      
+    elif mode == "max":
+      
+      query = ('select  max(wind_direction) AS wind_direction, max(wind_speed) AS  wind_speed , max(wind_gusts) AS  wind_gusts from {} '
+                     'where {} AND time > {}s and time < {}s '
+                     'group by time({}s)  ') \
+                .format( measurement, serieskeys,
+                        startepoch, endepoch,
+                        resolution)
+
+      
+    elif mode == "min":
+      
+      query = ('select  min(wind_direction) AS wind_direction, min(wind_speed) AS  wind_speed, min(wind_gusts) AS  wind_gusts from {} '
+                     'where {} AND time > {}s and time < {}s '
+                     'group by time({}s)  ') \
+                .format( measurement, serieskeys,
+                        startepoch, endepoch,
+                        resolution)      
+      
+    else:       
+      query = ('select  mean(wind_direction) AS wind_direction, mean(wind_speed) AS  wind_speed, mean(wind_gusts) AS  wind_gusts from {} '
+                     'where {} AND time > {}s and time < {}s '
+                     'group by time({}s)  ') \
+                .format( measurement, serieskeys,
+                        startepoch, endepoch,
+                        resolution)
+
+ 
+
+    log.info("query_influxdbv1_winddata data Query %s", query)
+
+    try:
+        response= dbc.query(query)
+        
+    except TypeError as e:
+        log.info('query_influxdbv1_winddata: Type Error in InfluxDB mydata append %s:  ', response)
+        log.info('query_influxdbv1_winddata: Type Error in InfluxDB mydata append %s:  ' % str(e))
+            
+    except KeyError as e:
+        log.info('query_influxdbv1_winddata: Key Error in InfluxDB mydata append %s:  ', response)
+        log.info('query_influxdbv1_winddata: Key Error in InfluxDB mydata append %s:  ' % str(e))
+
+    except NameError as e:
+        log.info('query_influxdbv1_winddata: Name Error in InfluxDB mydata append %s:  ', response)
+        log.info('query_influxdbv1_winddata: Name Error in InfluxDB mydata append %s:  ' % str(e))
+            
+    except IndexError as e:
+        log.info('query_influxdbv1_winddata: Index error in InfluxDB mydata append %s:  ', response)
+        log.info('query_influxdbv1_winddata: Index Error in InfluxDB mydata append %s:  ' % str(e))  
+
+    except ValueError as e:
+      #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
+      log.info('query_influxdbv1_winddata: Value Error in InfluxDB  %s:  ' % str(e))
+
+    except AttributeError as e:
+      #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
+      log.info('query_influxdbv1_winddata: AttributeError in InfluxDB  %s:  ' % str(e))     
+
+    except InfluxDBClientError as e:
+      log.info('query_influxdbv1_winddata: Exception Error in InfluxDB  %s:  ' % str(e))
+            
+    except:
+        log.info('query_influxdbv1_winddata: Error in InfluxDB mydata append %s:', response)
+        e = sys.exc_info()[0]
+        log.info("query_influxdbv1_winddata: Error: %s" % e)
+        pass
+
+    if response is None:
+        log.info('query_influxdbv1_winddata: InfluxDB Query has no data ')
+        return []
+      
+
+    if not response:
+        log.info('query_influxdbv1_winddata: InfluxDB Query has no data ')
+        return []
+
+    #log.info('query_influxdbv1_winddata:  InfluxDB-Cloud response  %s:', response)
+    
+      
+    points = list(response.get_points())
+
+    return points
+
+def query_influxdbv2_winddata(databaseprefix, deviceid, mode,  Instance, startepoch, endepoch, resolution):
+
+    log.info('query_influxdbv2_winddata: deviceid %s:  databaseprefix %s ', deviceid, databaseprefix)
+
+    measurement = "HelmSmart"
+    measurement = 'HS_' + str(deviceid)
+    
+
+    IFDBhost = os.environ.get(databaseprefix +  '_URL')
+    IFDBCOrg = os.environ.get(databaseprefix + '_Org')
+    IFDBCToken = os.environ.get(databaseprefix +'_Token')
+    IFDBCBucket = os.environ.get(databaseprefix + '_Bucket')
+   
+
+
+    query = ('from(bucket: "{}") '
+      '|> range(start: {}, stop: {}) '
+      '|> filter(fn: (r) => r._measurement == "{}") '
+      '|> filter(fn: (r) => r.deviceid == "{}") '
+      '|> filter(fn: (r) => r.sensor == "wind_data") '
+      '|> filter(fn: (r) => r.instance == "{}") '
+      '|> filter(fn: (r) => r.type == "Apparent Wind" or r.type == "TWIND True North") '
+      '|> filter(fn: (r) =>  '
+      '    r._field == "wind_direction" or  '
+      '    r._field == "wind_speed" or  '
+      '    r._field == "wind_gusts" '
+      ') '
+      '|> group(columns: ["_field"]) '
+      '|> aggregateWindow(every: {}s, fn: {}, createEmpty: true) '
+      '|> pivot(rowKey: ["_time"], columnKey: ["_field"], valueColumn: "_value") '
+      '|> yield(name: "{}") ') \
+        .format( IFDBCBucket, startepoch, endepoch, measurement, deviceid, Instance, resolution, mode , mode)
+
+  
+    log.info("query_influxdbv2_winddata data V2 Query %s", query)
+ 
+
+    log.info("query_influxdbv2_winddata data Query %s", query)
+
+    with  influxdb_client.InfluxDBClient(url=IFDBhost, token=IFDBCToken, org=IFDBCOrg, debug=True) as client:
+
+      query_api = client.query_api()
+      #query = f'from(bucket: "pushsmart") |> range(start: -1h)  |> filter(fn: (r) => r["_measurement"] == "HS_001EC010AD69") |> filter(fn: (r) => r["sensor"] == "temperature_data") |> filter(fn: (r) => r["_field"] == "air_temperature") |> aggregateWindow(every: 5m, fn: mean, createEmpty: false) |> yield(name: "mean_temp")'
+
+      log.info("query_influxdbv2_winddata query_api Query %s", query)
+
+
+      try:
+        response = query_api.query(query, org=IFDBCOrg)
+        
+      except TypeError as e:
+          log.info('query_influxdbv2_winddata: Type Error in InfluxDB mydata append %s:  ', response)
+          log.info('query_influxdbv2_winddata: Type Error in InfluxDB mydata append %s:  ' % str(e))
+              
+      except KeyError as e:
+          log.info('query_influxdbv2_winddata: Key Error in InfluxDB mydata append %s:  ', response)
+          log.info('query_influxdbv2_winddata: Key Error in InfluxDB mydata append %s:  ' % str(e))
+
+      except NameError as e:
+          log.info('query_influxdbv2_winddata: Name Error in InfluxDB mydata append %s:  ', response)
+          log.info('query_influxdbv2_winddata: Name Error in InfluxDB mydata append %s:  ' % str(e))
+              
+      except IndexError as e:
+          log.info('query_influxdbv2_winddata: Index error in InfluxDB mydata append %s:  ', response)
+          log.info('query_influxdbv2_winddata: Index Error in InfluxDB mydata append %s:  ' % str(e))  
+
+      except ValueError as e:
+        #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
+        log.info('query_influxdbv2_winddata: Value Error in InfluxDB  %s:  ' % str(e))
+
+      except AttributeError as e:
+        #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
+        log.info('query_influxdbv2_winddata: AttributeError in InfluxDB  %s:  ' % str(e))     
+
+      except InfluxDBClientError as e:
+        log.info('query_influxdbv2_winddata: Exception Error in InfluxDB  %s:  ' % str(e))
+              
+      except:
+          log.info('query_influxdbv2_winddata: Error in InfluxDB mydata append %s:', response)
+          e = sys.exc_info()[0]
+          log.info("query_influxdbv2_winddata: Error: %s" % e)
+          pass
+
+    if response is None:
+        log.info('query_influxdbv2_environmental: InfluxDB Query has no data ')
+        return []
+      
+
+    if not response:
+        log.info('query_influxdbv2_winddata: InfluxDB Query has no data ')
+        return []
+
+    log.info('query_influxdbv2_winddata:  InfluxDB-Cloud response  %s:', response)
+    
+
+    points = [record.values for table in response for record in table.records]
+
+    log.info('query_influxdbv2_winddata:  InfluxDB-Cloud points  %s:', points)          
+
+    return points
+	
+def query_influxdbv3_winddata(databaseprefix, deviceid, mode,  serieskeys, Interval, resolution):
+
+    log.info('query_influxdbv3_winddata: deviceid %s:  databaseprefix %s ', deviceid, databaseprefix)
+
+    measurement = "HelmSmart"
+    measurement = 'HS_' + str(deviceid)
+    
+
+    IFDBhost = os.environ.get(databaseprefix +  '_URL')
+    IFDBCOrg = os.environ.get(databaseprefix + '_Org')
+    IFDBCToken = os.environ.get(databaseprefix +'_Token')
+    IFDBCBucket = os.environ.get(databaseprefix + '_Bucket')
+
+    dbc = InfluxDBClient3(host=IFDBhost, token=IFDBCToken, database=IFDBCBucket, org=IFDBCOrg)
+
+
+
+    if mode == "median":
+      query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, median(wind_direction) AS wind_direction, median(wind_speed) AS  wind_speed, median(wind_gusts) AS wind_gusts from "{}" '
+                     'where {} AND time >= now() - INTERVAL {} '
+                     'group by 1, hstime '
+                     'order by 1 DESC ') \
+                .format( resolution, measurement, serieskeys,  Interval)
+
+    elif mode == "max":
+      query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, max(wind_direction) AS wind_direction, max(wind_speed) AS  wind_speed, max(wind_gusts) AS wind_gusts from "{}" '
+                     'where {} AND time >= now() - INTERVAL {} '
+                     'group by 1, hstime '
+                     'order by 1 DESC ') \
+                .format( resolution, measurement, serieskeys,  Interval)
+
+    elif mode == "min":
+      query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, min(wind_direction) AS wind_direction, min(wind_speed) AS  wind_speed, min(wind_gusts) AS wind_gusts from "{}" '
+                     'where {} AND time >= now() - INTERVAL {} '
+                     'group by 1, hstime '
+                     'order by 1 DESC ') \
+                .format( resolution, measurement, serieskeys,  Interval)
+
+        
+    else:
+      query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, mean(wind_direction) AS wind_direction, mean(wind_speed) AS  wind_speed, mean(wind_gusts) AS wind_gusts from "{}" '
+                     'where {} AND time >= now() - INTERVAL {} '
+                     'group by 1, hstime '
+                     'order by 1 DESC ') \
+                .format( resolution, measurement, serieskeys,  Interval)
+ 
+
+    log.info("query_influxdbv3_winddata data Query %s", query)
+
+    try:
+        response= dbc.query(query=query, language="sql")
+        
+    except TypeError as e:
+        log.info('query_influxdbv3_winddata: Type Error in InfluxDB mydata append %s:  ', response)
+        log.info('query_influxdbv3_winddata: Type Error in InfluxDB mydata append %s:  ' % str(e))
+            
+    except KeyError as e:
+        log.info('query_influxdbv3_winddata: Key Error in InfluxDB mydata append %s:  ', response)
+        log.info('query_influxdbv3_winddata: Key Error in InfluxDB mydata append %s:  ' % str(e))
+
+    except NameError as e:
+        log.info('query_influxdbv3_winddata: Name Error in InfluxDB mydata append %s:  ', response)
+        log.info('query_influxdbv3_winddata: Name Error in InfluxDB mydata append %s:  ' % str(e))
+            
+    except IndexError as e:
+        log.info('query_influxdbv3_winddata: Index error in InfluxDB mydata append %s:  ', response)
+        log.info('query_influxdbv3_winddata: Index Error in InfluxDB mydata append %s:  ' % str(e))  
+
+    except ValueError as e:
+      #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
+      log.info('query_influxdbv3_winddata: Value Error in InfluxDB  %s:  ' % str(e))
+
+    except AttributeError as e:
+      #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
+      log.info('query_influxdbv3_winddata: AttributeError in InfluxDB  %s:  ' % str(e))     
+
+    except InfluxDBClientError as e:
+      log.info('query_influxdbv3_winddata: Exception Error in InfluxDB  %s:  ' % str(e))
+            
+    except:
+        log.info('query_influxdbv3_winddata: Error in InfluxDB mydata append %s:', response)
+        e = sys.exc_info()[0]
+        log.info("query_influxdbv3_winddata: Error: %s" % e)
+        pass
+
+    if response is None:
+        log.info('query_influxdbv3_winddata: InfluxDB Query has no data ')
+        return []
+      
+
+    if not response:
+        log.info('query_influxdbv3_winddata: InfluxDB Query has no data ')
+        return []
+
+    #log.info('query_influxdbv3_environmental:  InfluxDB-Cloud response  %s:', response)
+    
+      
+    points = response.to_pylist()
+
+    return points
+	

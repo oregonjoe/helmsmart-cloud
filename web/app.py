@@ -15281,22 +15281,14 @@ def freeboard_winddata():
     myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")      
 
     deviceid = getedeviceid(deviceapikey)[0]
+    databaseprefix = getedeviceid(deviceapikey)[1]
     
-    log.info("freeboard deviceid %s", deviceid)
+    log.info("freeboard_winddata deviceid %s dabaseprefix %s", deviceid, databaseprefix)
 
     if deviceid == "":
         callback = request.args.get('callback')
         return '{0}({1})'.format(callback, {'update':'False', 'status':'deviceid error' })
 
-
-    host = 'hilldale-670d9ee3.influxcloud.net' 
-    port = 8086
-    username = 'helmsmart'
-    password = 'Salm0n16'
-    database = 'pushsmart-cloud'
-
-    measurement = "HelmSmart"
-    measurement = 'HS_' + str(deviceid)
 
     
     if  windtype =="apparent":
@@ -15308,97 +15300,21 @@ def freeboard_winddata():
       serieskeys= serieskeys + deviceid + "' AND "
       serieskeys= serieskeys +  " sensor='wind_data' AND instance='0' AND (type='TWIND True North' OR type='Gust' ) "
   
-    #serieskeys= serieskeys +  " sensor='wind_data'  "
-
-
-    #log.info("freeboard Query InfluxDB-Cloud:%s", serieskeys)
-    #log.info("freeboard Create InfluxDB %s", database)
-
-
-    dbc = InfluxDBCloud(host, port, username, password, database,  ssl=True)
-
   
     if serieskeys.find("*") > 0:
         serieskeys = serieskeys.replace("*", ".*")
 
-    if mode == "median":
-      
-      query = ('select  median(wind_direction) AS wind_direction, median(wind_speed) AS  wind_speed , median(wind_gusts) AS  wind_gusts from {} '
-                     'where {} AND time > {}s and time < {}s '
-                     'group by time({}s)  ') \
-                .format( measurement, serieskeys,
-                        startepoch, endepoch,
-                        resolution)
-      
-    elif mode == "max":
-      
-      query = ('select  max(wind_direction) AS wind_direction, max(wind_speed) AS  wind_speed , max(wind_gusts) AS  wind_gusts from {} '
-                     'where {} AND time > {}s and time < {}s '
-                     'group by time({}s)  ') \
-                .format( measurement, serieskeys,
-                        startepoch, endepoch,
-                        resolution)
+    if "IFDBv1_" in databaseprefix:
+       points = helmsmart_influxdb.query_influxdbv1_winddata(databaseprefix, deviceid, mode, serieskeys,  startepoch, endepoch, resolution)
 
-      
-    elif mode == "min":
-      
-      query = ('select  min(wind_direction) AS wind_direction, min(wind_speed) AS  wind_speed, min(wind_gusts) AS  wind_gusts from {} '
-                     'where {} AND time > {}s and time < {}s '
-                     'group by time({}s)  ') \
-                .format( measurement, serieskeys,
-                        startepoch, endepoch,
-                        resolution)      
-      
-    else:       
-      query = ('select  mean(wind_direction) AS wind_direction, mean(wind_speed) AS  wind_speed, mean(wind_gusts) AS  wind_gusts from {} '
-                     'where {} AND time > {}s and time < {}s '
-                     'group by time({}s)  ') \
-                .format( measurement, serieskeys,
-                        startepoch, endepoch,
-                        resolution)
+    elif "IFDBv2_" in databaseprefix:
+       points = helmsmart_influxdb.query_influxdbv2_winddata(databaseprefix, deviceid, mode, Instance,  startepoch, endepoch, resolution)
+
+    elif "IFDBv3_" in databaseprefix:
+       points = helmsmart_influxdb.query_influxdbv3_winddata(databaseprefix, deviceid, mode, serieskeys,  Interval, resolution)
 
 
-    log.info("freeboard data Query %s", query)
-
-    try:
-        response= dbc.query(query)
-        
-    except TypeError as e:
-        log.info('freeboard: Type Error in InfluxDB mydata append %s:  ', response)
-        log.info('freeboard: Type Error in InfluxDB mydata append %s:  ' % str(e))
-            
-    except KeyError as e:
-        log.info('freeboard: Key Error in InfluxDB mydata append %s:  ', response)
-        log.info('freeboard: Key Error in InfluxDB mydata append %s:  ' % str(e))
-
-    except NameError as e:
-        log.info('freeboard: Name Error in InfluxDB mydata append %s:  ', response)
-        log.info('freeboard: Name Error in InfluxDB mydata append %s:  ' % str(e))
-            
-    except IndexError as e:
-        log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
-        log.info('freeboard: Index Error in InfluxDB mydata append %s:  ' % str(e))  
-
-    except ValueError as e:
-      #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
-      log.info('freeboard_createInfluxDB: Value Error in InfluxDB  %s:  ' % str(e))
-
-    except AttributeError as e:
-      #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
-      log.info('freeboard_createInfluxDB: AttributeError in InfluxDB  %s:  ' % str(e))     
-
-    except InfluxDBClientError as e:
-      log.info('freeboard_createInfluxDB: Exception Error in InfluxDB  %s:  ' % str(e))
-
-
-            
-    except:
-        log.info('freeboard: Error in InfluxDB mydata append %s:', response)
-        e = sys.exc_info()[0]
-        log.info("freeboard: Error: %s" % e)
-        pass
-
-    if response is None:
+    if points is None:
         log.info('freeboard: InfluxDB Query has no data ')
         callback = request.args.get('callback')
         #return '{0}({1})'.format(callback, {'update':'False', 'status':'missing' })
@@ -15410,7 +15326,7 @@ def freeboard_winddata():
    
 
 
-    if not response:
+    if not points:
         log.info('freeboard: InfluxDB Query has no data ')
         callback = request.args.get('callback')
         #return '{0}({1})'.format(callback, {'update':'False', 'status':'missing' })
@@ -15446,7 +15362,7 @@ def freeboard_winddata():
 
       ts =startepoch*1000
  
-      points = list(response.get_points())
+      #points = list(response.get_points())
 
       #log.info('freeboard:  InfluxDB-Cloud points%s:', points)
 
@@ -15457,12 +15373,62 @@ def freeboard_winddata():
         value3 = '---'
         value4 = '---'
         
-        if point['time'] is not None:
+        if 'time' in point and point['time'] is not None:
             mydatetimestr = str(point['time'])
             ##log.info('freeboard_environmental:: mydatetimestr %s:  ' % mydatetimestr)
             
             # convert string to datetime opject
             mydatetime = datetime.datetime.strptime(mydatetimestr, '%Y-%m-%dT%H:%M:%S%z')
+            ##log.info('freeboard_environmental:: mydatetime %s:  ' % mydatetime)
+
+            # set timezone of new datetime opbect
+            mydatetimetz = mydatetime.replace(tzinfo=ZoneInfo(mytimezone))
+            ##log.info('freeboard_environmental:: mydatetimetz %s:  ' % mydatetimetz)    
+
+            ## This dosnt work for python 3.11 anymore
+            ## throws an OverFlow error
+            ##dtt = mydatetimetz.timetuple()
+            ##ts = int(mktime(dtt)*1000)
+            ## So we need to convert datetime directly to seconds and add in timezone offesets
+
+            # get seconds offset for selected timezone
+            tzoffset = mydatetimetz.utcoffset().total_seconds()
+            ##log.info('freeboard_environmental:: tzoffset %s:  ' % tzoffset)           
+
+            # adjust GMT time for slected timezone for display purposes
+            ts = int((mydatetime.timestamp() + tzoffset) * 1000 )
+            ##log.info('freeboard_environmental:: ts %s:  ' % ts)
+
+            
+            
+        if '_time' in point and point['_time'] is not None:         
+            # convert string to datetime opject
+            mydatetime =point['_time']
+            ##log.info('freeboard_environmental:: mydatetime %s:  ' % mydatetime)
+
+            # set timezone of new datetime opbect
+            mydatetimetz = mydatetime.replace(tzinfo=ZoneInfo(mytimezone))
+            ##log.info('freeboard_environmental:: mydatetimetz %s:  ' % mydatetimetz)    
+
+            ## This dosnt work for python 3.11 anymore
+            ## throws an OverFlow error
+            ##dtt = mydatetimetz.timetuple()
+            ##ts = int(mktime(dtt)*1000)
+            ## So we need to convert datetime directly to seconds and add in timezone offesets
+
+            # get seconds offset for selected timezone
+            tzoffset = mydatetimetz.utcoffset().total_seconds()
+            ##log.info('freeboard_environmental:: tzoffset %s:  ' % tzoffset)           
+
+            # adjust GMT time for slected timezone for display purposes
+            ts = int((mydatetime.timestamp() + tzoffset) * 1000 )
+            ##log.info('freeboard_environmental:: ts %s:  ' % ts)
+
+            
+            
+        if 'hstime' in point and point['hstime'] is not None:         
+            # convert string to datetime opject
+            mydatetime =point['hstime']
             ##log.info('freeboard_environmental:: mydatetime %s:  ' % mydatetime)
 
             # set timezone of new datetime opbect
