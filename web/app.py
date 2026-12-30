@@ -11071,15 +11071,7 @@ def freeboard_environmental():
         callback = request.args.get('callback')
         return '{0}({1})'.format(callback, {'update':'False', 'status':'deviceid error' })
 
-    #if dabaseprefix == 'IFDBv1_00':
-    host = 'hilldale-670d9ee3.influxcloud.net' 
-    port = 8086
-    username = 'helmsmart'
-    password = 'Salm0n16'
-    database = 'pushsmart-cloud'
 
-    measurement = "HelmSmart"
-    measurement = 'HS_' + str(deviceid)
     
     #serieskeys={'deviceid'=deviceid, 'sensor'='environmental_data', 'instance'='0', 'type'='Outside_Temperature'}
 
@@ -11103,22 +11095,26 @@ def freeboard_environmental():
         serieskeys = serieskeys.replace("*", ".*")
 
 
-
-      
-    #serieskeys= serieskeys +  " sensor='environmental_data'  AND type='Outside_Temperature'"
-    #serieskeys= serieskeys +  " sensor='environmental_data'  "
-    
-    Key2="deviceid:001EC010AD69.sensor:environmental_data.source:0.instance:0.type:Outside_Temperature.parameter:humidity.HelmSmart"
-    Key3="deviceid:001EC010AD69.sensor:environmental_data.source:0.instance:0.type:Outside_Temperature.parameter:atmospheric_pressure.HelmSmart"
-
     if serieskeys.find("*") > 0:
         serieskeys = serieskeys.replace("*", ".*")
 
     log.info("freeboard Query InfluxDB-Cloud:%s", serieskeys)
     log.info("freeboard Create InfluxDB %s", database)
 
-    
-    points = helmsmart_influxdb.query_influxdbv1_environmental(databaseprefex, deviceid, mode, serieskeys,  startepoch, endepoch, resolution)
+
+   
+
+
+  if "IFDBv1_" in databaseprefex:
+     points = helmsmart_influxdb.query_influxdbv1_environmental(databaseprefex, deviceid, mode, serieskeys,  startepoch, endepoch, resolution)
+
+  elif "IFDBv2_" in databaseprefex:
+     points = helmsmart_influxdb.query_influxdbv1_environmental(databaseprefex, deviceid, mode, serieskeys,  startepoch, endepoch, resolution)
+
+  elif "IFDBv3_" in databaseprefex:
+     points = helmsmart_influxdb.query_influxdbv3_environmental(databaseprefex, deviceid, mode, serieskeys,  Interval, resolution)
+
+
 
     if points is None:
         log.info('freeboard: InfluxDB Query has no data ')

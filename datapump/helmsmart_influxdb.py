@@ -1159,3 +1159,106 @@ def query_influxdbv1_environmental(databaseprefex, deviceid, mode,  serieskeys, 
 
     return points
 	
+def query_influxdbv3_environmental(databaseprefex, deviceid, mode,  serieskeys, Interval, resolution):
+
+    log.info('query_influxdbv1_environmental: deviceid %s:  ', deviceid)
+
+    measurement = "HelmSmart"
+    measurement = 'HS_' + str(deviceid)
+    
+
+    IFDBhost = os.environ.get('IFDBv3_00_URL')
+    IFDBCOrg = os.environ.get('IFDBv3_00_Org')
+    IFDBCToken = os.environ.get('IFDBv3_00_Token')
+    IFDBCBucket = os.environ.get('IFDBv3_00_Bucket')
+	
+    #dbc = InfluxDBCloud(host, port, username, password, database,  ssl=True)	
+    #dbc = InfluxDBClient3(host=IFDBCURL, token=IFDBCToken, database=IFDBDatabase, org=IFDBCOrg)
+    dbc = InfluxDBClient3(host=IFDBhost, token=IFDBCToken, database=IFDBCBucket, org=IFDBCOrg)
+
+
+
+    if mode == "median":
+      query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, median(temperature) AS temperature, median(atmospheric_pressure) AS  atmospheric_pressure, median(humidity) AS humidity from "{}" '
+                     'where {} AND time >= now() - INTERVAL {} '
+                     'group by 1, hstime '
+                     'order by 1 DESC ') \
+                .format( resolution, measurement, serieskeys,  Interval)
+
+    elif mode == "max":
+      query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, max(temperature) AS temperature, max(atmospheric_pressure) AS  atmospheric_pressure, max(humidity) AS humidity from "{}" '
+                     'where {} AND time >= now() - INTERVAL {} '
+                     'group by 1, hstime '
+                     'order by 1 DESC ') \
+                .format( resolution, measurement, serieskeys,  Interval)
+
+    elif mode == "min":
+      query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, min(temperature) AS temperature, min(atmospheric_pressure) AS  atmospheric_pressure, min(humidity) AS humidity from "{}" '
+                     'where {} AND time >= now() - INTERVAL {} '
+                     'group by 1, hstime '
+                     'order by 1 DESC ') \
+                .format( resolution, measurement, serieskeys,  Interval)
+
+        
+    else:
+      query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, mean(temperature) AS temperature, mean(atmospheric_pressure) AS  atmospheric_pressure, mean(humidity) AS humidity from "{}" '
+                     'where {} AND time >= now() - INTERVAL {} '
+                     'group by 1, hstime '
+                     'order by 1 DESC ') \
+                .format( resolution, measurement, serieskeys,  Interval)
+ 
+
+    log.info("query_influxdbv1_environmental data Query %s", query)
+
+    try:
+        response= dbc.query(query=query, language="sql")
+        
+    except TypeError as e:
+        log.info('query_influxdbv1_environmental: Type Error in InfluxDB mydata append %s:  ', response)
+        log.info('query_influxdbv1_environmental: Type Error in InfluxDB mydata append %s:  ' % str(e))
+            
+    except KeyError as e:
+        log.info('query_influxdbv1_environmental: Key Error in InfluxDB mydata append %s:  ', response)
+        log.info('query_influxdbv1_environmental: Key Error in InfluxDB mydata append %s:  ' % str(e))
+
+    except NameError as e:
+        log.info('query_influxdbv1_environmental: Name Error in InfluxDB mydata append %s:  ', response)
+        log.info('query_influxdbv1_environmental: Name Error in InfluxDB mydata append %s:  ' % str(e))
+            
+    except IndexError as e:
+        log.info('query_influxdbv1_environmental: Index error in InfluxDB mydata append %s:  ', response)
+        log.info('query_influxdbv1_environmental: Index Error in InfluxDB mydata append %s:  ' % str(e))  
+
+    except ValueError as e:
+      #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
+      log.info('query_influxdbv1_environmental: Value Error in InfluxDB  %s:  ' % str(e))
+
+    except AttributeError as e:
+      #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
+      log.info('query_influxdbv1_environmental: AttributeError in InfluxDB  %s:  ' % str(e))     
+
+    except InfluxDBClientError as e:
+      log.info('query_influxdbv1_environmental: Exception Error in InfluxDB  %s:  ' % str(e))
+            
+    except:
+        log.info('query_influxdbv1_environmental: Error in InfluxDB mydata append %s:', response)
+        e = sys.exc_info()[0]
+        log.info("query_influxdbv1_environmental: Error: %s" % e)
+        pass
+
+    if response is None:
+        log.info('query_influxdbv1_environmental: InfluxDB Query has no data ')
+        return []
+      
+
+    if not response:
+        log.info('query_influxdbv1_environmental: InfluxDB Query has no data ')
+        return []
+
+    #log.info('query_influxdbv1_environmental:  InfluxDB-Cloud response  %s:', response)
+    
+      
+    points = response.to_pylist()
+
+    return points
+	
