@@ -15247,6 +15247,7 @@ def freeboard_winddata():
     deviceapikey = request.args.get('apikey','')
     serieskey = request.args.get('datakey','')
     Interval = request.args.get('interval',"5min")
+    Instance = request.args.get('instance','0')
     resolution = request.args.get('resolution',"")
     windtype = request.args.get('type',"true")
     mytimezone = request.args.get('timezone',"UTC")
