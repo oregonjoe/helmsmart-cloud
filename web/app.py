@@ -158,6 +158,7 @@ import datapump.nmearemote_functions as nmearemote_functions
 import datapump.nmea as nmea
 import datapump.signalk as signalk
 import datapump.seagaugeg4 as seagaugeg4
+import datapump.helmsmart_influxdb as helmsmart_influxdb
 #from signalk import createSIGKpath, parseSIGK
 
  
