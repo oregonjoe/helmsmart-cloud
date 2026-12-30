@@ -11098,8 +11098,8 @@ def freeboard_environmental():
     if serieskeys.find("*") > 0:
         serieskeys = serieskeys.replace("*", ".*")
 
-    log.info("freeboard Query InfluxDB-Cloud:%s", serieskeys)
-    log.info("freeboard Create InfluxDB %s", databaseprefix)
+    log.info("freeboard_environmental serieskeys: %s", serieskeys)
+    log.info("freeboard_environmental databaseprefix %s", databaseprefix)
 
 
    
