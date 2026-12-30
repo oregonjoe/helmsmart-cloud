@@ -1052,7 +1052,7 @@ def insert_influxdbv1v2(deviceid, mydataIDBC):
     
   if debug_all: log.info("inserted into influxDBv2! %s", deviceid)   
     
-def query_influxdbv1_environmental(dabaseprefix, deviceid, serieskeys,  startepoch, endepoch, resolution):
+def query_influxdbv1_environmental(databaseprefex, deviceid, serieskeys,  startepoch, endepoch, resolution):
 
     log.info('query_influxdbv1_environmental: deviceid %s:  ', deviceid)
 
