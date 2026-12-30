@@ -11099,7 +11099,8 @@ def freeboard_environmental():
     else:
       serieskeys= serieskeys +  " sensor='environmental_data' AND instance='0' AND (type='Outside Temperature' OR type='Outside Humidity')"
 
-
+    if serieskeys.find("*") > 0:
+        serieskeys = serieskeys.replace("*", ".*")
 
 
 
@@ -11117,7 +11118,7 @@ def freeboard_environmental():
     log.info("freeboard Create InfluxDB %s", database)
 
     
-    points = helmsmart_influxdb.query_influxdbv1_environmental(databaseprefex, deviceid, mode,  startepoch, endepoch, resolution)
+    points = helmsmart_influxdb.query_influxdbv1_environmental(databaseprefex, deviceid, mode, serieskeys,  startepoch, endepoch, resolution)
 
     if points is None:
         log.info('freeboard: InfluxDB Query has no data ')
