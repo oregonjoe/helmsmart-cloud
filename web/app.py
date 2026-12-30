@@ -11105,14 +11105,14 @@ def freeboard_environmental():
    
 
 
-  if "IFDBv1_" in databaseprefex:
-     points = helmsmart_influxdb.query_influxdbv1_environmental(databaseprefex, deviceid, mode, serieskeys,  startepoch, endepoch, resolution)
+    if "IFDBv1_" in databaseprefex:
+       points = helmsmart_influxdb.query_influxdbv1_environmental(databaseprefex, deviceid, mode, serieskeys,  startepoch, endepoch, resolution)
 
-  elif "IFDBv2_" in databaseprefex:
-     points = helmsmart_influxdb.query_influxdbv1_environmental(databaseprefex, deviceid, mode, serieskeys,  startepoch, endepoch, resolution)
+    elif "IFDBv2_" in databaseprefex:
+       points = helmsmart_influxdb.query_influxdbv1_environmental(databaseprefex, deviceid, mode, serieskeys,  startepoch, endepoch, resolution)
 
-  elif "IFDBv3_" in databaseprefex:
-     points = helmsmart_influxdb.query_influxdbv3_environmental(databaseprefex, deviceid, mode, serieskeys,  Interval, resolution)
+    elif "IFDBv3_" in databaseprefex:
+       points = helmsmart_influxdb.query_influxdbv3_environmental(databaseprefex, deviceid, mode, serieskeys,  Interval, resolution)
 
 
 
