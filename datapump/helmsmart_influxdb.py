@@ -1052,7 +1052,7 @@ def insert_influxdbv1v2(deviceid, mydataIDBC):
     
   if debug_all: log.info("inserted into influxDBv2! %s", deviceid)   
     
-def query_influxdbv1_environmental(databaseprefex, deviceid, serieskeys,  startepoch, endepoch, resolution):
+def query_influxdbv1_environmental(databaseprefex, deviceid, mode,  startepoch, endepoch, resolution):
 
     log.info('query_influxdbv1_environmental: deviceid %s:  ', deviceid)
 
@@ -1067,6 +1067,22 @@ def query_influxdbv1_environmental(databaseprefex, deviceid, serieskeys,  starte
     IFDBdatabase = os.environ.get(databaseprefex + '_Bucket')
     
     dbc = InfluxDBCloud(IFDBhost, IFDBport, IFDBusername, IFDBpassword, IFDBdatabase,  ssl=True)
+
+    serieskeys=" deviceid='"
+    serieskeys= serieskeys + deviceid + "' AND "
+    if env_type == "inside":
+      serieskeys= serieskeys +  " sensor='environmental_data' AND instance='0' AND (type='Inside Temperature' OR type='Inside Humidity')"
+
+    elif env_type == "inside mesh":
+      serieskeys= serieskeys +  " sensor='environmental_data' AND instance='" + Instance + "' "
+
+      
+    elif env_type == "sea":
+      serieskeys= serieskeys +  " sensor='environmental_data' AND instance='0' AND (type='Sea Temperature' OR type='Inside Humidity')"
+
+      
+    else:
+      serieskeys= serieskeys +  " sensor='environmental_data' AND instance='0' AND (type='Outside Temperature' OR type='Outside Humidity')"
 
     if serieskeys.find("*") > 0:
         serieskeys = serieskeys.replace("*", ".*")

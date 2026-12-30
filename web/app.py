@@ -11117,7 +11117,7 @@ def freeboard_environmental():
     log.info("freeboard Create InfluxDB %s", database)
 
     
-    points = helmsmart_influxdb.query_influxdbv1_environmental(databaseprefex, deviceid, serieskeys,  startepoch, endepoch, resolution)
+    points = helmsmart_influxdb.query_influxdbv1_environmental(databaseprefex, deviceid, mode,  startepoch, endepoch, resolution)
 
     if points is None:
         log.info('freeboard: InfluxDB Query has no data ')
