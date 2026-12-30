@@ -1156,7 +1156,7 @@ def query_influxdbv1_environmental(dabaseprefix, deviceid, serieskeys,  startepo
     #log.info('query_influxdbv1_environmental:  InfluxDB-Cloud response  %s:', response)
     
       
-      points = list(response.get_points())
+    points = list(response.get_points())
 
-      return points
+    return points
 	
