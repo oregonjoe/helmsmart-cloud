@@ -11063,9 +11063,9 @@ def freeboard_environmental():
     myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")        
 
     deviceid = getedeviceid(deviceapikey)[0]
-    dabaseprefix = getedeviceid(deviceapikey)[1]
+    databaseprefex = getedeviceid(deviceapikey)[1]
     
-    log.info("freeboard freeboard_environmental deviceid %s dabaseprefix %s", deviceid, dabaseprefix)
+    log.info("freeboard freeboard_environmental deviceid %s dabaseprefix %s", deviceid, databaseprefex)
 
     if deviceid == "":
         callback = request.args.get('callback')
@@ -11117,7 +11117,7 @@ def freeboard_environmental():
     log.info("freeboard Create InfluxDB %s", database)
 
     
-    points = helmsmart_influxdb.query_influxdbv1_environmental(dabaseprefix, deviceid, serieskeys,  startepoch, endepoch, resolution)
+    points = helmsmart_influxdb.query_influxdbv1_environmental(databaseprefex, deviceid, serieskeys,  startepoch, endepoch, resolution)
 
     if points is None:
         log.info('freeboard: InfluxDB Query has no data ')
