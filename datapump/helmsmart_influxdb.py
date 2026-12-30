@@ -786,13 +786,13 @@ def insert_influxdb3_cloud(deviceid, databaseprefix, mydataIDBC):
 #AWS influxdb2 long term insert
 def insert_aws_influxdb2(deviceid, databaseprefix, mydataIDBC):
 
-  """
+  
   aws_client = boto3.client("timestream-influxdb", region_name="us-west-2")
   
   response = aws_client.list_db_instances()
   for db in response.get("items", []):
       print(f"Name: {db['name']} | Status: {db['status']} | Endpoint: {db.get('endpoint')}")
-  """
+  
 
 
   try:
