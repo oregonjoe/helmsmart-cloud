@@ -1161,7 +1161,7 @@ def query_influxdbv1_environmental(databaseprefix, deviceid, mode,  serieskeys, 
 	
 def query_influxdbv3_environmental(databaseprefix, deviceid, mode,  serieskeys, Interval, resolution):
 
-    log.info('query_influxdbv3_environmental: deviceid %s:  ', deviceid)
+    log.info('query_influxdbv3_environmental: deviceid %s:  databaseprefix %s ', deviceid, databaseprefix)
 
     measurement = "HelmSmart"
     measurement = 'HS_' + str(deviceid)
