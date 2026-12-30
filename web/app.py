@@ -11160,7 +11160,7 @@ def freeboard_environmental():
         value4 = '---'
         value5 = '---'
       
-        if point['time'] is not None:
+        if 'time' in point and point['time'] is not None:
             mydatetimestr = str(point['time'])
             ##log.info('freeboard_environmental:: mydatetimestr %s:  ' % mydatetimestr)
             
@@ -11186,7 +11186,7 @@ def freeboard_environmental():
             ts = int((mydatetime.timestamp() + tzoffset) * 1000 )
             ##log.info('freeboard_environmental:: ts %s:  ' % ts)
             
-        if point['hstime'] is not None:         
+        if 'hstime' in point and point['hstime'] is not None:         
             # convert string to datetime opject
             mydatetime =point['hstime']
             ##log.info('freeboard_environmental:: mydatetime %s:  ' % mydatetime)
@@ -11210,20 +11210,20 @@ def freeboard_environmental():
             ##log.info('freeboard_environmental:: ts %s:  ' % ts)
 
           
-        if point['temperature'] is not None: 
+        if 'temperature' in point and point['temperature'] is not None: 
           value1 = convertfbunits(point['temperature'],  convertunittype('temperature', units))
         temperature.append({'epoch':ts, 'value':value1})
           
-        if point['atmospheric_pressure'] is not None:         
+        if 'atmospheric_pressure' in point and point['atmospheric_pressure'] is not None:         
           value2 = convertfbunits(point['atmospheric_pressure'], convertunittype('baro_pressure', units))
         atmospheric_pressure.append({'epoch':ts, 'value':value2})
                     
-        if point['humidity'] is not None:         
+        if 'humidity' in point and point['humidity'] is not None:         
           value3 = convertfbunits(point['humidity'], 26)
         humidity.append({'epoch':ts, 'value':value3})
 
                     
-        if point['altitude'] is not None:         
+        if 'altitude' in point and point['altitude'] is not None:         
           value4 = convertfbunits(point['altitude'], 32)
         altitude.append({'epoch':ts, 'value':value4})
 
@@ -11286,6 +11286,12 @@ def freeboard_environmental():
       #e = sys.exc_info()[0]
 
       log.info('freeboard_environmental: ValueError in freeboard_environmental point%s:  ' % str(e))            
+
+    except KeyError as e:
+      log.info('freeboard_environmental: KeyError in freeboard_environmental point %s:  ', point)
+      #e = sys.exc_info()[0]
+
+      log.info('freeboard_environmental: KeyError in freeboard_environmental point%s:  ' % str(e))   
       
     except NameError as e:
       #log.info('inFluxDB_GPS: NameError in convert_influxdb_gpsjson %s:  ', SERIES_KEY1)
