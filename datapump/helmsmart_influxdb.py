@@ -1161,7 +1161,7 @@ def query_influxdbv1_environmental(databaseprefix, deviceid, mode,  serieskeys, 
 	
 def query_influxdbv3_environmental(databaseprefix, deviceid, mode,  serieskeys, Interval, resolution):
 
-    log.info('query_influxdbv1_environmental: deviceid %s:  ', deviceid)
+    log.info('query_influxdbv3_environmental: deviceid %s:  ', deviceid)
 
     measurement = "HelmSmart"
     measurement = 'HS_' + str(deviceid)
@@ -1171,7 +1171,7 @@ def query_influxdbv3_environmental(databaseprefix, deviceid, mode,  serieskeys, 
     IFDBCOrg = os.environ.get(databaseprefix + '_Org')
     IFDBCToken = os.environ.get(databaseprefix +' _Token')
     IFDBCBucket = os.environ.get(databaseprefix + '_Bucket')
-	
+    log.info('query_influxdbv3_environmental: IFDBCToken %s:  ', IFDBCToken)	
     #dbc = InfluxDBCloud(host, port, username, password, database,  ssl=True)	
     #dbc = InfluxDBClient3(host=IFDBCURL, token=IFDBCToken, database=IFDBDatabase, org=IFDBCOrg)
     dbc = InfluxDBClient3(host=IFDBhost, token=IFDBCToken, database=IFDBCBucket, org=IFDBCOrg)
