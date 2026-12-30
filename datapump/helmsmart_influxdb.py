@@ -1169,7 +1169,7 @@ def query_influxdbv3_environmental(databaseprefix, deviceid, mode,  serieskeys, 
 
     IFDBhost = os.environ.get(databaseprefix +  '_URL')
     IFDBCOrg = os.environ.get(databaseprefix + '_Org')
-    IFDBCToken = os.environ.get(databaseprefix +' _Token')
+    IFDBCToken = os.environ.get(databaseprefix +'_Token')
     IFDBCBucket = os.environ.get(databaseprefix + '_Bucket')
     log.info('query_influxdbv3_environmental: IFDBCOrg %s:  ', IFDBCOrg)
     log.info('query_influxdbv3_environmental: IFDBCBucket %s:  ', IFDBCBucket)
