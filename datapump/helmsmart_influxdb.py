@@ -1174,7 +1174,7 @@ def query_influxdbv2_environmental(databaseprefix, deviceid, mode,  Instance, st
    
 
 
-    query = ('from(bucket: {}") '
+    query = ('from(bucket: "{}") '
       '|> range(start: {}, stop: {}) '
       '|> filter(fn: (r) => r._measurement == "{}") '
       '|> filter(fn: (r) => r.deviceid == "{}") '
@@ -1194,21 +1194,21 @@ def query_influxdbv2_environmental(databaseprefix, deviceid, mode,  Instance, st
         .format( IFDBCBucket, startepoch, endepoch, measurement, deviceid, Instance, resolution, mode , mode)
 
   
-    log.info("inFluxDB3_environmental data V2 Query %s", query)
+    log.info("inFluxDB2_environmental data V2 Query %s", query)
  
 
-    log.info("query_influxdbv1_environmental data Query %s", query)
+    log.info("query_influxdbv2_environmental data Query %s", query)
 
     with  influxdb_client.InfluxDBClient(url=IFDBhost, token=IFDBCToken, org=IFDBCOrg, debug=True) as client:
 
       query_api = client.query_api()
       #query = f'from(bucket: "pushsmart") |> range(start: -1h)  |> filter(fn: (r) => r["_measurement"] == "HS_001EC010AD69") |> filter(fn: (r) => r["sensor"] == "temperature_data") |> filter(fn: (r) => r["_field"] == "air_temperature") |> aggregateWindow(every: 5m, fn: mean, createEmpty: false) |> yield(name: "mean_temp")'
 
-      log.info("inFluxDB3_environmental query_api Query %s", query)
+      log.info("inFluxDB2_environmental query_api Query %s", query)
 
 
       try:
-        response = query_api.query(query, org=org)
+        response = query_api.query(query, org=IFDBCOrg)
         
       except TypeError as e:
           log.info('query_influxdbv2_environmental: Type Error in InfluxDB mydata append %s:  ', response)
