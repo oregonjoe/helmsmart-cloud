@@ -130,7 +130,7 @@ env = xlocal()
 def getedeviceid(deviceid):
 
     #deviceid = ""
-    databaseprefex = ""
+    databaseprefix = ""
     apiratemax = ""
 
     conn = db_pool.getconn()
@@ -152,7 +152,7 @@ def getedeviceid(deviceid):
         #cursor.execute(query, (deviceapikey,))
         #cursor.execute("select deviceid from user_devices where deviceapikey = '%s'" % deviceapikey)
         #key=('bfeba0c3c5244269b4c8d276872519a6',)
-        cursor.execute("select  databaseprefex, apiratemax from user_devices where deviceid = %s" , (deviceid,))
+        cursor.execute("select  databaseprefix, apiratemax from user_devices where deviceid = %s" , (deviceid,))
         #response= cursor.query(query)
         i = cursor.fetchone()
         log.info("sqs_post_poller getedeviceid response %s", i)            
@@ -161,20 +161,20 @@ def getedeviceid(deviceid):
         #if not response:
             # cursor.close
             db_pool.putconn(conn) 
-            return databaseprefex, apiratemax
+            return databaseprefix, apiratemax
         
         else:
  
-            databaseprefex = str(i[0])
+            databaseprefix = str(i[0])
             apiratemax = str(i[1])
             
             #cursor.execute("update user_devices set api_queries = api_queries + 1 where deviceapikey = %s" , (deviceapikey,))
             #conn.commit()
-            #log.info("sqs_post_poller getedeviceid  response deviceid %s databaseprefex %s", deviceid, databaseprefex) 
+            #log.info("sqs_post_poller getedeviceid  response deviceid %s databaseprefix %s", deviceid, databaseprefix) 
 
             db_pool.putconn(conn)
             
-            return databaseprefex, apiratemax
+            return databaseprefix, apiratemax
 
 
     except TypeError as e:
@@ -202,7 +202,7 @@ def getedeviceid(deviceid):
     # cursor.close
     db_pool.putconn(conn)                       
 
-    return databaseprefex, apiratemax
+    return databaseprefix, apiratemax
 
 
 
@@ -219,8 +219,8 @@ def dump_TCPserver(message):
 def dump_influxdb_cloud(device, partition, records):
 
 
-  databaseprefex = getedeviceid(device)[0]
-  if debug_all: log.info('sqs_post_poller: dump_influxdb_cloud  databaseprefex  %s:  ', databaseprefex)
+  databaseprefix = getedeviceid(device)[0]
+  if debug_all: log.info('sqs_post_poller: dump_influxdb_cloud  databaseprefix  %s:  ', databaseprefix)
 
   
   try:
@@ -231,7 +231,7 @@ def dump_influxdb_cloud(device, partition, records):
           #env.fact_info,
           fact_info,
           device,
-          databaseprefex,          
+          databaseprefix,          
           [
             [device, partition, "url"] + record
             for record in records

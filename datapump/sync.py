@@ -684,7 +684,7 @@ def convert_influxdbcloud_gpsjson(mytime, valuelat, valuelng, key):
 
  
 #081316 JLB added influxdb_cloud insert 
-def insert_influxdb_cloud(fact_info, device, databaseprefex, records):
+def insert_influxdb_cloud(fact_info, device, databaseprefix, records):
   if debug_all: log.info("start of influxdb_cloud insert %s...%s records", device, len(records))
   #if debug_all: log.info("start of influxdb_cloud insert %s...%s records", device, len(records))
   #if debug_all: log.info("start of influxdb_cloud insert %s...%s records", partition, records)
@@ -2724,11 +2724,11 @@ def insert_influxdb_cloud(fact_info, device, databaseprefex, records):
     #Add count of number of records written to local status
     mydataIDBC.append(convert_influxdbcloud_json(record[TIMESTAMP], int(len(mydataIDBC)),   'deviceid:' + record[DEVICE] + '.sensor:helmsmartstat.source:FF.instance:0.type:NULL.parameter:write_records.HelmSmart'   ) )         
 
-    if debug_all: log.info('Sync:  insert_influxdb write device=%s  databaseprefex=%s points = %s', device, databaseprefex, len(mydataIDBC))
+    if debug_all: log.info('Sync:  insert_influxdb write device=%s  databaseprefix=%s points = %s', device, databaseprefix, len(mydataIDBC))
 
 
     #insert into legacy influxdb - long term storage
-    insert_influxdb(device, databaseprefex, mydataIDBC)
+    insert_influxdb(device, databaseprefix, mydataIDBC)
     
     if debug_all: log.info('Sync:  inserted to InfluxDB device=%s  points = %s', record[DEVICE], len(mydataIDBC))
 

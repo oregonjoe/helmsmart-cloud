@@ -6221,7 +6221,7 @@ def help():
 def getedeviceid(deviceapikey):
 
     deviceid = ""
-    databaseprefex = ""
+    databaseprefix = ""
     apiratemax = ""
 
 
@@ -6244,7 +6244,7 @@ def getedeviceid(deviceapikey):
         #cursor.execute(query, (deviceapikey,))
         #cursor.execute("select deviceid from user_devices where deviceapikey = '%s'" % deviceapikey)
         #key=('bfeba0c3c5244269b4c8d276872519a6',)
-        cursor.execute("select deviceid, databaseprefex, apiratemax from user_devices where deviceapikey = %s" , (deviceapikey,))
+        cursor.execute("select deviceid, databaseprefix, apiratemax from user_devices where deviceapikey = %s" , (deviceapikey,))
         #response= cursor.query(query)
         i = cursor.fetchone()
         log.info("freeboard getedeviceid response %s", i)            
@@ -6257,16 +6257,16 @@ def getedeviceid(deviceapikey):
         
         else:
             deviceid = str(i[0])
-            databaseprefex = str(i[1])
+            databaseprefix = str(i[1])
             apiratemax = str(i[2])
             
             cursor.execute("update user_devices set api_queries = api_queries + 1 where deviceapikey = %s" , (deviceapikey,))
             conn.commit()
-            log.info("freeboard getedeviceid  response deviceid %s databaseprefex %s apiratemax, %s", deviceid, databaseprefex, apiratemax) 
+            log.info("freeboard getedeviceid  response deviceid %s databaseprefix %s apiratemax, %s", deviceid, databaseprefix, apiratemax) 
 
             db_pool.putconn(conn)
             
-            return deviceid, databaseprefex, apiratemax
+            return deviceid, databaseprefix, apiratemax
 
 
     except TypeError as e:
@@ -6294,7 +6294,7 @@ def getedeviceid(deviceapikey):
     # cursor.close
     db_pool.putconn(conn)                       
 
-    return deviceid, databaseprefex, apiratemax
+    return deviceid, databaseprefix, apiratemax
 
 
 
@@ -11227,7 +11227,7 @@ def freeboard_environmental():
           value4 = convertfbunits(point['altitude'], 32)
         altitude.append({'epoch':ts, 'value':value4})
 
-        if point['atmospheric_pressure'] is not None and point['altitude'] is not None:
+        if 'atmospheric_pressure' in point and point['atmospheric_pressure'] is not None and  'altitude' in point  and point['altitude'] is not None:
           #get pressure in KPa
           value2 = convertfbunits(point['atmospheric_pressure'], 9)
           #get altitde in feet

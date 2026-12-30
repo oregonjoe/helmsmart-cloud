@@ -513,34 +513,34 @@ def insert_influxdb_TCPseries(deviceid, message):
 
 
 
-def insert_influxdb(deviceid, databaseprefex, mydataIDBC):
+def insert_influxdb(deviceid, databaseprefix, mydataIDBC):
 
 
-  if debug_all: log.info('helmsmart_influxdb:  insert_influxdb device=%s databaseprefex %s points = %s', deviceid, databaseprefex, len(mydataIDBC))
+  if debug_all: log.info('helmsmart_influxdb:  insert_influxdb device=%s databaseprefix %s points = %s', deviceid, databaseprefix, len(mydataIDBC))
 
 
-  if "IFDBv1_" in databaseprefex:
-    insert_influxdbv1(deviceid, databaseprefex, mydataIDBC)
+  if "IFDBv1_" in databaseprefix:
+    insert_influxdbv1(deviceid, databaseprefix, mydataIDBC)
 
-  elif "IFDBv2_" in databaseprefex:
-     insert_aws_influxdb2(deviceid, databaseprefex, mydataIDBC)
+  elif "IFDBv2_" in databaseprefix:
+     insert_aws_influxdb2(deviceid, databaseprefix, mydataIDBC)
 
-  elif "IFDBv3_" in databaseprefex:
-     insert_influxdb3_cloud(deviceid, databaseprefex, mydataIDBC)       
+  elif "IFDBv3_" in databaseprefix:
+     insert_influxdb3_cloud(deviceid, databaseprefix, mydataIDBC)       
 
 #legacy influxdb long term insert
-def insert_influxdbv1(deviceid, databaseprefex, mydataIDBC):
+def insert_influxdbv1(deviceid, databaseprefix, mydataIDBC):
 
 
-  if debug_all: log.info('helmsmart_influxdb:  insert_influxdb device=%s databaseprefex %s points = %s', deviceid, databaseprefex, len(mydataIDBC))
+  if debug_all: log.info('helmsmart_influxdb:  insert_influxdb device=%s databaseprefix %s points = %s', deviceid, databaseprefix, len(mydataIDBC))
 
   try:
 
-    IFDBhost = os.environ.get(databaseprefex + '_URL')
-    IFDBport = os.environ.get(databaseprefex + '_Port')
-    IFDBusername = os.environ.get(databaseprefex + '_Org')
-    IFDBpassword = os.environ.get(databaseprefex + '_Token')
-    IFDBdatabase = os.environ.get(databaseprefex + '_Bucket')
+    IFDBhost = os.environ.get(databaseprefix + '_URL')
+    IFDBport = os.environ.get(databaseprefix + '_Port')
+    IFDBusername = os.environ.get(databaseprefix + '_Org')
+    IFDBpassword = os.environ.get(databaseprefix + '_Token')
+    IFDBdatabase = os.environ.get(databaseprefix + '_Bucket')
     
 
     dbc = InfluxDBCloud(IFDBhost, IFDBport, IFDBusername, IFDBpassword, IFDBdatabase,  ssl=True)
@@ -622,7 +622,7 @@ def insert_influxdbv1(deviceid, databaseprefex, mydataIDBC):
 
 
 # short term influxdb insert 
-def insert_influxdb3_cloud(deviceid, databaseprefex, mydataIDBC):
+def insert_influxdb3_cloud(deviceid, databaseprefix, mydataIDBC):
   
   if debug_all: log.info("start of insert_influxdb3_cloud insert %s records", len(mydataIDBC))
 
@@ -652,10 +652,10 @@ def insert_influxdb3_cloud(deviceid, databaseprefex, mydataIDBC):
 
     """
     
-    IFDBCURL = os.environ.get(databaseprefex + '_URL')
-    IFDBCOrg = os.environ.get(databaseprefex + '_Org')
-    IFDBCToken = os.environ.get(databaseprefex + '_Token')
-    IFDBCBucket = os.environ.get(databaseprefex + '_Bucket')
+    IFDBCURL = os.environ.get(databaseprefix + '_URL')
+    IFDBCOrg = os.environ.get(databaseprefix + '_Org')
+    IFDBCToken = os.environ.get(databaseprefix + '_Token')
+    IFDBCBucket = os.environ.get(databaseprefix + '_Bucket')
 	
     #dbc = InfluxDBCloud(host, port, username, password, database,  ssl=True)	
     #dbc = InfluxDBClient3(host=IFDBCURL, token=IFDBCToken, database=IFDBDatabase, org=IFDBCOrg)
@@ -784,7 +784,7 @@ def insert_influxdb3_cloud(deviceid, databaseprefex, mydataIDBC):
 
 
 #AWS influxdb2 long term insert
-def insert_aws_influxdb2(deviceid, databaseprefex, mydataIDBC):
+def insert_aws_influxdb2(deviceid, databaseprefix, mydataIDBC):
 
   """
   aws_client = boto3.client("timestream-influxdb", region_name="us-west-2")
@@ -827,14 +827,14 @@ def insert_aws_influxdb2(deviceid, databaseprefex, mydataIDBC):
     DBC.append(ifluxjson)
     """
     points=[]
-    bucket=os.environ.get(databaseprefex + '_Bucket')
+    bucket=os.environ.get(databaseprefix + '_Bucket')
     #bucket="pushsmart2"
 
 
-    IFDBCURL = os.environ.get(databaseprefex + '_URL')
-    IFDBCOrg = os.environ.get(databaseprefex + '_Org')
-    IFDBCToken = os.environ.get(databaseprefex + '_Token')
-    IFDBCBucket = os.environ.get(databaseprefex + '_Bucket')
+    IFDBCURL = os.environ.get(databaseprefix + '_URL')
+    IFDBCOrg = os.environ.get(databaseprefix + '_Org')
+    IFDBCToken = os.environ.get(databaseprefix + '_Token')
+    IFDBCBucket = os.environ.get(databaseprefix + '_Bucket')
 	
     with  influxdb_client.InfluxDBClient(url=IFDBCURL, token=IFDBCToken, org=IFDBCOrg, debug=False) as client:
     
