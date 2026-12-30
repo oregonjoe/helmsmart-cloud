@@ -1052,7 +1052,7 @@ def insert_influxdbv1v2(deviceid, mydataIDBC):
     
   if debug_all: log.info("inserted into influxDBv2! %s", deviceid)   
     
-def query_influxdbv1_environmental(databaseprefex, deviceid, mode,  serieskeys, startepoch, endepoch, resolution):
+def query_influxdbv1_environmental(databaseprefix, deviceid, mode,  serieskeys, startepoch, endepoch, resolution):
 
     log.info('query_influxdbv1_environmental: deviceid %s:  ', deviceid)
 
@@ -1060,11 +1060,11 @@ def query_influxdbv1_environmental(databaseprefex, deviceid, mode,  serieskeys, 
     measurement = 'HS_' + str(deviceid)
     
 
-    IFDBhost = os.environ.get(databaseprefex + '_URL')
-    IFDBport = os.environ.get(databaseprefex + '_Port')
-    IFDBusername = os.environ.get(databaseprefex + '_Org')
-    IFDBpassword = os.environ.get(databaseprefex + '_Token')
-    IFDBdatabase = os.environ.get(databaseprefex + '_Bucket')
+    IFDBhost = os.environ.get(databaseprefix + '_URL')
+    IFDBport = os.environ.get(databaseprefix + '_Port')
+    IFDBusername = os.environ.get(databaseprefix + '_Org')
+    IFDBpassword = os.environ.get(databaseprefix + '_Token')
+    IFDBdatabase = os.environ.get(databaseprefix + '_Bucket')
     
     dbc = InfluxDBCloud(IFDBhost, IFDBport, IFDBusername, IFDBpassword, IFDBdatabase,  ssl=True)
 
@@ -1159,7 +1159,7 @@ def query_influxdbv1_environmental(databaseprefex, deviceid, mode,  serieskeys, 
 
     return points
 	
-def query_influxdbv3_environmental(databaseprefex, deviceid, mode,  serieskeys, Interval, resolution):
+def query_influxdbv3_environmental(databaseprefix, deviceid, mode,  serieskeys, Interval, resolution):
 
     log.info('query_influxdbv1_environmental: deviceid %s:  ', deviceid)
 
@@ -1167,10 +1167,10 @@ def query_influxdbv3_environmental(databaseprefex, deviceid, mode,  serieskeys, 
     measurement = 'HS_' + str(deviceid)
     
 
-    IFDBhost = os.environ.get('IFDBv3_00_URL')
-    IFDBCOrg = os.environ.get('IFDBv3_00_Org')
-    IFDBCToken = os.environ.get('IFDBv3_00_Token')
-    IFDBCBucket = os.environ.get('IFDBv3_00_Bucket')
+    IFDBhost = os.environ.get(databaseprefix +  '_URL')
+    IFDBCOrg = os.environ.get(databaseprefix + '_Org')
+    IFDBCToken = os.environ.get(databaseprefix +' _Token')
+    IFDBCBucket = os.environ.get(databaseprefix + '_Bucket')
 	
     #dbc = InfluxDBCloud(host, port, username, password, database,  ssl=True)	
     #dbc = InfluxDBClient3(host=IFDBCURL, token=IFDBCToken, database=IFDBDatabase, org=IFDBCOrg)
