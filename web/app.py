@@ -15450,17 +15450,17 @@ def freeboard_winddata():
             ts = int((mydatetime.timestamp() + tzoffset) * 1000 )
             ##log.info('freeboard_environmental:: ts %s:  ' % ts)
 
-        if point['wind_speed'] is not None:       
+        if 'wind_speed' in point and point['wind_speed'] is not None:       
           value1 = convertfbunits(point['wind_speed'],  convertunittype('speed', units))
           windspeedavg.append(value1)
         wind_speed.append({'epoch':ts, 'value':value1})
           
-        if point['wind_direction'] is not None:       
+        if 'wind_direction' in point and point['wind_direction'] is not None:       
           value2 = convertfbunits(point['wind_direction'], 16)
           winddiravg.append(value2)
         wind_direction.append({'epoch':ts, 'value':value2})
 
-        if point['wind_gusts'] is not None:       
+        if 'wind_gusts' in point and point['wind_gusts'] is not None:       
           value3 = convertfbunits(point['wind_gusts'],  convertunittype('speed', units))
         wind_gusts.append({'epoch':ts, 'value':value3})
        
@@ -15571,7 +15571,10 @@ def freeboard_winddata():
     except TypeError as e:
         #log.info('freeboard: Type Error in InfluxDB mydata append %s:  ', response)
         log.info('freeboard: Type Error in InfluxDB mydata append %s:  ' % str(e))
-     
+        
+    except KeyError as e:
+        #log.info('freeboard: Type Error in InfluxDB mydata append %s:  ', response)
+        log.info('freeboard: KeyError in InfluxDB mydata append %s:  ' % str(e))     
     
     except:
         log.info('freeboard: Error in geting freeboard response %s:  ', strvalue)
