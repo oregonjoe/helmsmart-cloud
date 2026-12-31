@@ -16317,7 +16317,7 @@ def freeboard_location():
     serieskeys= serieskeys +  "  AND type='" + postype + "' "
  
 
-    log.info("freeboard Query InfluxDB-Cloud:%s", serieskeys)
+    log.info("freeboard_location Query InfluxDB-Cloud:%s", serieskeys)
     #log.info("freeboard Create InfluxDB %s", database)
 
 
@@ -16337,7 +16337,7 @@ def freeboard_location():
 
 
     if points is None:
-        log.info('freeboard: InfluxDB Query has no data ')
+        log.info('freeboard_location: InfluxDB Query has no data ')
         callback = request.args.get('callback')
         #return '{0}({1})'.format(callback, {'update':'False', 'status':'missing' })
         return '{0}({1})'.format(callback, {'date_time':myjsondate, 'update':'False', 'status':'missing', 'lat':list(reversed(lat)), 'lng':list(reversed(lng)), 'position':list(reversed(position)), 'siv':list(reversed(siv))})     
@@ -16345,7 +16345,7 @@ def freeboard_location():
 
 
     if not points:
-        log.info('freeboard: InfluxDB Query has no data ')
+        log.info('freeboard_location: InfluxDB Query has no data ')
         callback = request.args.get('callback')
         #return '{0}({1})'.format(callback, {'update':'False', 'status':'missing' })
         return '{0}({1})'.format(callback, {'date_time':myjsondate, 'update':'False', 'status':'missing', 'lat':list(reversed(lat)), 'lng':list(reversed(lng)), 'position':list(reversed(position)), 'siv':list(reversed(siv))})     
@@ -16369,7 +16369,7 @@ def freeboard_location():
  
       #points = list(response.get_points())
 
-      #log.info('freeboard:  InfluxDB-Cloud points%s:', points)
+      log.info('freeboard_location:  InfluxDB-Cloud points%s:', points)
 
       for point in points:
        # log.info('freeboard:  InfluxDB-Cloud point%s:', point)
@@ -16421,9 +16421,9 @@ def freeboard_location():
      
     
     except:
-        log.info('freeboard: Error in geting freeboard response %s:  ', strvalue)
+        log.info('freeboard_location: Error in geting freeboard response %s:  ', strvalue)
         e = sys.exc_info()[0]
-        log.info('freeboard: Error in geting freeboard ststs %s:  ' % e)
+        log.info('freeboard_location: Error in geting freeboard ststs %s:  ' % e)
         #return jsonify(update=False, status='missing' )
         callback = request.args.get('callback')
         return '{0}({1})'.format(callback, {'update':'False', 'status':'error' })
