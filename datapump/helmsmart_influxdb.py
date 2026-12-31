@@ -53,7 +53,7 @@ from influxdb_client_3.exceptions import InfluxDBWriteException, InfluxDBPartial
 
 
 import datapump.helmsmart_influxdbV1 as influxdbV1
-import datapump.helmsmart_influxdbV2 as influxdbV3
+import datapump.helmsmart_influxdbV2 as influxdbV2
 import datapump.helmsmart_influxdbV3 as influxdbV3
 
 
