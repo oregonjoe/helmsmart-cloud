@@ -1,0 +1,88 @@
+select  DATE_BIN(INTERVAL 60, time) AS hstime, median(temperature) AS temperature, median(atmospheric_pressure) AS  atmospheric_pressure, median(humidity) AS humidity from "HS_001EC010AD69" where  deviceid='001EC010AD69' AND  sensor='environmental_data' AND instance='0' AND (type='Outside Temperature' OR type='Outside Humidity') AND time >= now() - INTERVAL 6hour group by 1, hstime order by 1 DESC
+
+from(bucket: "pushsmart")
+  |> range(start: -6h)
+  |> filter(fn: (r) => r["_measurement"] == "HS_001EC010AD69")
+  |> filter(fn: (r) => r["deviceid"] == "001EC010AD69")
+  |> filter(fn: (r) => r["sensor"] == "environmental_data")
+  |> filter(fn: (r) => r["instance"] == "0")
+  |> filter(fn: (r) => r["type"] == "Outside Temperature" or r["type"] == "Outside Humidity")
+  |> filter(fn: (r) => r["_field"] == "temperature" or r["_field"] == "atmospheric_pressure" or r["_field"] == "humidity")
+  |> aggregateWindow(every: 60s, fn: median, createEmpty: false)
+  |> pivot(rowKey: ["_time"], columnKey: ["_field"], valueColumn: "_value")
+  |> rename(columns: {_time: "hstime"})
+  |> sort(columns: ["hstime"], desc: true)
+  |> keep(columns: ["hstime", "temperature", "atmospheric_pressure", "humidity"])
+  
+  :inFluxDB3_environmental data  V2 Query 
+  from(bucket: "pushsmart")
+  |> range(start: -6h)
+  |> filter(fn: (r) => r["_measurement"] == "HS_001EC010AD69")
+  |> filter(fn: (r) => r["deviceid"] == "001EC010AD69")
+  |> filter(fn: (r) => r["sensor"] == "environmental_data")
+  |> filter(fn: (r) => r["instance"] == "0")
+  |> filter(fn: (r) => r["type"] == "Outside Temperature" or r["type"] == "Outside Humidity")
+  |> filter(fn: (r) => r["_field"] == "temperature" or r["_field"] == "atmospheric_pressure" or r["_field"] == "humidity")
+  |> aggregateWindow(every: 60s, fn: median, createEmpty: false)|> pivot(rowKey: ["_time"], columnKey: ["_field"], valueColumn: "_value")
+  |> rename(columns: {_time: "hstime"})
+  |> sort(columns: ["hstime"], desc: true)
+  |> keep(columns: ["hstime", "temperature", "atmospheric_pressure", "humidity"])
+  
+  b'#datatype,string,long,dateTime:RFC3339,double,double,double\r\n#group,false,false,false,false,false,false\r\n#default,_result,,,,,\r\n,
+  
+  result,table,hstime,atmospheric_pressure,humidity,temperature\r\n
+  ,,0,2026-12-26T19:29:41.67262392Z,101.4,,\r\n
+  ,,0,2026-12-26T19:25:00Z,101.4,,\r\n
+  ,,0,2026-12-26T19:20:00Z,101.4,,\r\n
+  ,,0,2026-12-26T19:15:00Z,101.4,,\r\n
+  ,,0,2026-12-26T19:10:00Z,101.30000000000001,,\r\n
+  ,,0,2026-12-26T19:05:00Z,101.4,,\r\n
+  ,,0,2026-12-26T19:00:00Z,101.5,,\r\n
+  ,,0,2026-12-26T18:55:00Z,101.2,,\r\n
+  ,,0,2026-12-26T18:50:00Z,101.4,,\r\n
+  ,,0,2026-12-26T18:45:00Z,101.4,,\r\n
+  ,,0,2026-12-26T18:40:00Z,101.30000000000001,,\r\n
+  ,,0,2026-12-26T18:35:00Z,101.30000000000001,,\r\n
+  ,,0,2026-12-26T19:29:41.67262392Z,,86.7,\r\n
+  ,,0,2026-12-26T19:25:00Z,,86.9,\r\n
+  ,,0,2026-12-26T19:20:00Z,,87.10000000000001,\r\n
+  ,,0,2026-12-26T19:15:00Z,,87.2,\r\n
+  ,,0,2026-12-26T19:10:00Z,,87.2,\r\n
+  ,,0,2026-12-26T19:05:00Z,,87.2,\r\n
+  ,,0,2026-12-26T19:00:00Z,,87.10000000000001,\r\n
+  ,,0,2026-12-26T18:55:00Z,,86.7,\r\n
+  ,,0,2026-12-26T18:50:00Z,,86.7,\r\n
+  ,,0,2026-12-26T18:45:00Z,,86.7,\r\n
+  ,,0,2026-12-26T18:40:00Z,,86.7,\r\n
+  ,,0,2026-12-26T18:35:00Z,,86.7,\r\n
+  ,,0,2026-12-26T19:29:41.67262392Z,,,283.55\r\n
+  ,,0,2026-12-26T19:25:00Z,,,283.55\r\n
+  ,,0,2026-12-26T19:20:00Z,,,283.55\r\n
+  ,,0,2026-12-26T19:15:00Z,,,283.55\r\n
+  ,,0,2026-12-26T19:10:00Z,,,283.55\r\n
+  ,,0,2026-12-26T19:05:00Z,,,283.45\r\n
+  ,,0,2026-12-26T19:00:00Z,,,283.35\r\n
+  ,,0,2026-12-26T18:55:00Z,,,283.35\r\n
+  ,,0,2026-12-26T18:50:00Z,,,283.35\r\n
+  ,,0,2026-12-26T18:45:00Z,,,283.35\r\n
+  ,,0,2026-12-26T18:40:00Z,,,283.25\r\n
+  ,,0,2026-12-26T18:35:00Z,,,283.25\r\n\r\n'
+  
+  
+  
+  from(bucket: "your-bucket-name")
+  |> range(start: 1797625794, stop: 1797629394)
+  |> filter(fn: (r) => r._measurement == "HS_001EC010AD69")
+  |> filter(fn: (r) => r.deviceid == "001EC010AD69")
+  |> filter(fn: (r) => r.sensor == "environmental_data")
+  |> filter(fn: (r) => r.instance == "0")
+  |> filter(fn: (r) => r.type == "Outside Temperature" or r.type == "Outside Humidity")
+  |> filter(fn: (r) => 
+      r._field == "temperature" or 
+      r._field == "atmospheric_pressure" or 
+      r._field == "humidity" or 
+      r._field == "altitude"
+  )
+  |> aggregateWindow(every: 60s, fn: median, createEmpty: false)
+  |> pivot(rowKey: ["_time"], columnKey: ["_field"], valueColumn: "_value")
+  |> yield(name: "median")

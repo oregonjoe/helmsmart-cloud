@@ -1,0 +1,152 @@
+influx query 'from(bucket: "pushsmart") |> range(start: -1h)'
+
+influx config set --config-name HelmSmart-Cloud-IFDBv2 --org "<ORG>" --username-password <USERNAME>:<PASSWORD>
+
+influx config set --config-name HelmSmart-Cloud-IFDBv2 --org "ChetcoDigital" --username-password helmsmart:H3lmSmart
+
+The examples below assume your InfluxDB host, organization, and token are provided by either the active influx CLI configuration or by environment variables (INFLUX_HOST, INFLUX_ORG, and INFLUX_TOKEN). If you do not have a CLI configuration set up or the environment variables set, include these required credentials for each command with the following flags:
+
+--host: InfluxDB host
+-o, --org or --org-id: InfluxDB organization name or ID
+-t, --token: InfluxDB API token
+
+influx config set --config-name HelmSmart-Cloud-IFDBv2 --org "ChetcoDigital" --username-password helmsmart:H3lmSmart
+influx bucket create --name pushsmart2 -c HelmSmart-Cloud-IFDBv2
+
+
+influx config create  --config-name timestream-influx  --host-url https://<your-endpoint>:8086  --org <your-org-name>  --token <your-api-token>  --active
+
+influx v1 dbrp create --db <your-v1-database-name> --rp <your-retention-policy-name> --bucket-id <your-bucket-id> --default
+
+influx config create  --config-name HelmSmart-Cloud-IFDBv2  --host-url https://0v17xvut1z-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8086  --org "ChetcoDigital"  --token apiv3_NJVGXkT11VAFQovFqFfH-XvXeQzkxnCWAdaiPbYjlLsLPXeINBaAlRv-yPjCMlkimQimqQGSmUpRrcGbbZ76Lw  --active
+
+influx v1 dbrp create --db HelmSmart-Cloud-IFDBv2 --rp autogen --bucket-id pushsmart --default
+
+influx v1 dbrp list
+
+influx config ls
+
+influx config rm HelmSmart-Cloud-IFDBv2
+
+influx write --bucket pushsmart "myTest,host=host1 field1=1.2,field2=5i 1640995200000000000"
+
+
+influx write -- host HelmSmart-Cloud-IFDBv2 --org "ChetcoDigital" --bucket pushsmart "myTest,host=host1 field1=1.2,field2=5i 1640995200000000000"
+
+SELECT *
+WHERE
+time >= now() - interval '1 hour'
+
+
+
+from(bucket: "pushsmart")
+|> range(start: -1h)
+
+from(bucket: "pushsmart")
+|> range(start: -30d)
+
+
+from(bucket: "pushsmart")
+|> range(start: 0)
+
+
+
+from(bucket: "demo-bucket")
+  |> range(start: -1h)
+  |> filter(fn: (r) => r["_measurement"] == "home")
+  |> filter(fn: (r) => r["room"] == "Living Room")
+  |> filter(fn: (r) => r["_field"] == "temp")
+  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)
+  |> yield(name: "mean_temp")
+  
+  
+  table,_start,_stop,_time,_value,_field,_measurement,deviceid,instance,parameter,sensor,type
+  ,,2,2026-12-25T17:18:32.532641749Z,2026-12-25T18:18:32.532641749Z,2026-12-25T18:09:34Z,280.75,air_temperature,HS_001EC010AD69,001EC010AD69,0,air_temperature,temperature_data,NULL
+  
+  from(bucket: "pushsmart")
+  |> range(start: -1h)
+  |> filter(fn: (r) => r["_measurement"] == "HS_001EC010AD69")
+  |> filter(fn: (r) => r["sensor"] == "temperature_data")
+  |> filter(fn: (r) => r["_field"] == "air_temperature")
+  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)
+  |> yield(name: "mean_temp")
+  
+#group,false,false,true,true,false,false,true,true,true,true,true,true,true
+#datatype,string,long,dateTime:RFC3339,dateTime:RFC3339,dateTime:RFC3339,double,string,string,string,string,string,string,string
+#default,mean_temp,,,,,,,,,,,,
+,result,table,_start,_stop,_time,_value,_field,_measurement,deviceid,instance,parameter,sensor,type
+,,0,2026-12-25T17:28:21.563711796Z,2026-12-25T18:28:21.563711796Z,2026-12-25T18:10:00Z,280.75,air_temperature,HS_001EC010AD69,001EC010AD69,0,air_temperature,temperature_data,NULL
+,,0,2026-12-25T17:28:21.563711796Z,2026-12-25T18:28:21.563711796Z,2026-12-25T18:15:00Z,280.8785714285716,air_temperature,HS_001EC010AD69,001EC010AD69,0,air_temperature,temperature_data,NULL
+,,0,2026-12-25T17:28:21.563711796Z,2026-12-25T18:28:21.563711796Z,2026-12-25T18:20:00Z,281.00714285714275,air_temperature,HS_001EC010AD69,001EC010AD69,0,air_temperature,temperature_data,NULL
+,,0,2026-12-25T17:28:21.563711796Z,2026-12-25T18:28:21.563711796Z,2026-12-25T18:25:00Z,281.1642857142856,air_temperature,HS_001EC010AD69,001EC010AD69,0,air_temperature,temperature_data,NULL
+,,0,2026-12-25T17:28:21.563711796Z,2026-12-25T18:28:21.563711796Z,2026-12-25T18:28:21.563711796Z,281.2357142857143,air_temperature,HS_001EC010AD69,001EC010AD69,0,air_temperature,temperature_data,NULL  
+  
+  
+  
+  
+  
+client = InfluxDBClient3(host="https://your-host", token="your-token", database="your-bucket")
+
+point = Point("cpu_load_short").tag("host", "server01").field("value", 0.64)
+client.write(record=point)  
+  
+  
+  
+  # You can still pass a dictionary structure similar to v1 write_points()
+point_dict = {
+    "measurement": "cpu_load_short",
+    "tags": {"host": "server01"},
+    "fields": {"value": 0.64},
+    "time": "2026-12-25T17:00:00Z"
+}
+
+{'measurement': 'HS_552376721143', 'time': 1798219215000, 'tags': {'deviceid': '552376721143', 'sensor': 'sytem_time', 'instance': '0', 'type': 'SeaSmart RTC', 'parameter': 'days'}, 'fields': {'days': 20812.0, 'source': '82'}}, {'measurement': 'HS_552376721143', 'time': 1798219215000, 'tags': {'deviceid': '552376721143', 'sensor': 'sytem_time', 'instance': '0', 'type': 'SeaSmart RTC', 'parameter': 'ms'}, 'fields': {'ms': 62415000000.0, 'source': '82'}}, {'measurement': 'HS_552376721143', 'time': 1798219216000, 'tags': {'deviceid': '552376721143', 'sensor': 'fluid_level', 'instance': '0', 'type': '0', 'parameter': 'level'}, 'fields': {'level': 64.0, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219216000, 'tags': {'deviceid': '552376721143', 'sensor': 'fluid_level', 'instance': '0', 'type': '0', 'parameter': 'tank_capacity'}, 'fields': {'tank_capacity': 529.9, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219216000, 'tags': {'deviceid': '552376721143', 'sensor': 'transmission_parameters_dynamic', 'instance': '0', 'type': 'NULL', 'parameter': 'oil_pressure'}, 'fields': {'oil_pressure': 313.70000000000005, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219216000, 'tags': {'deviceid': '552376721143', 'sensor': 'transmission_parameters_dynamic', 'instance': '0', 'type': 'NULL', 'parameter': 'oil_temp'}, 'fields': {'oil_temp': 283.0, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219216000, 'tags': {'deviceid': '552376721143', 'sensor': 'engine_parameters_rapid_update', 'instance': '0', 'type': 'NULL', 'parameter': 'speed'}, 'fields': {'speed': 0.0, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219216000, 'tags': {'deviceid': '552376721143', 'sensor': 'battery_status', 'instance': '0', 'type': 'NULL', 'parameter': 'voltage'}, 'fields': {'voltage': 12.94, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219216000, 'tags': {'deviceid': '552376721143', 'sensor': 'battery_status', 'instance': '0', 'type': 'NULL', 'parameter': 'current'}, 'fields': {'current': 1.3, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219216000, 'tags': {'deviceid': '552376721143', 'sensor': 'temperature', 'instance': '0', 'type': 'Engine Room Temperature', 'parameter': 'actual_temperature'}, 'fields': {'actual_temperature': 276.90000000000003, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219216000, 'tags': {'deviceid': '552376721143', 'sensor': 'temperature', 'instance': '0', 'type': 'Main Cabin Temperature', 'parameter': 'actual_temperature'}, 'fields': {'actual_temperature': 276.90000000000003, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219216000, 'tags': {'deviceid': '552376721143', 'sensor': 'environmental_data', 'instance': '0', 'type': 'Outside Temperature', 'parameter': 'temperature'}, 'fields': {'temperature': 282.15000000000003, 'source': '24'}}, {'measurement': 'HS_552376721143', 'time': 1798219216000, 'tags': {'deviceid': '552376721143', 'sensor': 'environmental_data', 'instance': '0', 'type': 'Outside Temperature', 'parameter': 'atmospheric_pressure'}, 'fields': {'atmospheric_pressure': 101.7, 'source': '24'}}, {'measurement': 'HS_552376721143', 'time': 1798219217000, 'tags': {'deviceid': '552376721143', 'sensor': 'engine_parameters_rapid_update', 'instance': '0', 'type': 'NULL', 'parameter': 'speed'}, 'fields': {'speed': 0.0, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219217000, 'tags': {'deviceid': '552376721143', 'sensor': 'wind_data', 'instance': '0', 'type': 'TWIND True North', 'parameter': 'wind_speed'}, 'fields': {'wind_speed': 1.23, 'source': '24'}}, {'measurement': 'HS_552376721143', 'time': 1798219217000, 'tags': {'deviceid': '552376721143', 'sensor': 'wind_data', 'instance': '0', 'type': 'TWIND True North', 'parameter': 'wind_direction'}, 'fields': {'wind_direction': 9.9465, 'source': '24'}}, {'measurement': 'HS_552376721143', 'time': 1798219218000, 'tags': {'deviceid': '552376721143', 'sensor': 'engine_parameters_dynamic', 'instance': '0', 'type': 'NULL', 'parameter': 'oil_pressure'}, 'fields': {'oil_pressure': 0.0, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219218000, 'tags': {'deviceid': '552376721143', 'sensor': 'engine_parameters_dynamic', 'instance': '0', 'type': 'NULL', 'parameter': 'engine_temp'}, 'fields': {'engine_temp': 279.25, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219218000, 'tags': {'deviceid': '552376721143', 'sensor': 'engine_parameters_dynamic', 'instance': '0', 'type': 'NULL', 'parameter': 'total_engine_hours'}, 'fields': {'total_engine_hours': 51705.3, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219218000, 'tags': {'deviceid': '552376721143', 'sensor': 'engine_parameters_dynamic', 'instance': '0', 'type': 'NULL', 'parameter': 'alternator_potential'}, 'fields': {'alternator_potential': 12.94, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219218000, 'tags': {'deviceid': '552376721143', 'sensor': 'engine_parameters_dynamic', 'instance': '0', 'type': 'NULL', 'parameter': 'fuel_rate'}, 'fields': {'fuel_rate': 0.0, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219218000, 'tags': {'deviceid': '552376721143', 'sensor': 'engine_parameters_dynamic', 'instance': '0', 'type': 'NULL', 'parameter': 'fuel_pressure'}, 'fields': {'fuel_pressure': 10341.0, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219218000, 'tags': {'deviceid': '552376721143', 'sensor': 'fluid_level', 'instance': '0', 'type': '0', 'parameter': 'level'}, 'fields': {'level': 64.0, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219218000, 'tags': {'deviceid': '552376721143', 'sensor': 'fluid_level', 'instance': '0', 'type': '0', 'parameter': 'tank_capacity'}, 'fields': {'tank_capacity': 529.9, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219218000, 'tags': {'deviceid': '552376721143', 'sensor': 'transmission_parameters_dynamic', 'instance': '0', 'type': 'NULL', 'parameter': 'oil_pressure'}, 'fields': {'oil_pressure': 313.70000000000005, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219218000, 'tags': {'deviceid': '552376721143', 'sensor': 'transmission_parameters_dynamic', 'instance': '0', 'type': 'NULL', 'parameter': 'oil_temp'}, 'fields': {'oil_temp': 283.0, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219218000, 'tags': {'deviceid': '552376721143', 'sensor': 'battery_status', 'instance': '0', 'type': 'NULL', 'parameter': 'voltage'}, 'fields': {'voltage': 12.94, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219218000, 'tags': {'deviceid': '552376721143', 'sensor': 'battery_status', 'instance': '0', 'type': 'NULL', 'parameter': 'current'}, 'fields': {'current': 1.3, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219218000, 'tags': {'deviceid': '552376721143', 'sensor': 'temperature', 'instance': '0', 'type': 'Engine Room Temperature', 'parameter': 'actual_temperature'}, 'fields': {'actual_temperature': 276.90000000000003, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219218000, 'tags': {'deviceid': '552376721143', 'sensor': 'temperature', 'instance': '0', 'type': 'Main Cabin Temperature', 'parameter': 'actual_temperature'}, 'fields': {'actual_temperature': 276.90000000000003, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219219000, 'tags': {'deviceid': '552376721143', 'sensor': 'engine_parameters_rapid_update', 'instance': '0', 'type': 'NULL', 'parameter': 'speed'}, 'fields': {'speed': 0.0, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219219000, 'tags': {'deviceid': '552376721143', 'sensor': 'environmental_data', 'instance': '0', 'type': 'Outside Temperature', 'parameter': 'temperature'}, 'fields': {'temperature': 282.15000000000003, 'source': '24'}}, {'measurement': 'HS_552376721143', 'time': 1798219219000, 'tags': {'deviceid': '552376721143', 'sensor': 'environmental_data', 'instance': '0', 'type': 'Outside Temperature', 'parameter': 'atmospheric_pressure'}, 'fields': {'atmospheric_pressure': 101.7, 'source': '24'}}, {'measurement': 'HS_552376721143', 'time': 1798219219000, 'tags': {'deviceid': '552376721143', 'sensor': 'wind_data', 'instance': '0', 'type': 'TWIND True North', 'parameter': 'wind_speed'}, 'fields': {'wind_speed': 1.08, 'source': '24'}}, {'measurement': 'HS_552376721143', 'time': 1798219219000, 'tags': {'deviceid': '552376721143', 'sensor': 'wind_data', 'instance': '0', 'type': 'TWIND True North', 'parameter': 'wind_direction'}, 'fields': {'wind_direction': 11.1378, 'source': '24'}}, {'measurement': 'HS_552376721143', 'time': 1798219219000, 'tags': {'deviceid': '552376721143', 'sensor': 'engine_parameters_dynamic', 'instance': '0', 'type': 'NULL', 'parameter': 'oil_pressure'}, 'fields': {'oil_pressure': 0.0, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219219000, 'tags': {'deviceid': '552376721143', 'sensor': 'engine_parameters_dynamic', 'instance': '0', 'type': 'NULL', 'parameter': 'engine_temp'}, 'fields': {'engine_temp': 279.25, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219219000, 'tags': {'deviceid': '552376721143', 'sensor': 'engine_parameters_dynamic', 'instance': '0', 'type': 'NULL', 'parameter': 'total_engine_hours'}, 'fields': {'total_engine_hours': 51705.3, 'source': 'AA'}}, {'measurement': 'HS_552376721143', 'time': 1798219219000, 'tags': {'deviceid': '552376721143', 'sensor': 'engine_parameters_dynamic', 'instance': '0', 'type': 'NULL', 'parameter': 'alternator_potential'}, 'fields': {'alternator_potential': 12.94, 'source': 'AA'}}, 
+
+influxdb3
+{
+  "id": 0,
+  "name": "_admin",
+  "token": "apiv3_NJVGXkT11VAFQovFqFfH-XvXeQzkxnCWAdaiPbYjlLsLPXeINBaAlRv-yPjCMlkimQimqQGSmUpRrcGbbZ76Lw",
+  "hash": "a78fc30736eaae71e8e9b35f3ff17d84af59433354619de81b4c4c515683b9f0ed19f932a667f8ed20f67eaa8387437bc5006e2abba78ac7eae9ec3515ec9fbe",
+  "created_at": "2026-12-25T17:54:47.970Z",
+  "expiry": null
+}
+
+
+
+https://www.helmsmart-cloud.com/inFluxDB3_environmental?apikey=6df777ec3890df47661c721ec3e33b53&interval=6hour&resolution=60&timezone=US%2FPacific&units=US&mode=median&callback=jQuery203021630889466399827_1798227251155&_=1798227251181
+
+curl -X POST "https://<YOUR_CLUSTER_ENDPOINT>:8181/api/v3/configure/database" \
+  --header "Authorization: Bearer <YOUR_ADMIN_TOKEN>" \
+  --header "Content-Type: application/json" \
+  --data '{"db": "pushsmart"}'
+
+
+curl -X POST "https://lhdeox5bfz-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8181/api/v3/configure/database" \
+  --header "Authorization: Bearer apiv3_NJVGXkT11VAFQovFqFfH-XvXeQzkxnCWAdaiPbYjlLsLPXeINBaAlRv-yPjCMlkimQimqQGSmUpRrcGbbZ76Lw" \
+  --header "Content-Type: application/json" \
+  --data '{"db": "pushsmart"}'
+  
+  
+curl -X POST "https://lhdeox5bfz-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8181/api/v3/configure/database" --header 'Authorization: Bearer apiv3_NJVGXkT11VAFQovFqFfH-XvXeQzkxnCWAdaiPbYjlLsLPXeINBaAlRv-yPjCMlkimQimqQGSmUpRrcGbbZ76Lw" --header "Content-Type: application/json" --data '{"db": "pushsmart"}'
+  
+  
+  
+#Create the db
+influxdb3 create database sensors
+
+#Write a point
+influxdb3 write --database sensors \
+  'weather,location=us-east,station=A1 temperature=82.0,humidity=71.2'
+
+#Query it back
+influxdb3 query --database sensors \
+  "SELECT time, location, temperature, humidity FROM weather WHERE time " now() - INTERVAL '1 hour'"  
+  
+influx config create --config-name helmsmart-cloud-ifdbv2 --host-url "https://z91r1q8xil-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8086"  
+  
+influx config set --config-name helmsmart-cloud-ifdbv2 --org "ChetcoDigital" --username-password helmsmart:H3lmSmart
+
+influx auth create --org "ChetcoDigital" --operator
+
+export INFLUXDB_TOKEN=yF1tR4oOhtIG-9lfoj02TTLy86rVm0bzuc9fBRvrjWQKtbjllmgMSuXsGfZIPzjUEbI1zI10Le7TlI3nWsC4TA==

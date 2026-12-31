@@ -1,0 +1,41 @@
+~ $ influx config create --config-name HelmSmart-Cloud-IFDBv2 --host-url 'https://0v17xvut1z-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8086'
+Active  Name                    URL                                                                             Org
+        HelmSmart-Cloud-IFDBv2  https://0v17xvut1z-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8086
+~ $ influx config set --config-name HelmSmart-Cloud-IFDBv2 --org "ChetcoDigital" --username-password helmsmart:H3lmSmart
+Active  Name                    URL                                                                             Org
+        HelmSmart-Cloud-IFDBv2  https://0v17xvut1z-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8086     ChetcoDigital
+~ $ influx v1 dbrp create --db HelmSmart-Cloud-IFDBv2 --rp autogen --bucket-id pushsmart --default
+Error: error creating session: error signing in, verify signin was not called against cloud influxdb: Post "https://0v17xvut1z-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8086/api/v2/signin": dial tcp 44.229.249.55:8086: i/o timeout
+~ $ influx config create  --config-name HelmSmart-Cloud-IFDBv2  --host-url https://0v17xvut1z-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8086  --org "ChetcoDigital"  --token apiv3_NJVGXkT11VAFQovFqFfH-XvXeQzkxnCWAdaiPbYjlLsLPXeINBaAlRv-yPjCMlkimQimqQGSmUpRrcGbbZ76Lw  --active
+Error: failed to create config "HelmSmart-Cloud-IFDBv2": config "HelmSmart-Cloud-IFDBv2" already exists
+~ $ influx config ls
+Active  Name                    URL                                                                             Org
+        HelmSmart-Cloud-IFDBv2  https://0v17xvut1z-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8086     ChetcoDigital
+~ $ influx config rm HelmSmart-Cloud-IFDBv2
+Active  Name                    URL                                                                             Org             Deleted
+        HelmSmart-Cloud-IFDBv2  https://0v17xvut1z-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8086     ChetcoDigital   true
+~ $ influx config create  --config-name HelmSmart-Cloud-IFDBv2  --host-url https://0v17xvut1z-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8086  --org "ChetcoDigital"  --token apiv3_NJVGXkT11VAFQovFqFfH-XvXeQzkxnCWAdaiPbYjlLsLPXeINBaAlRv-yPjCMlkimQimqQGSmUpRrcGbbZ76Lw  --active
+~ $ influx config create --config-name HelmSmart-Cloud-IFDBv2 --host-url 'https://0v17xvut1z-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8086'
+Active  Name                    URL                                                                             Org
+        HelmSmart-Cloud-IFDBv2  https://0v17xvut1z-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8086
+~ $ influx config set --config-name HelmSmart-Cloud-IFDBv2 --org "ChetcoDigital" --username-password helmsmart:H3lmSmart
+Active  Name                    URL                                                                             Org
+        HelmSmart-Cloud-IFDBv2  https://0v17xvut1z-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8086     ChetcoDigital
+~ $ influx v1 dbrp create --db HelmSmart-Cloud-IFDBv2 --rp autogen --bucket-id pushsmart --default
+Error: error creating session: error signing in, verify signin was not called against cloud influxdb: Post "https://0v17xvut1z-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8086/api/v2/signin": dial tcp 44.229.249.55:8086: i/o timeout
+~ $ influx config create  --config-name HelmSmart-Cloud-IFDBv2  --host-url https://0v17xvut1z-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8086  --org "ChetcoDigital"  --token apiv3_NJVGXkT11VAFQovFqFfH-XvXeQzkxnCWAdaiPbYjlLsLPXeINBaAlRv-yPjCMlkimQimqQGSmUpRrcGbbZ76Lw  --active
+Error: failed to create config "HelmSmart-Cloud-IFDBv2": config "HelmSmart-Cloud-IFDBv2" already exists
+~ $ influx config ls
+Active  Name                    URL                                                                             Org
+        HelmSmart-Cloud-IFDBv2  https://0v17xvut1z-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8086     ChetcoDigital
+~ $ influx config rm HelmSmart-Cloud-IFDBv2
+Active  Name                    URL                                                                             Org             Deleted
+        HelmSmart-Cloud-IFDBv2  https://0v17xvut1z-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8086     ChetcoDigital   true
+~ $ influx config create  --config-name HelmSmart-Cloud-IFDBv2  --host-url https://0v17xvut1z-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8086  --org "ChetcoDigital"  --token apiv3_NJVGXkT11VAFQovFqFfH-XvXeQzkxnCWAdaiPbYjlLsLPXeINBaAlRv-yPjCMlkimQimqQGSmUpRrcGbbZ76Lw  --active
+Active  Name                    URL                                                                             Org
+*       HelmSmart-Cloud-IFDBv2  https://0v17xvut1z-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8086     ChetcoDigital
+~ $ influx config ls
+Active  Name                    URL                                                                             Org
+*       HelmSmart-Cloud-IFDBv2  https://0v17xvut1z-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8086     ChetcoDigital
+~ $ influx v1 dbrp list
+Error: failed to list dbrps: Get "https://0v17xvut1z-bqakhiy5n55val.timestream-influxdb.us-west-2.on.aws:8086/api/v2/dbrps?org=ChetcoDigital": dial tcp 44.229.249.55:8086: i/o timeout

@@ -1,0 +1,14 @@
+#datatype,string,long,dateTime:RFC3339,dateTime:RFC3339,dateTime:RFC3339,double,string,string,string,string,string,string,string\r\n#group,false,false,true,true,false,false,true,true,true,true,true,true,true\r\n#default,mean_temp,,,,,,,,,,,,\r\n,result,
+
+
+table,_start,_stop,_time,																_value,					_field,			_measurement,	deviceid,		instance,	parameter,			sensor,type\r\n
+,,0,2026-12-25T20:20:09.372819485Z,2026-12-25T21:20:09.372819485Z,2026-12-25T20:25:00Z,	283.79857142857145,		air_temperature,HS_001EC010AD69,001EC010AD69,	0,			air_temperature,	temperature_data,NULL\r\n
+,,0,2026-12-25T20:20:09.372819485Z,2026-12-25T21:20:09.372819485Z,2026-12-25T20:30:00Z,	283.8100000000002,		air_temperature,HS_001EC010AD69,001EC010AD69,	0,			air_temperature,	temperature_data,NULL\r\n
+,,0,2026-12-25T20:20:09.372819485Z,2026-12-25T21:20:09.372819485Z,2026-12-25T20:35:00Z,	283.85714285714295,		air_temperature,HS_001EC010AD69,001EC010AD69,	0,			air_temperature,	temperature_data,NULL\r\n
+,,0,2026-12-25T20:20:09.372819485Z,2026-12-25T21:20:09.372819485Z,2026-12-25T20:50:00Z,	284.145238095238,		air_temperature,HS_001EC010AD69,001EC010AD69,	0,			air_temperature,	temperature_data,NULL\r\n
+,,0,2026-12-25T20:20:09.372819485Z,2026-12-25T21:20:09.372819485Z,2026-12-25T20:55:00Z,	284.14999999999986,		air_temperature,HS_001EC010AD69,001EC010AD69,	0,			air_temperature,	temperature_data,NULL\r\n
+,,0,2026-12-25T20:20:09.372819485Z,2026-12-25T21:20:09.372819485Z,2026-12-25T21:00:00Z,	284.15937499999984,		air_temperature,HS_001EC010AD69,001EC010AD69,	0,			air_temperature,	temperature_data,NULL\r\n
+,,0,2026-12-25T20:20:09.372819485Z,2026-12-25T21:20:09.372819485Z,2026-12-25T21:05:00Z,	284.14999999999986,		air_temperature,HS_001EC010AD69,001EC010AD69,	0,			air_temperature,	temperature_data,NULL\r\n
+,,0,2026-12-25T20:20:09.372819485Z,2026-12-25T21:20:09.372819485Z,2026-12-25T21:10:00Z,	284.25,					air_temperature,HS_001EC010AD69,001EC010AD69,	0,			air_temperature,	temperature_data,NULL\r\n
+,,0,2026-12-25T20:20:09.372819485Z,2026-12-25T21:20:09.372819485Z,2026-12-25T21:15:00Z,	284.25,					air_temperature,HS_001EC010AD69,001EC010AD69,	0,			air_temperature,	temperature_data,NULL\r\n
+,,0,2026-12-25T20:20:09.372819485Z,2026-12-25T21:20:09.372819485Z,2026-12-25T21:20:00Z,	284.25,					air_temperature,HS_001EC010AD69,001EC010AD69,	0,			air_temperature,	temperature_data,NULL\r\n\r\n'
