@@ -728,9 +728,15 @@ def query_influxdbv3_location(databaseprefix, deviceid, mode,  serieskeys, Inter
 
     dbc = InfluxDBClient3(host=IFDBhost, token=IFDBCToken, database=IFDBCBucket, org=IFDBCOrg)
 
-
-
+    """
     query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, median(lat) AS lat, median(lng) AS  lng, median(sv) AS siv from "{}" '
+                   'where {} AND time >= now() - INTERVAL {} '
+                   'group by 1, hstime '
+                   'order by 1 DESC ') \
+              .format( resolution, measurement, serieskeys,  Interval)
+    """
+    
+    query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, median(lat) AS lat, median(lng) AS  lng from "{}" '
                    'where {} AND time >= now() - INTERVAL {} '
                    'group by 1, hstime '
                    'order by 1 DESC ') \
