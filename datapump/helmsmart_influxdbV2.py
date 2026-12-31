@@ -332,7 +332,7 @@ def query_influxdbv2_environmental(databaseprefix, deviceid, mode,  Instance, st
 
     points = [record.values for table in response for record in table.records]
 
-    log.info('query_influxdbv2_environmental:  InfluxDB-Cloud points  %s:', points)          
+    #log.info('query_influxdbv2_environmental:  InfluxDB-Cloud points  %s:', points)          
 
     return points
 	
@@ -434,7 +434,7 @@ def query_influxdbv2_winddata(databaseprefix, deviceid, mode,  Instance, startep
 
     points = [record.values for table in response for record in table.records]
 
-    log.info('query_influxdbv2_winddata:  InfluxDB-Cloud points  %s:', points)          
+    #log.info('query_influxdbv2_winddata:  InfluxDB-Cloud points  %s:', points)          
 
     return points
 
@@ -529,7 +529,7 @@ def query_influxdbv2_location(databaseprefix, deviceid, mode,  posttype, startep
 
     points = [record.values for table in response for record in table.records]
 
-    log.info('query_influxdbv2_location:  InfluxDB-Cloud points  %s:', points)          
+    #log.info('query_influxdbv2_location:  InfluxDB-Cloud points  %s:', points)          
 
     return points
 	

@@ -16264,7 +16264,7 @@ def freeboard_location():
     if resolution == "":
       resolution = epochtimes[2]
 
-
+    mode = 'median'
 
     lat=[]
     lng=[]
