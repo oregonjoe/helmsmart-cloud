@@ -16359,8 +16359,8 @@ def freeboard_location():
         # get time stamp if its there
         ts = get_point_timestamp(point)
     
-        if 'lat' in point and point['lat'] is not None)  :
-          if 'lng' in point and point['lng'] is not None) :
+        if 'lat' in point and point['lat'] is not None:
+          if 'lng' in point and point['lng'] is not None:
             
             value1 = convertfbunits(point['lat'], 15)
             #log.info("freeboard freeboard_location lat %s", value1)
