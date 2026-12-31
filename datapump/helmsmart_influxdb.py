@@ -52,9 +52,9 @@ from influxdb_client_3 import InfluxDBClient3, Point, WriteOptions
 from influxdb_client_3.exceptions import InfluxDBWriteException, InfluxDBPartialWriteException, InfluxDB3ClientQueryException
 
 
-import datapump.helmsmart_influxdbV1_queries as influxdbV1
-import datapump.helmsmart_influxdbV2_queries as influxdbV3
-import datapump.helmsmart_influxdbV3_queries as influxdbV3
+import datapump.helmsmart_influxdbV1 as influxdbV1
+import datapump.helmsmart_influxdbV2 as influxdbV3
+import datapump.helmsmart_influxdbV3 as influxdbV3
 
 
 
