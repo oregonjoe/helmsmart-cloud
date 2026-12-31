@@ -461,6 +461,7 @@ def get_secret_hash(username, client_id, client_secret):
 def get_point_timestamp(mytimezone, point):
 
   ts=0
+  mydatetimetz = datetime.datetime.now()
 
   try:
   
@@ -569,7 +570,7 @@ def get_point_timestamp(mytimezone, point):
     pass
 
   finally:
-    return ts
+    return ts, mydatetimetz
 
 
 
@@ -16379,8 +16380,10 @@ def freeboard_location():
         value4 = '---'
         
         # get time stamp if its there
-        ts = get_point_timestamp(mytimezone, point)
-    
+
+        ts = get_point_timestamp(mytimezone, point)[0]
+        mydatetimetz =get_point_timestamp(mytimezone, point)[1]
+
         if 'lat' in point and point['lat'] is not None:
           if 'lng' in point and point['lng'] is not None:
             
