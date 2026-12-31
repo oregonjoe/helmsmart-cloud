@@ -457,7 +457,7 @@ def query_influxdbv2_location(databaseprefix, deviceid, mode,  posttype, startep
       '|> range(start: {}, stop: {}) '
       '|> filter(fn: (r) => r._measurement == "{}") '
       '|> filter(fn: (r) => r.deviceid == "{}") '
-      '|> filter(fn: (r) => r.sensor == "wind_data") '
+      '|> filter(fn: (r) => r.sensor == "position_rapid") '
       '|> filter(fn: (r) => r.type == "{}") '
       '|> filter(fn: (r) =>  '
       '    r._field == "lat" or  '
