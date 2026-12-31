@@ -437,4 +437,100 @@ def query_influxdbv2_winddata(databaseprefix, deviceid, mode,  Instance, startep
     log.info('query_influxdbv2_winddata:  InfluxDB-Cloud points  %s:', points)          
 
     return points
+
+def query_influxdbv2_location(databaseprefix, deviceid, mode,  posttype, startepoch, endepoch, resolution):
+
+    log.info('query_influxdbv2_location: deviceid %s:  databaseprefix %s ', deviceid, databaseprefix)
+
+    measurement = "HelmSmart"
+    measurement = 'HS_' + str(deviceid)
+    
+
+    IFDBhost = os.environ.get(databaseprefix +  '_URL')
+    IFDBCOrg = os.environ.get(databaseprefix + '_Org')
+    IFDBCToken = os.environ.get(databaseprefix +'_Token')
+    IFDBCBucket = os.environ.get(databaseprefix + '_Bucket')
+   
+
+
+    query = ('from(bucket: "{}") '
+      '|> range(start: {}, stop: {}) '
+      '|> filter(fn: (r) => r._measurement == "{}") '
+      '|> filter(fn: (r) => r.deviceid == "{}") '
+      '|> filter(fn: (r) => r.sensor == "wind_data") '
+      '|> filter(fn: (r) => r.type == "{}") '
+      '|> filter(fn: (r) =>  '
+      '    r._field == "lat" or  '
+      '    r._field == "lng" or  '
+      '    r._field == "siv" '
+      ') '
+      '|> group(columns: ["_field"]) '
+      '|> aggregateWindow(every: {}s, fn: {}, createEmpty: true) '
+      '|> pivot(rowKey: ["_time"], columnKey: ["_field"], valueColumn: "_value") '
+      '|> yield(name: "{}") ') \
+        .format( IFDBCBucket, startepoch, endepoch, measurement, deviceid, posttype, resolution, mode , mode)
+
+
+    with  influxdb_client.InfluxDBClient(url=IFDBhost, token=IFDBCToken, org=IFDBCOrg, debug=False) as client:
+
+      query_api = client.query_api()
+      #query = f'from(bucket: "pushsmart") |> range(start: -1h)  |> filter(fn: (r) => r["_measurement"] == "HS_001EC010AD69") |> filter(fn: (r) => r["sensor"] == "temperature_data") |> filter(fn: (r) => r["_field"] == "air_temperature") |> aggregateWindow(every: 5m, fn: mean, createEmpty: false) |> yield(name: "mean_temp")'
+
+      log.info("query_influxdbv2_location query_api Query %s", query)
+
+
+      try:
+        response = query_api.query(query, org=IFDBCOrg)
+        
+      except TypeError as e:
+          log.info('query_influxdbv2_location: Type Error in InfluxDB mydata append %s:  ', response)
+          log.info('query_influxdbv2_location: Type Error in InfluxDB mydata append %s:  ' % str(e))
+              
+      except KeyError as e:
+          log.info('query_influxdbv2_location: Key Error in InfluxDB mydata append %s:  ', response)
+          log.info('query_influxdbv2_location: Key Error in InfluxDB mydata append %s:  ' % str(e))
+
+      except NameError as e:
+          log.info('query_influxdbv2_location: Name Error in InfluxDB mydata append %s:  ', response)
+          log.info('query_influxdbv2_location: Name Error in InfluxDB mydata append %s:  ' % str(e))
+              
+      except IndexError as e:
+          log.info('query_influxdbv2_location: Index error in InfluxDB mydata append %s:  ', response)
+          log.info('query_influxdbv2_location: Index Error in InfluxDB mydata append %s:  ' % str(e))  
+
+      except ValueError as e:
+        #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
+        log.info('query_influxdbv2_winddata: Value Error in InfluxDB  %s:  ' % str(e))
+
+      except AttributeError as e:
+        #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
+        log.info('query_influxdbv2_location: AttributeError in InfluxDB  %s:  ' % str(e))     
+
+      except InfluxDBClientError as e:
+        log.info('query_influxdbv2_location: Exception Error in InfluxDB  %s:  ' % str(e))
+              
+      except:
+          log.info('query_influxdbv2_location: Error in InfluxDB mydata append %s:', response)
+          e = sys.exc_info()[0]
+          log.info("query_influxdbv2_location: Error: %s" % e)
+          pass
+
+    if response is None:
+        log.info('query_influxdbv2_location: InfluxDB Query has no data ')
+        return []
+      
+
+    if not response:
+        log.info('query_influxdbv2_location: InfluxDB Query has no data ')
+        return []
+
+    log.info('query_influxdbv2_location:  InfluxDB-Cloud response  %s:', response)
+    
+
+    points = [record.values for table in response for record in table.records]
+
+    log.info('query_influxdbv2_location:  InfluxDB-Cloud points  %s:', points)          
+
+    return points
+	
 	

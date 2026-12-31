@@ -713,3 +713,82 @@ def query_influxdbv3_winddata(databaseprefix, deviceid, mode,  serieskeys, Inter
 
     return points
 	
+def query_influxdbv3_location(databaseprefix, deviceid, mode,  serieskeys, Interval, resolution):
+
+    log.info('query_influxdbv3_location: deviceid %s:  databaseprefix %s ', deviceid, databaseprefix)
+
+    measurement = "HelmSmart"
+    measurement = 'HS_' + str(deviceid)
+    
+
+    IFDBhost = os.environ.get(databaseprefix +  '_URL')
+    IFDBCOrg = os.environ.get(databaseprefix + '_Org')
+    IFDBCToken = os.environ.get(databaseprefix +'_Token')
+    IFDBCBucket = os.environ.get(databaseprefix + '_Bucket')
+
+    dbc = InfluxDBClient3(host=IFDBhost, token=IFDBCToken, database=IFDBCBucket, org=IFDBCOrg)
+
+
+
+    query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, median(lat) AS lat, median(lng) AS  lng, median(sv) AS siv from "{}" '
+                   'where {} AND time >= now() - INTERVAL {} '
+                   'group by 1, hstime '
+                   'order by 1 DESC ') \
+              .format( resolution, measurement, serieskeys,  Interval)
+
+    
+
+    log.info("query_influxdbv3_location data Query %s", query)
+
+    try:
+        response= dbc.query(query=query, language="sql")
+        
+    except TypeError as e:
+        log.info('query_influxdbv3_location: Type Error in InfluxDB mydata append %s:  ', response)
+        log.info('query_influxdbv3_location: Type Error in InfluxDB mydata append %s:  ' % str(e))
+            
+    except KeyError as e:
+        log.info('query_influxdbv3_location: Key Error in InfluxDB mydata append %s:  ', response)
+        log.info('query_influxdbv3_location: Key Error in InfluxDB mydata append %s:  ' % str(e))
+
+    except NameError as e:
+        log.info('query_influxdbv3_location: Name Error in InfluxDB mydata append %s:  ', response)
+        log.info('query_influxdbv3_location: Name Error in InfluxDB mydata append %s:  ' % str(e))
+            
+    except IndexError as e:
+        log.info('query_influxdbv3_location: Index error in InfluxDB mydata append %s:  ', response)
+        log.info('query_influxdbv3_location: Index Error in InfluxDB mydata append %s:  ' % str(e))  
+
+    except ValueError as e:
+      #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
+      log.info('query_influxdbv3_location: Value Error in InfluxDB  %s:  ' % str(e))
+
+    except AttributeError as e:
+      #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
+      log.info('query_influxdbv3_location: AttributeError in InfluxDB  %s:  ' % str(e))     
+
+    except InfluxDBClientError as e:
+      log.info('query_influxdbv3_location: Exception Error in InfluxDB  %s:  ' % str(e))
+            
+    except:
+        log.info('query_influxdbv3_location: Error in InfluxDB mydata append %s:', response)
+        e = sys.exc_info()[0]
+        log.info("query_influxdbv3_location: Error: %s" % e)
+        pass
+
+    if response is None:
+        log.info('query_influxdbv3_location: InfluxDB Query has no data ')
+        return []
+      
+
+    if not response:
+        log.info('query_influxdbv3_location: InfluxDB Query has no data ')
+        return []
+
+    #log.info('query_influxdbv3_environmental:  InfluxDB-Cloud response  %s:', response)
+    
+      
+    points = response.to_pylist()
+
+    return points
+	

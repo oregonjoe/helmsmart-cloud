@@ -57,6 +57,91 @@ import datapump.helmsmart_influxdbV2_queries as influxdbV3
 import datapump.helmsmart_influxdbV3_queries as influxdbV3
 
 
+def get_point_timestamp(point)
+
+try:
+  
+    if 'time' in point and point['time'] is not None:
+        mydatetimestr = str(point['time'])
+        ##log.info('freeboard_environmental:: mydatetimestr %s:  ' % mydatetimestr)
+        
+        # convert string to datetime opject
+        mydatetime = datetime.datetime.strptime(mydatetimestr, '%Y-%m-%dT%H:%M:%S%z')
+        ##log.info('freeboard_environmental:: mydatetime %s:  ' % mydatetime)
+
+        # set timezone of new datetime opbect
+        mydatetimetz = mydatetime.replace(tzinfo=ZoneInfo(mytimezone))
+        ##log.info('freeboard_environmental:: mydatetimetz %s:  ' % mydatetimetz)    
+
+        ## This dosnt work for python 3.11 anymore
+        ## throws an OverFlow error
+        ##dtt = mydatetimetz.timetuple()
+        ##ts = int(mktime(dtt)*1000)
+        ## So we need to convert datetime directly to seconds and add in timezone offesets
+
+        # get seconds offset for selected timezone
+        tzoffset = mydatetimetz.utcoffset().total_seconds()
+        ##log.info('freeboard_environmental:: tzoffset %s:  ' % tzoffset)           
+
+        # adjust GMT time for slected timezone for display purposes
+        ts = int((mydatetime.timestamp() + tzoffset) * 1000 )
+        ##log.info('freeboard_environmental:: ts %s:  ' % ts)
+
+        
+        
+    if '_time' in point and point['_time'] is not None:         
+        # convert string to datetime opject
+        mydatetime =point['_time']
+        ##log.info('freeboard_environmental:: mydatetime %s:  ' % mydatetime)
+
+        # set timezone of new datetime opbect
+        mydatetimetz = mydatetime.replace(tzinfo=ZoneInfo(mytimezone))
+        ##log.info('freeboard_environmental:: mydatetimetz %s:  ' % mydatetimetz)    
+
+        ## This dosnt work for python 3.11 anymore
+        ## throws an OverFlow error
+        ##dtt = mydatetimetz.timetuple()
+        ##ts = int(mktime(dtt)*1000)
+        ## So we need to convert datetime directly to seconds and add in timezone offesets
+
+        # get seconds offset for selected timezone
+        tzoffset = mydatetimetz.utcoffset().total_seconds()
+        ##log.info('freeboard_environmental:: tzoffset %s:  ' % tzoffset)           
+
+        # adjust GMT time for slected timezone for display purposes
+        ts = int((mydatetime.timestamp() + tzoffset) * 1000 )
+        ##log.info('freeboard_environmental:: ts %s:  ' % ts)
+
+        
+        
+    if 'hstime' in point and point['hstime'] is not None:         
+        # convert string to datetime opject
+        mydatetime =point['hstime']
+        ##log.info('freeboard_environmental:: mydatetime %s:  ' % mydatetime)
+
+        # set timezone of new datetime opbect
+        mydatetimetz = mydatetime.replace(tzinfo=ZoneInfo(mytimezone))
+        ##log.info('freeboard_environmental:: mydatetimetz %s:  ' % mydatetimetz)    
+
+        ## This dosnt work for python 3.11 anymore
+        ## throws an OverFlow error
+        ##dtt = mydatetimetz.timetuple()
+        ##ts = int(mktime(dtt)*1000)
+        ## So we need to convert datetime directly to seconds and add in timezone offesets
+
+        # get seconds offset for selected timezone
+        tzoffset = mydatetimetz.utcoffset().total_seconds()
+        ##log.info('freeboard_environmental:: tzoffset %s:  ' % tzoffset)           
+
+        # adjust GMT time for slected timezone for display purposes
+        ts = int((mydatetime.timestamp() + tzoffset) * 1000 )
+        ##log.info('freeboard_environmental:: ts %s:  ' % ts)
+
+  except:
+    if debug_all: log.info('get_point_timestamp: Error point %s:', point)
+
+    e = sys.exc_info()[0]
+    if debug_all: log.info("get_point_timestamp Error in point: %s" % e)
 
 def convert_influxdbcloud_json(mytime, value, key):
 
