@@ -458,7 +458,7 @@ def get_secret_hash(username, client_id, client_secret):
     return base64.b64encode(dig).decode('utf-8')
 
 
-def get_point_timestamp(point)
+def get_point_timestamp(point):
 
   ts=0
 
