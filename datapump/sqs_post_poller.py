@@ -121,7 +121,7 @@ from sync import (
 )
 
 
-from helmsmart_influxdb import insert_influxdbCloud_TCPseries
+from helmsmart_influxdbV1 import insert_influxdbCloud_TCPseries
 
 env = xlocal()
 
