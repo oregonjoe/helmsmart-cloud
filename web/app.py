@@ -16418,10 +16418,28 @@ def freeboard_location():
       return '{0}({1})'.format(callback, {'date_time':myjsondate, 'update':'True','lat':list(reversed(lat)), 'lng':list(reversed(lng)), 'position':list(reversed(position)), 'siv':list(reversed(siv))})     
         
 
-     
+    except TypeError as e:
+        log.info('freeboard_location: Type Error in InfluxDB mydata append %s:  ', deviceid)
+        log.info('freeboard_location: Type Error in InfluxDB mydata append %s:  ' % str(e))
+            
+    except KeyError as e:
+        log.info('freeboard_location: Key Error in InfluxDB mydata append %s:  ', deviceid)
+        log.info('freeboard_location: Key Error in InfluxDB mydata append %s:  ' % str(e))
+
+    except NameError as e:
+        log.info('freeboard_location: Name Error in InfluxDB mydata append %s:  ', deviceid)
+        log.info('freeboard_location: Name Error in InfluxDB mydata append %s:  ' % str(e))
+            
+    except IndexError as e:
+        log.info('freeboard_location: Index error in InfluxDB mydata append %s:  ', deviceid)
+        log.info('freeboard_location: Index Error in InfluxDB mydata append %s:  ' % str(e))  
+
+    except ValueError as e:
+      #log.info('freeboard: Index error in InfluxDB mydata append %s:  ', response)
+      log.info('freeboard_location: Value Error in InfluxDB  %s:  ' % str(e))     
     
     except:
-        log.info('freeboard_location: Error in geting freeboard response %s:  ', strvalue)
+        log.info('freeboard_location: Error in geting freeboard response %s:  ', deviceid)
         e = sys.exc_info()[0]
         log.info('freeboard_location: Error in geting freeboard ststs %s:  ' % e)
         #return jsonify(update=False, status='missing' )
