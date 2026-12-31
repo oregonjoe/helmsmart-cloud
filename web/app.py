@@ -540,11 +540,33 @@ def get_point_timestamp(point):
         ts = int((mydatetime.timestamp() + tzoffset) * 1000 )
         ##log.info('freeboard_environmental:: ts %s:  ' % ts)
 
+
+  except TypeError as e:
+    if debug_all: log.info('get_point_timestamp: TypeError point %s:', point)
+    log.info('index: TypeError in  update pref  %s:  ' % str(e))
+
+  except ValueError as e:
+    if debug_all: log.info('get_point_timestamp: ValueError point %s:', point)
+    log.info('index: ValueError in  update pref %s:  ' % str(e))
+    
+  except KeyError as e:
+    if debug_all: log.info('get_point_timestamp: KeyError point %s:', point)
+    log.info('index: KeyError in  update pref  %s:  ' % str(e))
+
+  except NameError as e:
+    if debug_all: log.info('get_point_timestamp: NameError point %s:', point)
+    log.info('index: NameError in  update pref %s:  ' % str(e))
+        
+  except IndexError as e:
+    if debug_all: log.info('get_point_timestamp: IndexError point %s:', point)
+    log.info('index: IndexError in  update pref  %s:  ' % str(e))  
+
   except:
     if debug_all: log.info('get_point_timestamp: Error point %s:', point)
 
     e = sys.exc_info()[0]
     if debug_all: log.info("get_point_timestamp Error in point: %s" % e)
+    pass
 
   finally:
     return ts
