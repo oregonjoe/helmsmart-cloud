@@ -458,7 +458,7 @@ def get_secret_hash(username, client_id, client_secret):
     return base64.b64encode(dig).decode('utf-8')
 
 
-def get_point_timestamp(point):
+def get_point_timestamp(mytimezone, point):
 
   ts=0
 
@@ -16379,7 +16379,7 @@ def freeboard_location():
         value4 = '---'
         
         # get time stamp if its there
-        ts = get_point_timestamp(point)
+        ts = get_point_timestamp(mytimezone, point)
     
         if 'lat' in point and point['lat'] is not None:
           if 'lng' in point and point['lng'] is not None:
