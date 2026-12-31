@@ -160,9 +160,9 @@ import datapump.signalk as signalk
 import datapump.seagaugeg4 as seagaugeg4
 #import datapump.helmsmart_influxdb as helmsmart_influxdb
 
-import datapump.helmsmart_influxdbV1_queries as influxdbV1_queries
-import datapump.helmsmart_influxdbV2_queries as influxdbV3_queries
-import datapump.helmsmart_influxdbV3_queries as influxdbV3_queries
+import datapump.helmsmart_influxdbV1 as influxdbV1
+import datapump.helmsmart_influxdbV2 as influxdbV3
+import datapump.helmsmart_influxdbV3 as influxdbV3
 
 #from signalk import createSIGKpath, parseSIGK
 
@@ -11111,13 +11111,13 @@ def freeboard_environmental():
 
 
     if "IFDBv1_" in databaseprefix:
-       points = influxdbV1_queries.query_influxdbv1_environmental(databaseprefix, deviceid, mode, serieskeys,  startepoch, endepoch, resolution)
+       points = influxdbV1.query_influxdbv1_environmental(databaseprefix, deviceid, mode, serieskeys,  startepoch, endepoch, resolution)
 
     elif "IFDBv2_" in databaseprefix:
-       points = influxdbV2_queries.query_influxdbv2_environmental(databaseprefix, deviceid, mode, Instance,  startepoch, endepoch, resolution)
+       points = influxdbV2.query_influxdbv2_environmental(databaseprefix, deviceid, mode, Instance,  startepoch, endepoch, resolution)
 
     elif "IFDBv3_" in databaseprefix:
-       points = influxdbV3_queries.query_influxdbv3_environmental(databaseprefix, deviceid, mode, serieskeys,  Interval, resolution)
+       points = influxdbV3.query_influxdbv3_environmental(databaseprefix, deviceid, mode, serieskeys,  Interval, resolution)
 
 
 
@@ -15311,13 +15311,13 @@ def freeboard_winddata():
         serieskeys = serieskeys.replace("*", ".*")
 
     if "IFDBv1_" in databaseprefix:
-       points = influxdbV1_queries.query_influxdbv1_winddata(databaseprefix, deviceid, mode, serieskeys,  startepoch, endepoch, resolution)
+       points = influxdbV1.query_influxdbv1_winddata(databaseprefix, deviceid, mode, serieskeys,  startepoch, endepoch, resolution)
 
     elif "IFDBv2_" in databaseprefix:
-       points = influxdbV1_queries.query_influxdbv2_winddata(databaseprefix, deviceid, mode, Instance,  startepoch, endepoch, resolution)
+       points = influxdbV2.query_influxdbv2_winddata(databaseprefix, deviceid, mode, Instance,  startepoch, endepoch, resolution)
 
     elif "IFDBv3_" in databaseprefix:
-       points = influxdbV1_queries.query_influxdbv3_winddata(databaseprefix, deviceid, mode, serieskeys,  Interval, resolution)
+       points = influxdbV3.query_influxdbv3_winddata(databaseprefix, deviceid, mode, serieskeys,  Interval, resolution)
 
 
     if points is None:
