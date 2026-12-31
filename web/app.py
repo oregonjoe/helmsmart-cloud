@@ -161,7 +161,7 @@ import datapump.seagaugeg4 as seagaugeg4
 #import datapump.helmsmart_influxdb as helmsmart_influxdb
 
 import datapump.helmsmart_influxdbV1 as influxdbV1
-import datapump.helmsmart_influxdbV2 as influxdbV3
+import datapump.helmsmart_influxdbV2 as influxdbV2
 import datapump.helmsmart_influxdbV3 as influxdbV3
 
 #from signalk import createSIGKpath, parseSIGK
