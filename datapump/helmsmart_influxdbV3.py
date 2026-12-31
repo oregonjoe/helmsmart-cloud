@@ -628,7 +628,7 @@ def query_influxdbv3_winddata(databaseprefix, deviceid, mode,  serieskeys, Inter
     dbc = InfluxDBClient3(host=IFDBhost, token=IFDBCToken, database=IFDBCBucket, org=IFDBCOrg)
 
 
-
+    """
     if mode == "median":
       query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, median(wind_direction) AS wind_direction, median(wind_speed) AS  wind_speed, median(wind_gusts) AS wind_gusts from "{}" '
                      'where {} AND time >= now() - INTERVAL {} '
@@ -657,7 +657,39 @@ def query_influxdbv3_winddata(databaseprefix, deviceid, mode,  serieskeys, Inter
                      'group by 1, hstime '
                      'order by 1 DESC ') \
                 .format( resolution, measurement, serieskeys,  Interval)
+    """
+      
  
+    if mode == "median":
+      query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, median(wind_direction) AS wind_direction, median(wind_speed) AS  wind_speed from "{}" '
+                     'where {} AND time >= now() - INTERVAL {} '
+                     'group by 1, hstime '
+                     'order by 1 DESC ') \
+                .format( resolution, measurement, serieskeys,  Interval)
+
+    elif mode == "max":
+      query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, max(wind_direction) AS wind_direction, max(wind_speed) AS  wind_speed from "{}" '
+                     'where {} AND time >= now() - INTERVAL {} '
+                     'group by 1, hstime '
+                     'order by 1 DESC ') \
+                .format( resolution, measurement, serieskeys,  Interval)
+
+    elif mode == "min":
+      query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, min(wind_direction) AS wind_direction, min(wind_speed) AS  wind_speed from "{}" '
+                     'where {} AND time >= now() - INTERVAL {} '
+                     'group by 1, hstime '
+                     'order by 1 DESC ') \
+                .format( resolution, measurement, serieskeys,  Interval)
+
+        
+    else:
+      query = ('select  DATE_BIN(INTERVAL {}, time) AS hstime, mean(wind_direction) AS wind_direction, mean(wind_speed) AS  wind_speed from "{}" '
+                     'where {} AND time >= now() - INTERVAL {} '
+                     'group by 1, hstime '
+                     'order by 1 DESC ') \
+                .format( resolution, measurement, serieskeys,  Interval)
+
+
 
     log.info("query_influxdbv3_winddata data Query %s", query)
 
