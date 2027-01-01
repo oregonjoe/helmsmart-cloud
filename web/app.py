@@ -457,7 +457,24 @@ def get_secret_hash(username, client_id, client_secret):
                   hashlib.sha256).digest()
     return base64.b64encode(dig).decode('utf-8')
 
+# refresh maxapi key in MemCache 
+def set_apimax_key(keyname, value)
 
+      myjsondatetz = mydatetime.strftime("%B %d, %Y %H:%M:%S")        
+
+      try:
+        mc.set(keyname, myjsondatetz, time=int(value))
+        log.info('set_apimax_key - MemCache  set deviceapikey %s payload %s:  ', keyname, myjsondatetz)
+
+      except NameError as e:
+        log.info('set_apimax_key - MemCache set NameError %s:  ' % str(e))
+
+      except:
+        log.info('set_apimax_key - MemCache set error  deviceapikey %s payload %s:  ', deviceapikey, myjsondatetz)
+        e = sys.exc_info()[0]
+        log.info('set_apimax_key - MemCache set error %s:  ' % e)
+        
+# creates a teimestamp in epoch seconds from query time
 def get_point_timestamp(mytimezone, point):
 
   ts=0
@@ -11143,6 +11160,8 @@ def inFluxDB3_environmental():
 @cross_origin()
 def freeboard_environmental():
 
+    query_name = "freeboard_environmental"
+    
     deviceapikey = request.args.get('apikey','')
     serieskey = request.args.get('datakey','')
     Interval = request.args.get('interval',"5min")
@@ -11157,7 +11176,9 @@ def freeboard_environmental():
     
     response = None
     
-
+ 
+    ##########################################################################################
+    # get epoch time values from interval
     if int(starttime) != 0:
       epochtimes = getendepochtimes(int(starttime), Interval)
       
@@ -11169,6 +11190,31 @@ def freeboard_environmental():
     endepoch = epochtimes[1]
     if resolution == "":
       resolution = epochtimes[2]
+    ###########################################################################################
+
+    ############################################################################################
+    # get device profile from Postgresql database
+    getedeviceid_values = getedeviceid(deviceapikey)
+    deviceid = getedeviceid_values[0]
+    querymaxapi = getedeviceid_values[2]
+    
+    log.info("%s  deviceid %s dabaseprefix %s querymaxapi %s", query_name, deviceid, databaseprefix, querymaxapi)
+
+    if deviceid == "":
+        callback = request.args.get('callback')
+        return '{0}({1})'.format(callback, {'update':'False', 'status':'deviceid error' })
+    ###########################################################################################
+
+   ####################################################
+    # get cached key to see if we havenet timmed out yet from the last api call
+    data = mc.get(deviceapikey + "_"+ query_name + "_" + Instance)
+
+    # check if key exists and not expired yet
+    if data is not None:
+      log.info('%s - MemCache  get deviceapikey %s data %s:  ', query_name, deviceapikey, data)
+      callback = request.args.get('callback')
+      return '{0}({1})'.format(callback, {'update':'False', 'status':'exceed max api rate' })
+    ##########################################################
 
 
     strvalue = ""
@@ -11184,18 +11230,6 @@ def freeboard_environmental():
     mydatetime = datetime.datetime.now()
     myjsondate = mydatetime.strftime("%B %d, %Y %H:%M:%S")        
 
-    deviceid = getedeviceid(deviceapikey)[0]
-    databaseprefix = getedeviceid(deviceapikey)[1]
-    
-    log.info("freeboard freeboard_environmental deviceid %s dabaseprefix %s", deviceid, databaseprefix)
-
-    if deviceid == "":
-        callback = request.args.get('callback')
-        return '{0}({1})'.format(callback, {'update':'False', 'status':'deviceid error' })
-
-
-    
-    #serieskeys={'deviceid'=deviceid, 'sensor'='environmental_data', 'instance'='0', 'type'='Outside_Temperature'}
 
     serieskeys=" deviceid='"
     serieskeys= serieskeys + deviceid + "' AND "
@@ -11220,11 +11254,8 @@ def freeboard_environmental():
     if serieskeys.find("*") > 0:
         serieskeys = serieskeys.replace("*", ".*")
 
-    log.info("freeboard_environmental serieskeys: %s", serieskeys)
-    log.info("freeboard_environmental databaseprefix %s", databaseprefix)
-
-
-   
+    log.info("%s: serieskeys: %s", query_name, serieskeys)
+    log.info("%s: databaseprefix %s",query_name,  databaseprefix)
 
 
     if "IFDBv1_" in databaseprefix:
@@ -11239,14 +11270,14 @@ def freeboard_environmental():
 
 
     if points is None:
-        log.info('freeboard: InfluxDB Query has no data ')
+        log.info('%s: InfluxDB Query has no data ', query_name, )
         callback = request.args.get('callback')
         #return '{0}({1})'.format(callback, {'update':'False', 'status':'missing' })
         return '{0}({1})'.format(callback, {'date_time':myjsondate, 'status':'missing', 'update':'False','temperature':list(reversed(temperature)), 'atmospheric_pressure':list(reversed(atmospheric_pressure)), 'humidity':list(reversed(humidity))})     
       
 
     if not points:
-        log.info('freeboard: InfluxDB Query has no data ')
+        log.info('%s: InfluxDB Query has no data ', query_name, )
         callback = request.args.get('callback')
         #return '{0}({1})'.format(callback, {'update':'False', 'status':'missing' })
         return '{0}({1})'.format(callback, {'date_time':myjsondate, 'status':'missing', 'update':'False','temperature':list(reversed(temperature)), 'atmospheric_pressure':list(reversed(atmospheric_pressure)), 'humidity':list(reversed(humidity))})     
@@ -11268,95 +11299,21 @@ def freeboard_environmental():
       ts =startepoch*1000
 
 
-      
-      #points = list(response.get_points())
-
-      #log.info('freeboard:  InfluxDB-Cloud points%s:', points)
+      #log.info('%s:  InfluxDB-Cloud points%s:', query_name, points)
 
       for point in points:
-        #log.info('freeboard:  InfluxDB-Cloud point%s:', point)
+        #log.info('%s:  InfluxDB-Cloud point%s:', query_name, point)
         
         value1 = '---'
         value2 = '---'
         value3 = '---'
         value4 = '---'
         value5 = '---'
-      
-        if 'time' in point and point['time'] is not None:
-            mydatetimestr = str(point['time'])
-            ##log.info('freeboard_environmental:: mydatetimestr %s:  ' % mydatetimestr)
-            
-            # convert string to datetime opject
-            mydatetime = datetime.datetime.strptime(mydatetimestr, '%Y-%m-%dT%H:%M:%S%z')
-            ##log.info('freeboard_environmental:: mydatetime %s:  ' % mydatetime)
 
-            # set timezone of new datetime opbect
-            mydatetimetz = mydatetime.replace(tzinfo=ZoneInfo(mytimezone))
-            ##log.info('freeboard_environmental:: mydatetimetz %s:  ' % mydatetimetz)    
-
-            ## This dosnt work for python 3.11 anymore
-            ## throws an OverFlow error
-            ##dtt = mydatetimetz.timetuple()
-            ##ts = int(mktime(dtt)*1000)
-            ## So we need to convert datetime directly to seconds and add in timezone offesets
-
-            # get seconds offset for selected timezone
-            tzoffset = mydatetimetz.utcoffset().total_seconds()
-            ##log.info('freeboard_environmental:: tzoffset %s:  ' % tzoffset)           
-
-            # adjust GMT time for slected timezone for display purposes
-            ts = int((mydatetime.timestamp() + tzoffset) * 1000 )
-            ##log.info('freeboard_environmental:: ts %s:  ' % ts)
-
-            
-            
-        if '_time' in point and point['_time'] is not None:         
-            # convert string to datetime opject
-            mydatetime =point['_time']
-            ##log.info('freeboard_environmental:: mydatetime %s:  ' % mydatetime)
-
-            # set timezone of new datetime opbect
-            mydatetimetz = mydatetime.replace(tzinfo=ZoneInfo(mytimezone))
-            ##log.info('freeboard_environmental:: mydatetimetz %s:  ' % mydatetimetz)    
-
-            ## This dosnt work for python 3.11 anymore
-            ## throws an OverFlow error
-            ##dtt = mydatetimetz.timetuple()
-            ##ts = int(mktime(dtt)*1000)
-            ## So we need to convert datetime directly to seconds and add in timezone offesets
-
-            # get seconds offset for selected timezone
-            tzoffset = mydatetimetz.utcoffset().total_seconds()
-            ##log.info('freeboard_environmental:: tzoffset %s:  ' % tzoffset)           
-
-            # adjust GMT time for slected timezone for display purposes
-            ts = int((mydatetime.timestamp() + tzoffset) * 1000 )
-            ##log.info('freeboard_environmental:: ts %s:  ' % ts)
-
-            
-            
-        if 'hstime' in point and point['hstime'] is not None:         
-            # convert string to datetime opject
-            mydatetime =point['hstime']
-            ##log.info('freeboard_environmental:: mydatetime %s:  ' % mydatetime)
-
-            # set timezone of new datetime opbect
-            mydatetimetz = mydatetime.replace(tzinfo=ZoneInfo(mytimezone))
-            ##log.info('freeboard_environmental:: mydatetimetz %s:  ' % mydatetimetz)    
-
-            ## This dosnt work for python 3.11 anymore
-            ## throws an OverFlow error
-            ##dtt = mydatetimetz.timetuple()
-            ##ts = int(mktime(dtt)*1000)
-            ## So we need to convert datetime directly to seconds and add in timezone offesets
-
-            # get seconds offset for selected timezone
-            tzoffset = mydatetimetz.utcoffset().total_seconds()
-            ##log.info('freeboard_environmental:: tzoffset %s:  ' % tzoffset)           
-
-            # adjust GMT time for slected timezone for display purposes
-            ts = int((mydatetime.timestamp() + tzoffset) * 1000 )
-            ##log.info('freeboard_environmental:: ts %s:  ' % ts)
+        # parse to get timestamp in epoch seconds
+        timestamp_values = get_point_timestamp(mytimezone, point)
+        ts = timestamp_values[0]
+        mydatetimetz = timestamp_values[1]
 
           
         if 'temperature' in point and point['temperature'] is not None: 
@@ -11390,93 +11347,50 @@ def freeboard_environmental():
         atmospheric_pressure_sea.append({'epoch':ts, 'value':value5})        
  
 
-          
-        #mydatetimestr = str(point['time'])
-
-        #mydatetime = datetime.datetime.strptime(mydatetimestr, '%Y-%m-%dT%H:%M:%SZ')
-
-      #log.info('freeboard: freeboard returning data values temperature:%s, baro:%s, humidity:%s  ', value1,value2,value3)
-
-      """
-      log.info('freeboard: before exosite write:')
-      o = onep.OnepV1()
-
-      cik = '5b38da024d8a1f252e575202afb431ef22d3eb66'
-      #dataport_alias = 'Device'
-      #val_to_write = 'Data'
-      dataport_alias = 'air_temperature'
-      val_to_write =float(value1)
-
-      #testvar = o.write(cik, {"alias": dataport_alias}, val_to_write,{})
-      #log.info('freeboard: fter exosite write:%s', testvar)
-      o.write(cik, {"alias": dataport_alias}, val_to_write,{})
-      log.info('freeboard: after exosite write:')
-
-       """     
+      #######################################################################################          
+      # reset maxapikey value so we dont make this all again before it expires
+      set_apimax_key(deviceapikey + "_"+ query_name + "_" + Instance, querymaxapi)
+      ########################################################################################
 
       callback = request.args.get('callback')
       myjsondatetz = mydatetime.strftime("%B %d, %Y %H:%M:%S")        
-      #return '{0}({1})'.format(callback, {'date_time':myjsondate, 'update':'True','temperature':value1, 'baro':value2, 'humidity':value3})
       return '{0}({1})'.format(callback, {'date_time':myjsondate, 'update':'True','temperature':list(reversed(temperature)), 'atmospheric_pressure':list(reversed(atmospheric_pressure)), 'humidity':list(reversed(humidity)), 'altitude':list(reversed(altitude)), 'atmospheric_pressure_sea':list(reversed(atmospheric_pressure_sea))})     
 
     except AttributeError as e:
-      #log.info('inFluxDB_GPS: AttributeError in freeboard_environmental %s:  ', SERIES_KEY1)
-      #e = sys.exc_info()[0]
-
-      log.info('freeboard_environmental: AttributeError in freeboard_environmental %s:  ' % str(e))
+      log.info('%s:  AttributeError in freeboard_environmental point %s:  ', query_name, deviceid)
+      log.info('%s: AttributeError in freeboard_environmental %s:  ', query_name,  str(e))
       
     except TypeError as e:
-      log.info('freeboard_environmental:  TypeError in freeboard_environmental point %s:  ', point)
-      #e = sys.exc_info()[0]
-      log.info('freeboard_environmental: TypeError in freeboard_environmental %s:  ' % str(e))
+      log.info('%s:  TypeError in freeboard_environmental point %s:  ', query_name, deviceid)
+      log.info('%s: TypeError in freeboard_environmental %s:  ',  query_name,  str(e))
       
     except ValueError as e:
-      log.info('freeboard_environmental: ValueError in freeboard_environmental point %s:  ', point)
-      #e = sys.exc_info()[0]
-
-      log.info('freeboard_environmental: ValueError in freeboard_environmental point%s:  ' % str(e))            
+      log.info('%s: ValueError in freeboard_environmental point %s:  ', query_name, deviceid)
+      log.info('%s: ValueError in freeboard_environmental point%s:  ', query_name,  str(e))            
 
     except KeyError as e:
-      log.info('freeboard_environmental: KeyError in freeboard_environmental point %s:  ', point)
-      #e = sys.exc_info()[0]
-
-      log.info('freeboard_environmental: KeyError in freeboard_environmental point%s:  ' % str(e))   
+      log.info('%s: KeyError in freeboard_environmental point %s:  ', query_name, deviceid)
+      log.info('%s: KeyError in freeboard_environmental point%s:  ', query_name,  str(e))   
       
     except NameError as e:
-      #log.info('inFluxDB_GPS: NameError in convert_influxdb_gpsjson %s:  ', SERIES_KEY1)
-      #e = sys.exc_info()[0]
-      log.info('freeboard_environmental: NameError in freeboard_environmental %s:  ' % str(e))           
+      log.info('%s: NameError in freeboard_environmental point %s:  ', query_name, deviceid)
+      log.info('%s: NameError in freeboard_environmental %s:  ', query_name,  str(e))           
 
     except IndexError as e:
-      log.info('freeboard_environmental: IndexError in freeboard_environmental point %s:  ', point)
-      #e = sys.exc_info()[0]
-      log.info('freeboard_environmental: IndexError in freeboard_environmental %s:  ' % str(e))
+      log.info('%s: IndexError in freeboard_environmental point %s:  ', query_name, deviceid)
+      log.info('%s: IndexError in freeboard_environmental %s:  ', query_name,  str(e))
 
     except OverflowError as e:
-      log.info('freeboard_environmental: OverflowError in freeboard_environmental point %s:  ', point)
-      #e = sys.exc_info()[0]
-      log.info('freeboard_environmental: OverflowError in freeboard_environmental %s:  ' % str(e))
-
-      
-    #except pyonep.exceptions.JsonRPCRequestException as ex:
-    #    print('JsonRPCRequestException: {0}'.format(ex))
-        
-    #except pyonep.exceptions.JsonRPCResponseException as ex:
-    #    print('JsonRPCResponseException: {0}'.format(ex))
-        
-    #except pyonep.exceptions.OnePlatformException as ex:
-    #    print('OnePlatformException: {0}'.format(ex))
+      log.info('%s: OverflowError in freeboard_environmental point %s:  ', query_name, deviceid)
+      log.info('freeboard_environmental: OverflowError in freeboard_environmental %s:  ', query_name,  str(e))  
        
     except:
-        log.info('freeboard: Error in geting freeboard_environmental response %s:  ', strvalue)
+        log.info('%s: Error in geting response %s:  ', query_name,  deviceid)
         e = sys.exc_info()[0]
-        log.info('freeboard: Error in geting freeboard_environmental ststs %s:  ' % e)
-        #return jsonify(update=False, status='missing' )
+        log.info('%s: Error in geting response %s:  ', query_name,  str(e))
         callback = request.args.get('callback')
         return '{0}({1})'.format(callback, {'update':'False', 'status':'error' })
 
-  
-    #return jsonify(status='error',  update=False )
     callback = request.args.get('callback')
     return '{0}({1})'.format(callback, {'update':'False', 'status':'error' })
 
