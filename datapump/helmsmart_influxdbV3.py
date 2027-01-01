@@ -397,8 +397,8 @@ def insert_influxdbv3(deviceid, databaseprefix, mydataIDBC):
       tags = key.get("tags", "")
       fields = key.get("fields", "")
 
-      #if debug_all: log.info('insert_influxdb3_cloud: convert_influxdbcloud_json tags %s:  ', tags)
-      #if debug_all: log.info('insert_influxdb3_cloud: convert_influxdbcloud_json fields %s:  ', fields)
+      if debug_all: log.info('insert_influxdb3_cloud: convert_influxdbcloud_json tags %s:  ', tags)
+      if debug_all: log.info('insert_influxdb3_cloud: convert_influxdbcloud_json fields %s:  ', fields)
 
       try:
 
@@ -417,7 +417,7 @@ def insert_influxdbv3(deviceid, databaseprefix, mydataIDBC):
           .field( tags.get('parameter', 'records'), fields[tags.get('parameter','records')])
           .time( ps_tms*1000000)
         )
-        #if debug_all: log.info('insert_influxdb3_cloud: convert_influxdbcloud_json point %s:  ', point)
+        if debug_all: log.info('insert_influxdb3_cloud: convert_influxdbcloud_json point %s:  ', point)
         #client.write(database=database, record=point)
         
         points.append(point)
@@ -431,7 +431,8 @@ def insert_influxdbv3(deviceid, databaseprefix, mydataIDBC):
         pass
 
       except KeyError as e:
-        if debug_all: log.error('insert_influxdb3_cloud: KeyError in InfluxDB3-Cloud points %s:  ', key)
+        if debug_all: log.error('insert_influxdb3_cloud: KeyError in InfluxDB3-Cloud key %s:  ', key)
+        if debug_all: log.error('insert_influxdb3_cloud: KeyError in InfluxDB3-Cloud points %s:  ', point)
         if debug_all: log.error("insert_influxdb3_cloud: KeyError in InfluxDB3-Cloud points: %s" % e)
         pass
 
