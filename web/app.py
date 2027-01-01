@@ -11379,7 +11379,7 @@ def freeboard_environmental():
       log.info('freeboard_environmental: NameError in  %s:  ',   str(e))           
 
     except IndexError as e:
-      log.info('freeboard_environmental: IndexError in  point %s:  ', , deviceid)
+      log.info('freeboard_environmental: IndexError in  point %s:  ',  deviceid)
       log.info('freeboard_environmental: IndexError in  %s:  ',   str(e))
 
     except OverflowError as e:
