@@ -16083,6 +16083,7 @@ def freeboard_location():
     starttime = request.args.get('start','0')
     mode = 'median'
     response = None
+    Instance = "0"
     
     ##########################################################################################
     # get epoch time values from interval
