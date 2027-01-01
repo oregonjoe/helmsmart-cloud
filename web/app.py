@@ -11354,7 +11354,8 @@ def freeboard_environmental():
       ########################################################################################
 
       callback = request.args.get('callback')
-      myjsondatetz = mydatetime.strftime("%B %d, %Y %H:%M:%S")        
+      #myjsondatetz = mydatetime.strftime("%B %d, %Y %H:%M:%S")
+      myjsondate= mydatetimetz.strftime("%B %d, %Y %H:%M:%S") 
       return '{0}({1})'.format(callback, {'date_time':myjsondate, 'update':'True','temperature':list(reversed(temperature)), 'atmospheric_pressure':list(reversed(atmospheric_pressure)), 'humidity':list(reversed(humidity)), 'altitude':list(reversed(altitude)), 'atmospheric_pressure_sea':list(reversed(atmospheric_pressure_sea))})     
 
     except AttributeError as e:
