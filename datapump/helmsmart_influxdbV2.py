@@ -274,7 +274,7 @@ def query_influxdbv2_environmental(databaseprefix, deviceid, mode,  Instance, st
 
     log.info("query_influxdbv2_environmental data Query %s", query)
 
-    with  influxdb_client.InfluxDBClient(url=IFDBhost, token=IFDBCToken, org=IFDBCOrg, debug=True) as client:
+    with  influxdb_client.InfluxDBClient(url=IFDBhost, token=IFDBCToken, org=IFDBCOrg, debug=False) as client:
 
       query_api = client.query_api()
       #query = f'from(bucket: "pushsmart") |> range(start: -1h)  |> filter(fn: (r) => r["_measurement"] == "HS_001EC010AD69") |> filter(fn: (r) => r["sensor"] == "temperature_data") |> filter(fn: (r) => r["_field"] == "air_temperature") |> aggregateWindow(every: 5m, fn: mean, createEmpty: false) |> yield(name: "mean_temp")'
@@ -471,7 +471,7 @@ def query_influxdbv2_location(databaseprefix, deviceid, mode,  posttype, startep
         .format( IFDBCBucket, startepoch, endepoch, measurement, deviceid, posttype, resolution, mode , mode)
 
 
-    with  influxdb_client.InfluxDBClient(url=IFDBhost, token=IFDBCToken, org=IFDBCOrg, debug=True) as client:
+    with  influxdb_client.InfluxDBClient(url=IFDBhost, token=IFDBCToken, org=IFDBCOrg, debug=False) as client:
 
       query_api = client.query_api()
       #query = f'from(bucket: "pushsmart") |> range(start: -1h)  |> filter(fn: (r) => r["_measurement"] == "HS_001EC010AD69") |> filter(fn: (r) => r["sensor"] == "temperature_data") |> filter(fn: (r) => r["_field"] == "air_temperature") |> aggregateWindow(every: 5m, fn: mean, createEmpty: false) |> yield(name: "mean_temp")'
