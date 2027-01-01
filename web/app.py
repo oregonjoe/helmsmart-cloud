@@ -11196,6 +11196,7 @@ def freeboard_environmental():
     # get device profile from Postgresql database
     getedeviceid_values = getedeviceid(deviceapikey)
     deviceid = getedeviceid_values[0]
+    databaseprefix = getedeviceid_values[1]
     querymaxapi = getedeviceid_values[2]
     
     log.info("%s  deviceid %s dabaseprefix %s querymaxapi %s", query_name, deviceid, databaseprefix, querymaxapi)
