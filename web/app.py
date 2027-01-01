@@ -460,6 +460,7 @@ def get_secret_hash(username, client_id, client_secret):
 # refresh maxapi key in MemCache 
 def set_apimax_key(keyname, value):
 
+      mydatetime = datetime.datetime.now()
       myjsondatetz = mydatetime.strftime("%B %d, %Y %H:%M:%S")        
 
       try:
