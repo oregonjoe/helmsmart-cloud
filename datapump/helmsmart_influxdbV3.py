@@ -426,17 +426,22 @@ def insert_influxdbv3(deviceid, databaseprefix, mydataIDBC):
       # if debug_all: log.error('Sync: InfluxDBServerError error in InfluxDB3-Cloud write %s:  ' % str(e))
 
       except AttributeError as e:
-        if debug_all: log.error('insert_influxdb3_cloud: KEY AttributeError in InfluxDB3-Cloud points %s:  ', key)
-        if debug_all: log.error("insert_influxdb3_cloud: KEY AttributeError in InfluxDB3-Cloud points: %s" % e)
+        if debug_all: log.error('insert_influxdb3_cloud: AttributeError in InfluxDB3-Cloud points %s:  ', key)
+        if debug_all: log.error("insert_influxdb3_cloud: AttributeError in InfluxDB3-Cloud points: %s" % e)
+        pass
+
+      except KeyError as e:
+        if debug_all: log.error('insert_influxdb3_cloud: KeyError in InfluxDB3-Cloud points %s:  ', key)
+        if debug_all: log.error("insert_influxdb3_cloud: KeyError in InfluxDB3-Cloud points: %s" % e)
         pass
 
       except InfluxDBWriteException as e:
-        if debug_all: log.error('insert_influxdb3_cloud: KEY InfluxDBServerError error in InfluxDB3-Cloud write %s:  ' % str(e))
+        if debug_all: log.error('insert_influxdb3_cloud: InfluxDBWriteException error in InfluxDB3-Cloud write %s:  ' % str(e))
         pass
        
       except:
         
-        if debug_all: log.error('insert_influxdb3_cloud: KEY Error in InfluxDB3-Cloud create point %s:  ', key)
+        if debug_all: log.error('insert_influxdb3_cloud: Error in InfluxDB3-Cloud create point %s:  ', key)
         e = sys.exc_info()[0]
         if debug_all: log.error("Error: %s" % e)
         #print(f"Message: {e}")
