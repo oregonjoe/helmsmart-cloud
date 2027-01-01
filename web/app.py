@@ -11213,9 +11213,12 @@ def freeboard_environmental():
 
     # check if key exists and not expired yet
     if data is not None:
-      log.info('freeboard_environmental - MemCache  get deviceapikey %s data %s:  ',  deviceapikey, data)
+      log.info('freeboard_environmental - MemCache  get deviceid %s deviceapikey %s data %s:  ',  deviceid, deviceapikey, data)
       callback = request.args.get('callback')
       return '{0}({1})'.format(callback, {'update':'False', 'status':'exceed max api rate' })
+
+    else:
+      log.info('freeboard_environmental - MemCache  key dosnt exist  deviceid %s:  ',  deviceid)
     ##########################################################
 
 

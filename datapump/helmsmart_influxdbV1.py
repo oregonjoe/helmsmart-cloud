@@ -445,7 +445,7 @@ def insert_influxdb_TCPseries(deviceid, message):
 def insert_influxdbv1(deviceid, databaseprefix, mydataIDBC):
 
 
-  if debug_all: log.info('helmsmart_influxdb:  insert_influxdb device=%s databaseprefix %s points = %s', deviceid, databaseprefix, len(mydataIDBC))
+  if debug_all: log.info('insert_influxdbv1: device=%s databaseprefix %s points = %s', deviceid, databaseprefix, len(mydataIDBC))
 
   try:
 
@@ -457,7 +457,7 @@ def insert_influxdbv1(deviceid, databaseprefix, mydataIDBC):
     
 
     dbc = InfluxDBCloud(IFDBhost, IFDBport, IFDBusername, IFDBpassword, IFDBdatabase,  ssl=True)
-    if debug_all: log.info('Sync:  InfluxDB write device=%s  points = %s', deviceid, len(mydataIDBC))
+    if debug_all: log.info('insert_influxdbv1:  InfluxDB write device=%s  points = %s', deviceid, len(mydataIDBC))
     #db.write_points_with_precision(mydata, time_precision='ms')
 
 
@@ -482,55 +482,55 @@ def insert_influxdbv1(deviceid, databaseprefix, mydataIDBC):
     """
 
     
-    if debug_all: log.info('insert_influxdb_cloud: convert_influxdbcloud_json tagpairs length %s:  ', len(mydataIDBC))
+    if debug_all: log.info('insert_influxdbv1: convert_influxdbcloud_json tagpairs length %s:  ', len(mydataIDBC))
 
     
     dbc.write_points(mydataIDBC, time_precision='ms')
 
-    if debug_all: log.info("Sync: write_points influxDB! %s", deviceid)
+    if debug_all: log.info("insert_influxdbv1: write_points influxDB! %s", deviceid)
 
     
   #except influxdb.InfluxDBClientError as e:   
   except InfluxDBClientError as e:
 
-    if debug_all: log.error('Sync: InfluxDBServerError error in InfluxDB-Cloud write %s:  ' % str(e))
+    if debug_all: log.error('insert_influxdbv1: InfluxDBServerError error in InfluxDB-Cloud write %s:  ' % str(e))
 
   except InfluxDBServerError as e:
-    if debug_all: log.info('Sync:  InfluxDB write device=%s  points = %s', deviceid, len(mydataIDBC))
-    if debug_all: log.info('Sync: inFlux error in InfluxDBServer write %s:  ' % str(e))    
-    if debug_all: log.error('Sync: inFlux error in InfluxDBServer write %s:  ' % str(e))
+    if debug_all: log.info('insert_influxdbv1:  InfluxDB write device=%s  points = %s', deviceid, len(mydataIDBC))
+    if debug_all: log.info('insert_influxdbv1: inFlux error in InfluxDBServer write %s:  ' % str(e))    
+    if debug_all: log.error('insert_influxdbv1: inFlux error in InfluxDBServer write %s:  ' % str(e))
     pass
     
   except TypeError as e:
-    if debug_all: log.error('Sync: TypeError in InfluxDB write %s:  ', deviceid)
+    if debug_all: log.error('insert_influxdbv1: TypeError in InfluxDB write %s:  ', deviceid)
     #e = sys.exc_info()[0]
 
-    if debug_all: log.error('Sync: TypeError in InfluxDB write %s:  ' % str(e))
+    if debug_all: log.error('insert_influxdbv1: TypeError in InfluxDB write %s:  ' % str(e))
     
   except KeyError as e:
-    if debug_all: log.error('Sync: KeyError in InfluxDB write %s:  ', deviceid)
+    if debug_all: log.error('insert_influxdbv1: KeyError in InfluxDB write %s:  ', deviceid)
     #e = sys.exc_info()[0]
 
-    if debug_all: log.error('Sync: KeyError in InfluxDB write %s:  ' % str(e))
+    if debug_all: log.error('insert_influxdbv1: KeyError in InfluxDB write %s:  ' % str(e))
 
   except NameError as e:
-    if debug_all: log.error('Sync: NameError in InfluxDB write %s:  ', deviceid)
+    if debug_all: log.error('insert_influxdbv1: NameError in InfluxDB write %s:  ', deviceid)
     #e = sys.exc_info()[0]
 
-    if debug_all: log.error('Sync: NameError in InfluxDB write %s:  ' % str(e))   
+    if debug_all: log.error('insert_influxdbv1: NameError in InfluxDB write %s:  ' % str(e))   
     
   except AttributeError as e:
-    if debug_all: log.error('Sync: AttributeError in InfluxDB write %s:  ', deviceid)
+    if debug_all: log.error('insert_influxdbv1: AttributeError in InfluxDB write %s:  ', deviceid)
     #e = sys.exc_info()[0]
 
-    if debug_all: log.error('Sync: AttributeError in InfluxDB write %s:  ' % str(e))
+    if debug_all: log.error('insert_influxdbv1: AttributeError in InfluxDB write %s:  ' % str(e))
     
   except:
-    if debug_all: log.error('Sync: Error in InfluxDB write %s:  ', deviceid)
+    if debug_all: log.error('insert_influxdbv1: Error in InfluxDB write %s:  ', deviceid)
     e = sys.exc_info()[0]
     if debug_all: log.error("Error: %s" % e)
     
-  if debug_all: log.info("inserted into influxDB! %s", deviceid)            
+  if debug_all: log.info("insert_influxdbv1: inserted into influxDB! %s", deviceid)            
 
 
 
