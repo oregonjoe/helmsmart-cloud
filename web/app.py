@@ -11199,7 +11199,7 @@ def freeboard_environmental():
     databaseprefix = getedeviceid_values[1]
     querymaxapi = getedeviceid_values[2]
     
-    log.info("%s  deviceid %s dabaseprefix %s querymaxapi %s", query_name, deviceid, databaseprefix, querymaxapi)
+    log.info("freeboard_environmental  deviceid %s dabaseprefix %s querymaxapi %s",  deviceid, databaseprefix, querymaxapi)
 
     if deviceid == "":
         callback = request.args.get('callback')
@@ -11212,7 +11212,7 @@ def freeboard_environmental():
 
     # check if key exists and not expired yet
     if data is not None:
-      log.info('%s - MemCache  get deviceapikey %s data %s:  ', query_name, deviceapikey, data)
+      log.info('freeboard_environmental - MemCache  get deviceapikey %s data %s:  ',  deviceapikey, data)
       callback = request.args.get('callback')
       return '{0}({1})'.format(callback, {'update':'False', 'status':'exceed max api rate' })
     ##########################################################
@@ -11255,8 +11255,8 @@ def freeboard_environmental():
     if serieskeys.find("*") > 0:
         serieskeys = serieskeys.replace("*", ".*")
 
-    log.info("%s: serieskeys: %s", query_name, serieskeys)
-    log.info("%s: databaseprefix %s",query_name,  databaseprefix)
+    log.info("freeboard_environmental: serieskeys: %s",  serieskeys)
+    log.info("freeboard_environmental: databaseprefix %s",  databaseprefix)
 
 
     if "IFDBv1_" in databaseprefix:
@@ -11271,14 +11271,14 @@ def freeboard_environmental():
 
 
     if points is None:
-        log.info('%s: InfluxDB Query has no data ', query_name, )
+        log.info('freeboard_environmental: InfluxDB Query has no data ')
         callback = request.args.get('callback')
         #return '{0}({1})'.format(callback, {'update':'False', 'status':'missing' })
         return '{0}({1})'.format(callback, {'date_time':myjsondate, 'status':'missing', 'update':'False','temperature':list(reversed(temperature)), 'atmospheric_pressure':list(reversed(atmospheric_pressure)), 'humidity':list(reversed(humidity))})     
       
 
     if not points:
-        log.info('%s: InfluxDB Query has no data ', query_name, )
+        log.info('freeboard_environmental: InfluxDB Query has no data ' )
         callback = request.args.get('callback')
         #return '{0}({1})'.format(callback, {'update':'False', 'status':'missing' })
         return '{0}({1})'.format(callback, {'date_time':myjsondate, 'status':'missing', 'update':'False','temperature':list(reversed(temperature)), 'atmospheric_pressure':list(reversed(atmospheric_pressure)), 'humidity':list(reversed(humidity))})     
@@ -11359,37 +11359,37 @@ def freeboard_environmental():
       return '{0}({1})'.format(callback, {'date_time':myjsondate, 'update':'True','temperature':list(reversed(temperature)), 'atmospheric_pressure':list(reversed(atmospheric_pressure)), 'humidity':list(reversed(humidity)), 'altitude':list(reversed(altitude)), 'atmospheric_pressure_sea':list(reversed(atmospheric_pressure_sea))})     
 
     except AttributeError as e:
-      log.info('%s:  AttributeError in freeboard_environmental point %s:  ', query_name, deviceid)
-      log.info('%s: AttributeError in freeboard_environmental %s:  ', query_name,  str(e))
+      log.info('freeboard_environmental:  AttributeError in  point %s:  ', deviceid)
+      log.info('freeboard_environmental: AttributeError in  %s:  ',   str(e))
       
     except TypeError as e:
-      log.info('%s:  TypeError in freeboard_environmental point %s:  ', query_name, deviceid)
-      log.info('%s: TypeError in freeboard_environmental %s:  ',  query_name,  str(e))
+      log.info('freeboard_environmental:  TypeError in  point %s:  ',  deviceid)
+      log.info('freeboard_environmental: TypeError in  %s:  ',    str(e))
       
     except ValueError as e:
-      log.info('%s: ValueError in freeboard_environmental point %s:  ', query_name, deviceid)
-      log.info('%s: ValueError in freeboard_environmental point%s:  ', query_name,  str(e))            
+      log.info('freeboard_environmental: ValueError in  point %s:  ',  deviceid)
+      log.info('freeboard_environmental: ValueError in  point%s:  ',  str(e))            
 
     except KeyError as e:
-      log.info('%s: KeyError in freeboard_environmental point %s:  ', query_name, deviceid)
-      log.info('%s: KeyError in freeboard_environmental point%s:  ', query_name,  str(e))   
+      log.info('freeboard_environmental: KeyError in  point %s:  ',  deviceid)
+      log.info('freeboard_environmental: KeyError in  point%s:  ',   str(e))   
       
     except NameError as e:
-      log.info('%s: NameError in freeboard_environmental point %s:  ', query_name, deviceid)
-      log.info('%s: NameError in freeboard_environmental %s:  ', query_name,  str(e))           
+      log.info('freeboard_environmental: NameError in  point %s:  ',  deviceid)
+      log.info('freeboard_environmental: NameError in  %s:  ',   str(e))           
 
     except IndexError as e:
-      log.info('%s: IndexError in freeboard_environmental point %s:  ', query_name, deviceid)
-      log.info('%s: IndexError in freeboard_environmental %s:  ', query_name,  str(e))
+      log.info('freeboard_environmental: IndexError in  point %s:  ', , deviceid)
+      log.info('freeboard_environmental: IndexError in  %s:  ',   str(e))
 
     except OverflowError as e:
-      log.info('%s: OverflowError in freeboard_environmental point %s:  ', query_name, deviceid)
-      log.info('freeboard_environmental: OverflowError in freeboard_environmental %s:  ', query_name,  str(e))  
+      log.info('freeboard_environmental: OverflowError in  point %s:  ',  deviceid)
+      log.info('freeboard_environmental: OverflowError in  %s:  ',   str(e))  
        
     except:
-        log.info('%s: Error in geting response %s:  ', query_name,  deviceid)
+        log.info('freeboard_environmental: Error in geting response %s:  ',   deviceid)
         e = sys.exc_info()[0]
-        log.info('%s: Error in geting response %s:  ', query_name,  str(e))
+        log.info('freeboard_environmental: Error in geting response %s:  ',   str(e))
         callback = request.args.get('callback')
         return '{0}({1})'.format(callback, {'update':'False', 'status':'error' })
 
