@@ -15459,8 +15459,8 @@ def freeboard_winddata():
         ts = timestamp_values[0]
         mydatetimetz = timestamp_values[1]
           
-            average_windspeed.append( {'epoch':ts, 'value':avgwindspeed})
-            average_winddir.append( {'epoch':ts, 'value':avgwinddir})
+        average_windspeed.append( {'epoch':ts, 'value':avgwindspeed})
+        average_winddir.append( {'epoch':ts, 'value':avgwinddir})
 
 
       #######################################################################################          
